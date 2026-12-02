@@ -335,8 +335,14 @@
   /* 2026-12-02 HARU様指摘「黄色い箱の中が左寄せで空きが大きい」。display:blockだと
      親(.lede・ボタンと同じ30em)いっぱいに広がり、文字より箱がずっと広いままだった。
      ボタン(.btn-gold、inline-flex)と同じく、中身の幅だけの箱にする。 */
+  /* 2026-12-02 プロ監修の指摘「塗りつぶしの金の箱(.btn-gold)と、角丸ゼロ・太字700・
+     近い明るさの金色で、形がほぼ同一。押せない文章を押せるボタンと同じ見た目にすると、
+     訪問者がどちらが本物のボタンか迷う」。塗りをやめ、枠線だけに変更(押せない印象に
+     しつつ、金で目立たせる役目は残す)。文字色は地の上で既に実測済みの--gold-pale
+     (eyebrow・h1 emと同じ、4.5:1以上)。 */
   .purpose-band { display: block; width: fit-content; max-width: 100%; margin: 0 0 8px; padding: 8px 10px;
-    background: var(--gold-pale); color: var(--ink); font-family: var(--font-display);
+    background: transparent; border: 1.5px solid var(--gold-pale); color: var(--gold-pale);
+    font-family: var(--font-display);
     font-weight: 700; font-size: var(--text-sm); line-height: 1.3; word-break: keep-all; }
   .hero-note { font-size: var(--text-xs); color: rgba(251,249,246,0.74); margin-top: 10px; text-align: left; }
   /* 2026-09-30: 丸いタグ(ピル)から2列のリストに変更。ピルは短い言葉用の
