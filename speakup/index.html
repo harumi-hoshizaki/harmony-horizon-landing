@@ -323,7 +323,18 @@
      短い行に長文用の行間が乗って一行ずつ浮いて見える。詰める。 */
   /* 2026-09-29 HARU様要望: 「駅のホーム〜しておきます」の上下に
      もっと余白を。携帯だけ(卓上は900px以上のルールで元に戻す)。 */
-  .hero .lede { max-width: 30em; margin: 12px 0 28px; font-size: var(--text-md); line-height: 1.55; color: rgba(251,249,246,0.92); }
+  /* 2026-12-02 帯(.purpose-band)を新しく足した分、ここの余白を詰めて
+     「最初の一画面」(CLAUDE.md)を保つ(393×659・430×690でボタンの下端が
+     画面内)。 */
+  .hero .lede { max-width: 30em; margin: 12px 0 10px; font-size: var(--text-md); line-height: 1.55; color: rgba(251,249,246,0.92); }
+  /* 2026-12-02 HARU様指示: 練習を始める前に目的へ気づいてもらう一文を、ボタンの上に金の帯で。
+     見出し(h1/h2/h3)と同じ書体・太さ(var(--font-display)・700)。色はボタン(--gold-bright)より
+     1段淡い--gold-paleにして、ボタンより目立たせすぎないようにする。行分けは文の2つの塊
+     (「英語を練習してるけど、」/「あなたの本番っていつですか？」)の間で固定(<br>)。
+     padding/marginは上の.ledeの詰めと合わせて、ボタンが最初の画面に収まる範囲で調整。 */
+  .purpose-band { display: block; max-width: 30em; margin: 0 0 8px; padding: 8px 10px;
+    background: var(--gold-pale); color: var(--ink); font-family: var(--font-display);
+    font-weight: 700; font-size: var(--text-sm); line-height: 1.3; word-break: keep-all; }
   .hero-note { font-size: var(--text-xs); color: rgba(251,249,246,0.74); margin-top: 10px; text-align: left; }
   /* 2026-09-30: 丸いタグ(ピル)から2列のリストに変更。ピルは短い言葉用の
      形で、説明文まで入れると1行に収まらず携帯幅で折り返して崩れる
@@ -922,6 +933,7 @@
       <span class="eyebrow">Speak Up</span>
       <h1>外国人に<em class="nw">自分から話しかけられる</em><wbr><span class="nw">自分に、変わるコース</span></h1>
       <p class="lede"><strong style="color:#FFFFFF;word-break:keep-all;">外国人に話しかけてみたい。<br>でも、いざとなると、<br><span class="nw">何て言えばいいのか分からない。</span></strong></p>
+      <p class="purpose-band">英語を練習してるけど、<br>あなたの本番っていつですか？</p>
       <a href="#try-it" class="btn btn-gold">まずは<wbr>無料で<wbr>聞き取りチェック&nbsp;→</a><!-- 2026-11-23 HARU様「体験は使わない」。名前は「聞き取りチェック」(文はAI案) --><!-- 2026-10-06 HARU様: 最初は「買って」より「試して」。支払いは値段のカードと最後の帯から -->
       <div class="hero-note">いつでも始められます<br>お申し込みの日が、Day 1</div><!-- 2026-11-23 HARU様「もう11月30日って分ける必要がありますか？…明日購入者にもご案内できるのでは？」(期をやめて、買った日が Day 1。締切は無い)。文は AI案を HARU様が確認 -->
     </div>
