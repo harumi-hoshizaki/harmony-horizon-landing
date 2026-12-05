@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flap T 聞き取りミニコース — つながる音シリーズ | Harmony Horizon</title>
+<meta name="description" content="知っている単語なのに、聞き取れない。その理由の1つが Flap T。北米英語で t が「ら行 or だ行」に近く聞こえる音を、自分の耳で確かめるミニレッスンです。">
+<!-- 公開前(HARU 12/5): 買えるようになるまで索引に載せない。公開の「はい」のあとに、この1行を外す -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.harmonyhorizon.space/flapt/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Flap T 聞き取りミニコース — つながる音シリーズ">
+<meta property="og:description" content="知っている単語なのに、聞き取れない。その理由の1つが Flap T。北米英語で t が「ら行 or だ行」に近く聞こえる音を、自分の耳で確かめるミニレッスンです。">
+<meta property="og:url" content="https://www.harmonyhorizon.space/flapt/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Harmony Horizon">
+<meta property="og:image" content="https://www.harmonyhorizon.space/assets/site/scene-kyoto-street.jpg">
+<meta property="og:image:width" content="1376">
+<meta property="og:image:height" content="768">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='96' fill='%2316233A'/%3E%3Ccircle cx='100' cy='100' r='69' fill='none' stroke='%236C5A3B' stroke-width='8'/%3E%3Ccircle cx='100' cy='100' r='46' fill='none' stroke='%23B4883C' stroke-width='12'/%3E%3Ccircle cx='100' cy='100' r='16' fill='%23B4883C'/%3E%3C/svg%3E">
+<style>
+  /* 2026-08-27: サイト全体と同じ配色・書体に揃えた。
+     以前はこのLPだけ紺×金＋Google Fonts で、レッスンのページや
+     法務ページと別のサイトに見えていた（追補4 §153-B）。 */
+  :root {
+    /* 2026-09-28: 紙色・金は harmonyhorizon.foreigners（アプリ本体）の
+       speakup/css/tokens.css と同じ値に揃えた（HARU様指摘「ボタンの色が
+       違う」「背景の色が違う」）。新しい色は作らず、アプリ本番の
+       --paper / --accent-text / --accent-fill / --accent-fill-light を
+       そのまま移植。 */
+    --paper:      #FDFCFA;
+    --paper-warm: #F4F0E9;
+    --deep:       #1F1B17;
+
+    --navy-deep:  #1F1B17;
+    --navy:       #2C2620;
+    --navy-mid:   #3A342C;
+    --cream:      #FDFCFA;
+    --cream-soft: #F4F0E9;
+    --gold:       #694D11;
+    --gold-bright:#E2A33D;
+    --gold-pale:  #E9BA6E;
+    --ink:        #221E19;
+    /* 静かな札のための灰。これが無いと、番号・チェック・矢印まで
+       全部が銅色になる。実測で銅は 40 か所（トップページは 16 か所）。
+       差し色を本文の代わりに使うと、それだけで素人っぽく見える。 */
+    --stone-deep: #6E675A;   /* 白いカードの上でも 4.5:1（紙の上は 5.4:1）*/
+    --stone-light:#A9A296;
+    --ink-soft:   #4A443B;
+    --line:       rgba(34, 30, 25, 0.13);
+    --line-light: rgba(251, 249, 246, 0.18);
+    --shadow-soft:0 20px 60px rgba(31, 27, 23, 0.07);
+    --shadow-card:0 30px 70px -24px rgba(31, 27, 23, 0.18);
+
+    /* 2026-09-28 HARU様指示「Speak Upのページだけアプリと同じシステム
+       フォント、サイズに変える」。Webフォント(Playfair Display / Cormorant
+       Garamond / Zen Kaku Gothic New / Inter)をやめ、harmonyhorizon.foreigners
+       speakup/css/tokens.css の --font-gothic とまったく同じ端末標準書体に
+       する。ロゴのワードマークも例外にしない —— アプリ側も2026-09-25
+       「Ear to voice フォント嫌い」でEB Garamondを外し、同じ標準書体に
+       揃えた（main.css .brand-lockup-word）。Eat Out・入国審査の2ページは
+       このファイルとは別の<style>なので影響しない。 */
+    --display: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+    --sans:    -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+    --brand:   -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+    --font-display: var(--sans);
+    --font-body:    var(--sans);
+
+    /* アプリの6段階(speakup/css/tokens.css --text-*)をそのまま移植。
+       新しいサイズは作らない。 */
+    --text-xs:  14px;
+    --text-sm:  18px;
+    --text-md:  20px;
+    --text-lg:  23px;
+    --text-xl:  26px;
+    --text-2xl: 28px;
+    --text-3xl: 40px;
+
+    --max-w: 1120px;
+    --pad: clamp(20px, 5vw, 48px);
+    --section-pad: clamp(64px, 9vw, 120px);
+  }
+
+  * { box-sizing: border-box; }
+  /* ボタンは既定で親の書体を受け継がない(ブラウザ既定の Arial になる)。アプリと同じ1書体にそろえる。 */
+  button, input, select, textarea { font-family: inherit; }
+  html { scroll-behavior: smooth; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad); }
+  section { padding: var(--section-pad) 0; }
+
+  em { font-style: normal; color: var(--gold); }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: var(--text-xs); letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin: 0 0 16px;
+  }
+  /* 商品名の行は大文字化しない(名前の綴りを保つ) */
+  .eyebrow-product { text-transform: none; letter-spacing: 0.08em; font-size: var(--text-xs); }
+  .eyebrow::before { content: ''; width: 22px; height: 1px; background: var(--gold); }
+
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; color: var(--ink); margin: 0 0 0.5em; letter-spacing: -0.01em; }
+  h2 { font-size: var(--text-xl); line-height: 1.35; }
+  .on-dark h1, .on-dark h2, .on-dark h3 { color: var(--cream); }
+
+  p { margin: 0 0 1em; }
+  .lede { color: var(--ink-soft); font-size: var(--text-md); line-height: 1.9; }
+  .on-dark .lede { color: rgba(250,246,236,0.78); }
+
+  /* ---------------- Buttons ----------------
+     2026-09-28 HARU様指摘「丸のアイコンとかボタンとかエスプレッソの
+     茶焦げ茶のグラデーション...ボタンも黄色のオレンジっぽい」。
+     アプリ本番の主ボタン(.btn-primary main.css)をそのまま移植する:
+     地=フラットな金(--gold-bright #E2A33D)・文字=--ink(濃色)・
+     角丸ゼロ・影は浮き上がり+上の光の薄い1本(グラデーションではない)。
+     以前ここにあった「明るい面は濃い炭、暗い面は反転」という
+     このLP独自のボタン哲学(追補4 §169)はアプリと食い違っていたため、
+     このページだけアプリに合わせてやめる。 */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 16px 34px; border-radius: 0;
+    font-size: var(--text-lg); font-weight: 700; letter-spacing: 0; cursor: pointer; border: none;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+  }
+  /* 「コースに申し込む」は狭い画面で「申し込／む」のように語の途中で折れないよう、<wbr>(コースに の後)でだけ折る。 */
+  .btn { word-break: keep-all; overflow-wrap: anywhere; }
+  /* 2026-09-29 HARU様指摘: 携帯の「今すぐ始める」ボタンが大きすぎる。
+     実測すると高さ72px・文字23pxで、標準的なボタン(44〜52px)より
+     かなり大きかった。携帯だけ詰める(卓上はご指摘の対象外なので
+     そのまま)。 */
+  @media (max-width: 899px) {
+    .btn:not(.btn-small) { padding: 13px 26px; font-size: var(--text-md); }
+  }
+  .btn-gold {
+    background: var(--gold-bright); color: var(--ink);
+    box-shadow: 0 3px 8px rgba(34,29,24,0.28), inset 0 1px 0 rgba(255,255,255,0.10);
+  }
+  .btn-gold:active { transform: scale(0.97); }
+  .btn-gold:hover { background: var(--gold-bright); }
+  @media (hover: hover) {
+    .btn-gold:hover { box-shadow: 0 6px 14px rgba(34,29,24,0.34), inset 0 1px 0 rgba(255,255,255,0.14); }
+  }
+  /* まだ製作中の商品。1,980円で売っているように見せない。
+     リンクではなく span にして、押せる見た目自体を消す
+     （押せそうで押せないボタンより、最初から押せないほうが誠実）。 */
+  .btn-soon {
+    display: inline-flex; align-items: center; gap: 10px; padding: 16px 34px; border-radius: 14px;
+    font-size: 16px; letter-spacing: 0.02em; font-weight: 500;
+    background: var(--paper-warm); color: var(--stone-deep);
+    border: 1.5px dashed var(--line); box-shadow: none; cursor: default;
+  }
+  .hero .btn-soon, .on-dark .btn-soon {
+    background: rgba(251,249,246,0.10); color: rgba(251,249,246,0.85);
+    border-color: rgba(251,249,246,0.35);
+  }
+  .btn-soon.btn-small { padding: 12px 22px; font-size: 16px; border-radius: 12px; }
+  @media (max-width: 460px) { .btn-soon.btn-small { padding: 12px 15px; } }
+  .btn-outline { background: transparent; border: 1px solid var(--line); color: var(--ink); }
+  .btn-outline.on-dark { border-color: var(--line-light); color: var(--cream); }
+  .btn-outline:hover { background: var(--navy-deep); color: var(--cream); }
+  .btn-small { padding: 12px 22px; font-size: var(--text-sm); border-radius: 0; }
+  /* 狭い画面ではボタンの左右の余白を詰める。字は詰めない（16px を守る）。 */
+  @media (max-width: 460px) { .btn-small { padding: 12px 15px; } }
+  /* ロゴの側も少し詰める。ただし「耳から、声へ」は 13px のまま。
+     ここは以前「小さい」と指摘を受けて上げた寸法なので下げない。 */
+  @media (max-width: 400px) {
+    .site-header .brand { gap: 10px; }
+    .site-header .brand-mark { width: 28px; height: 28px; }
+    .site-header .brand-word { font-size: var(--text-xs); }
+  }
+  /* 320px 級。28px でも11文字は1行に入らないので、意味の切れ目で折る。
+     機械任せにすると「る。」だけの行になる。 */
+  /* 「自分から、声をかけられる。」は 393px でも自然な折り返しでは
+     「。」だけの行が残る（実測: 360px と 393px の2行目が 28〜30px）。
+     430px から先は1行に収まる（余裕 1〜10px）ので、それより下の
+     全幅で強制的に2行へ割る。 */
+  .br-narrow { display: none; }
+  /* スマホ幅だけ有効な改行(価格カードの注記など。カードが画面より狭いので、430pxでも1行に入らない)。 */
+  .nw { white-space: nowrap; } /* 日付・短い言い切りを途中で折らない */
+  .br-phone { display: none; }
+  @media (max-width: 599px) { .br-phone { display: inline; } .sep-pc { display: none; } }
+  .br-xs { display: none; }
+  .br-tab { display: none; }
+  @media (max-width: 767px) { .br-tab { display: inline; } }
+  @media (max-width: 380px) { .br-xs { display: inline; } }
+  @media (max-width: 429px) { .br-narrow { display: inline; } }
+  /* 2026-08-28: 卓上でも2行に割る。この写真は横幅いっぱいに
+     写っていて object-position で寄せられる幅が乏しく（cover が
+     高さ基準で決まるため、横のクロップ余地が172pxほどしか無い）、
+     一行のまま（幅566px＝画面の54%）だと見出しの右端が彼女の
+     額にかぶり、実測で対比が 3.8:1 まで落ちた。2行に割って
+     右端を早く終わらせ、顔の上に文字が乗らないようにする。 */
+  @media (min-width: 900px) { .hero h1 .br-narrow { display: inline; } }
+
+  /* ---------------- Nav ---------------- */
+  /* 2026-08-27: 濃色のヘッダーをやめる。
+     ページ全体では暗いのは15%だが、**最初の一画面 938px は全部暗く**、
+     そのうえ黒いヘッダーが最後までついてくる。実機では
+     「真っ黒のウェブサイト」に見えていた（HARU様の指摘）。
+     www のトップページと同じ、紙色の薄い帯にする。
+     半透明＋ぼかしで、下の写真や地色がうっすら透ける。 */
+  .site-header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(251, 249, 246, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  /* 2026-08-27: ロゴとボタンが触れていた（実測 320/360px で間隔 0、
+     393px でも 10px）。space-between だけでは、中身が入りきらない時に
+     詰まって触れる。**gap を必ず持たせる。** */
+  .site-header .container {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; padding-top: 10px; padding-bottom: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px;  min-height: 44px; }
+  .brand-mark { width: 32px; height: 32px; flex-shrink: 0; }
+  /* 3つのLPで同じロックアップ: EAR TO VOICE / 耳から、声へ。
+     2026-09-28: 太さ・字間はアプリ本番の .brand-lockup-word
+     (main.css、700・letter-spacing -0.01em)と同じにした。 */
+  .brand-word { font-family: var(--brand); font-weight: 700; font-size: var(--text-sm); letter-spacing: -0.01em; color: var(--ink); line-height: 1.15; }
+  /* 「耳から、声へ」は日本語。英字の全大文字用の字間をかけると崩れるし、
+     10px では老眼鏡でも読めない。 */
+  .brand-tag { font-size: var(--text-xs); letter-spacing: 0.04em; color: var(--gold); font-weight: 500; line-height: 1.4; }
+
+  /* ---------------- Hero ----------------
+     www のトップページと同じ組み方に揃える（追補4 §154-B）。
+     文字を写真の上に載せ、**暗くするのは文字が乗る側だけ**にする。
+     階調は必ず alpha 0 まで落としきる。途中（0.3 など）で止めると
+     写真全体が沈んで、ただ暗いだけの絵になる。
+
+     2026-08-27: それ以前は画面幅によらず高さ 260px の帯にしていた。
+     卓上（1440px）では 1440:260 ＝ 5.5:1 の細い隙間になり、人物の頭も
+     上で切れていた。「プロだったらこう設定しない」（Harumi）。
+     幅が広い時は帯をやめて全面に敷き、横の階調で左だけ暗くする。 */
+  .hero {
+    position: relative; overflow: hidden;
+    background: var(--deep); color: var(--cream);
+    padding: 0 !important; text-align: left;
+  }
+  /* 2026-09-30 HARU様指摘(1回目): 「写真が十分に見えていない」
+     「エスプレッソのSolid面が大きすぎる」→ 帯をやめてヒーロー全体に
+     写真を敷いたところ、
+     2026-09-30 HARU様指摘(2回目): 「女性の顔が極端に拡大され、顔の
+     半分しか画面に入らない」。原因は分かっている ── ヒーロー全体
+     (文字を含む縦長の全高、900px超)いっぱいに横長の写真(1376×768)を
+     object-fit:coverで敷くと、縦横比の差だけ横方向が激しく削られ、
+     画面幅ぶんしか写真の幅の30%程度しか見えなくなる(実測)。これは
+     object-positionをどう調整しても直らない ── 入れ物の縦横比そのものが
+     間違っている。
+     直し方: 写真の入れ物を**ヒーロー全体**ではなく、写真の構図
+     (女性の顔・男性の後ろ姿が両方自然に入る範囲)に合った大きさの
+     帯に戻す。ただし前回の帯(画面高の20%・170〜220px)よりずっと
+     大きくする ── 幅と同じ高さ(aspect 1:1相当)を確保すると、写真の
+     横方向の見える範囲が約56%まで戻り、2人とも縦は全部・横もほぼ
+     全体が入る(実測して選んだ値)。 */
+  /* 2026-10-07 携帯の最初の画面にボタンを入れる(CLAUDE.md「最初の一画面」)。帯の高さを
+     「画面の幅」ではなく「残っている高さ」から決める。393×659 で 219px ＝ この写真の縦横比と
+     ほぼ同じなので、2人とも切れずに全部入る。 */
+  .hero { --hero-band: clamp(200px, calc(100svh - 440px), 460px); }
+  .hero__media { position: absolute; top: 0; left: 0; right: 0; height: var(--hero-band); margin: 0; }
+  .hero__media picture { display: block; width: 100%; height: 100%; }
+  .hero__media img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    /* この写真は女性が画面中央よりやや右、男性がさらに右端に写っている。
+       帯が正方形に近い大きさになったことで縦方向の切り取りはほぼ無く
+       なった(高さが画像の高さと同じになるため)ので、object-positionは
+       横方向の値だけが効く。68%で、女性の顔・上半身と男性の右端ぎりぎり
+       までの両方が入る(52%だと男性が完全に切れ、80%だと女性の左半分が
+       切れた ── 実測して選んだ値)。 */
+    object-position: 68% 50%;
+  }
+  /* 階調は帯の中で完結させ、帯の下端で完全に地色(--deep)と同じ濃さに
+     到達させる ── 帯の下からは.heroの単色背景がそのまま続くので、
+     ここで隙間なく繋がっていれば境界線に見えない。写真はできるだけ
+     長く見せ、文字が乗り始める帯の下側だけを読める濃さにする。 */
+  /* 2026-10-19 HARU様指摘「フィルターが暗すぎる、写真がもっと見える方がいい」。
+     暗くなり始める位置を後ろへ・各段の濃さを薄くした(文字が多少読みにくく
+     なるのは承知のうえ、との確認済み)。帯の下端で1に到達する点は変えていない
+     (単色の--deepと隙間なく繋がる)。 */
+  .hero__media::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg,
+      rgba(31,27,23,0) 0%, rgba(31,27,23,.04) 40%, rgba(31,27,23,.32) 50%,
+      rgba(31,27,23,.68) 58%, rgba(31,27,23,.90) 66%, rgba(31,27,23,1) 75%);
+  }
+  /* 文字の頭は帯の下端の70px手前(すでにグラデーションがかなり暗い所)から
+     始め、帯の外(単色の--deep)へ自然に続くようにする。 */
+  .hero__in { position: relative; padding-block: calc(var(--hero-band) - 84px) clamp(28px, 6vw, 64px); }
+  /* 前書きは小さい文字なので 4.5:1 が要る。濃い銅（--gold）だと写真の上で
+     3:1 も出ない。同じ色相の明るいほうへ振る（追補4 §169）。 */
+  .hero .eyebrow { color: var(--gold-pale); gap: 10px; justify-content: flex-start; }
+  .hero .eyebrow::before { background: var(--gold-pale); }
+  /* 下限は 2rem（32px）ではなく 1.875rem（30px）。
+     「何回でも、聞き直せる。」は11文字。32px だと 393px の画面で
+     幅 348px となり、使える 353px との差が 5px しかない。
+     実機の Safari は字送りの丸めが少し違うので、そこで折り返して
+     「る。」だけの行が出ていた（HARU様の指摘 2026-08-27）。
+     30px なら 330px で、23px の余裕ができる。 */
+  .hero h1 { font-size: var(--text-3xl); line-height: 1.3; color: #FFFFFF; max-width: 15em; margin: 0 0 12px; }
+  /* 見出しの中の強調。濃い銅（--gold）は写真の上で 1.4:1 しか出ず、
+     大きな文字でも読めない。同じ色相の明るいほうへ振る（追補4 §169）。 */
+  .hero h1 em { color: var(--gold-pale); }
+  /* 基本の .lede は line-height:1.9（長い地の文向け）。ここはHTML側の
+     <br> で意味の切れ目ごとに短文へ分けているので、1.9のままだと
+     短い行に長文用の行間が乗って一行ずつ浮いて見える。詰める。 */
+  /* 2026-09-29 HARU様要望: 「駅のホーム〜しておきます」の上下に
+     もっと余白を。携帯だけ(卓上は900px以上のルールで元に戻す)。 */
+  /* 2026-12-02 帯(.purpose-band)を新しく足した分、ここの余白を詰めて
+     「最初の一画面」(CLAUDE.md)を保つ(393×659・430×690でボタンの下端が
+     画面内)。 */
+  .hero .lede { max-width: 30em; margin: 12px 0 10px; font-size: var(--text-md); line-height: 1.55; color: rgba(251,249,246,0.92); }
+  /* 2026-12-02 HARU様指示: 練習を始める前に目的へ気づいてもらう一文を、ボタンの上に金の帯で。
+     見出し(h1/h2/h3)と同じ書体・太さ(var(--font-display)・700)。色はボタン(--gold-bright)より
+     1段淡い--gold-paleにして、ボタンより目立たせすぎないようにする。行分けは文の2つの塊
+     (「英語を練習してるけど、」/「あなたの本番っていつですか？」)の間で固定(<br>)。
+     padding/marginは上の.ledeの詰めと合わせて、ボタンが最初の画面に収まる範囲で調整。 */
+  /* 2026-12-02 HARU様指摘「黄色い箱の中が左寄せで空きが大きい」。display:blockだと
+     親(.lede・ボタンと同じ30em)いっぱいに広がり、文字より箱がずっと広いままだった。
+     ボタン(.btn-gold、inline-flex)と同じく、中身の幅だけの箱にする。 */
+  /* 2026-12-02 プロ監修の指摘「塗りつぶしの金の箱(.btn-gold)と、角丸ゼロ・太字700・
+     近い明るさの金色で、形がほぼ同一。押せない文章を押せるボタンと同じ見た目にすると、
+     訪問者がどちらが本物のボタンか迷う」。塗りをやめ、枠線だけに変更(押せない印象に
+     しつつ、金で目立たせる役目は残す)。文字色は地の上で既に実測済みの--gold-pale
+     (eyebrow・h1 emと同じ、4.5:1以上)。 */
+  .purpose-band { display: block; width: fit-content; max-width: 100%; margin: 0 0 8px; padding: 8px 10px;
+    background: transparent; border: 1.5px solid var(--gold-pale); color: var(--gold-pale);
+    font-family: var(--font-display);
+    font-weight: 700; font-size: var(--text-sm); line-height: 1.3; word-break: keep-all; }
+  .hero-note { font-size: var(--text-xs); color: rgba(251,249,246,0.74); margin-top: 10px; text-align: left; }
+  /* 2026-09-30: 丸いタグ(ピル)から2列のリストに変更。ピルは短い言葉用の
+     形で、説明文まで入れると1行に収まらず携帯幅で折り返して崩れる
+     (HARU様「見た目がいい方を教えて」への回答)。ラベル+説明の対は
+     .who-item(297行目付近)と同じ考え方 —— 新しい部品は作らない。 */
+  /* 金のボタンはアプリと同じく地の明暗を問わず1色(--gold-bright)の
+     ままにする。反転はもうしない。 */
+
+  @media (min-width: 900px) {
+    /* 卓上：横幅があるので帯をやめて全面に敷く。
+       文字は左に置き、横の階調で左だけ暗くして右は完全に透明にする。 */
+    .hero__media { inset: 0; height: auto; }
+    /* 2026-09-28: 写真を新しいもの（scene-kyoto-street）に差し替え。
+       以前の写真(hero-speakup.png)専用に何段も積み重ねた反転・拡大の
+       transform(scaleX(-1) scale(1.22)など)は、新しい写真では逆に
+       人物が階調の濃い側に寄って見えてしまっていた(HARU様指摘
+       「Humans are behind the words」)。素材が変わったら、こうした
+       transform は毎回作り直す前提で一度リセットする。
+       この写真はもとから女性が左寄り・光の当たる側に写っているので、
+       反転は不要。object-position だけで顔の位置を微調整。 */
+    .hero__media img { object-position: 62% 32%; }
+    .hero__media::after {
+      background:
+        linear-gradient(90deg,
+          rgba(22,17,12,.94) 0%, rgba(22,17,12,.90) 22%, rgba(22,17,12,.78) 30%,
+          rgba(22,17,12,.52) 36%, rgba(22,17,12,.24) 42%, rgba(22,17,12,0) 48%),
+        linear-gradient(180deg, rgba(22,17,12,.20) 0%, rgba(22,17,12,0) 26%);
+    }
+    .hero__in {
+      padding-block: clamp(96px, 10vw, 140px); min-height: 78vh;
+      display: flex; align-items: center;
+    }
+    /* flex の子は margin:auto で中央に寄る。文字は左に置きたいので
+       幅を張らせる。ここを忘れると文字が階調の薄い側にはみ出す。 */
+    /* 2026-08-29: .container は他の節と合わせて max-width:1120px で
+       中央寄せしていたため、卓上の広い画面（1920px 等）では
+       左に大きな空白ができ、文字が中央寄りに見えていた
+       （HARU様の指摘）。ヒーローだけ中央寄せをやめて、左端からの
+       余白を固定値にする。 */
+    .hero__in > .container { width: 100%; max-width: none; margin: 0; padding-left: clamp(24px, 5vw, 96px); }
+    /* 文字は階調が濃い範囲に収める。はみ出すと読めなくなる。 */
+    .hero h1 { max-width: 16em; }
+    .hero .lede { max-width: 27em; margin: 0 0 28px; }
+    .hero .btn-gold { margin-bottom: 20px; }
+  }
+
+  /* ---------------- Try it（道案内のミニ体験）----------------
+     2026-09-29 HARU様要望: 「道案内のクイズ(シミュレーション)を入れて、
+     実際のアプリの動きを体験してもらう」。アプリ本体(harmonyhorizon.foreigners
+     speakup/data/scenarios/i-help-4.json = MODULE 1「大丈夫ですか？②」
+     カラオケへの道)の会話をそのまま使う。声・速さのトグルは
+     speakup/js/ui.js voiceSpeedControls の見た目(.seg/.seg-btn/
+     .settings-toggle/.settings-panel、クラス名・数値とも同じ)を移植。
+     ただし中身のJSは、本体の受話口バグ対策・マイク連動などを含む
+     音声エンジン(js/audio.js)までは持ち込まず、このデモ専用の
+     素朴な<audio>再生にした(固定9往復の再生だけなので、そこまでの
+     堅牢さは不要)。 */
+  /* Try It の遊び方(HARU様 2026-09-29)。3つだけ、番号つきで短く。 */
+  .try-guide { list-style: none; counter-reset: tg; margin: 24px 0 0; padding: 0; max-width: 32em; display: flex; flex-direction: column; gap: 18px; }
+  .try-guide li { counter-increment: tg; position: relative; padding-left: 36px; font-size: var(--text-md); line-height: 1.8; color: var(--ink-soft); }
+  .try-guide li::before { content: counter(tg); position: absolute; left: 0; top: 0.2em; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #FFFFFF; font-size: 14px; font-weight: 700; line-height: 24px; text-align: center; }
+  .try-guide strong { color: var(--ink); }
+  .try-guide .try-step { display: block; font-size: var(--text-md); font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+  .try-guide-note { word-break: auto-phrase; text-wrap: pretty; margin: 20px 0 0; max-width: 32em; font-size: var(--text-md); line-height: 1.8; color: var(--ink-soft); }
+  .try-guide-note strong { color: var(--ink); }
+  /* 本体の .lead-mark と同じ蛍光ペン(--accent-fill-light #E9BA6E) */
+  .try-mark { font-weight: 700; color: var(--ink); background: linear-gradient(transparent 55%, #E9BA6E 55%); -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 2px; }
+  .try-guide-end { margin: 20px 0 0; font-size: var(--text-md); font-weight: 700; color: var(--ink); }
+  /* 2026-11-16 体験の場所の宣伝動画(HARU様)。箱の影は元の .try-card と同じ。 */
+  .try-video { max-width: 320px; margin: 32px auto 0; }
+  .try-video video { width: 100%; display: block; border-radius: 18px; background: #03050c; box-shadow: 0 2px 8px rgba(31, 27, 23, 0.10), 0 20px 44px -10px rgba(31, 27, 23, 0.32); }
+  .try-video-cta { margin: 28px 0 0; text-align: center; }
+  .try-card {
+    max-width: 560px; margin: 32px auto 0; background: #FFFFFF; border: 1px solid var(--line);
+    border-radius: 22px; padding: clamp(24px, 5vw, 36px);
+    /* 2026-10-06 HARU様「クイズの箱の後ろに影つけて」: --shadow-card は下に薄く出るだけで見えにくかった。
+       周り全体に出る影+下に濃い影で、ページから浮いた箱に見せる。 */
+    box-shadow: 0 2px 8px rgba(31, 27, 23, 0.10), 0 20px 44px -10px rgba(31, 27, 23, 0.32);
+  }
+  /* スマホでは本体の画面と同じ幅にする(.screen-body の左右24pxだけ)。LPの余白(--pad)と
+     カードの余白が重なると、本体より約40px狭くなり、32pxの英文(convenience など)が
+     1語に収まらず途中で折れていた。 */
+  /* 2026-10-06 HARU様「携帯では、クイズがWebサイトの一部のように見える。Webはうまくできている」:
+     角・左右の線を消して画面いっぱいにしていたため、白い帯=ページの続きに見えていた。
+     PCと同じ「浮いたカード」にする。幅は、画面の端から8px+線1px+中15px=左右24pxずつで、
+     前と同じ(中身の幅は変わらない)。 */
+  @media (max-width: 599px) {
+    .try-card { margin-left: calc(8px - var(--pad)); margin-right: calc(8px - var(--pad)); border-radius: 18px; padding: 28px 15px; }
+  }
+  /* ---- ここから下の .try-card 内は、harmonyhorizon.foreigners
+     speakup/css/tokens.css のトークンを**値ごとそのまま**カードに置き、
+     speakup/css/main.css の規則を**そのまま**写したもの(2026-09-29
+     Source of Truth 監査)。以前はLP側の似た色(--cream-soft等)に
+     読み替えていて、行間・点の色・余白などが本体とずれていた。
+     .note/.btn-primary/.btn-small などはLP本体にも同名の規則があるので、
+     頭に .try-card を付けて、カードの外へ漏れないようにしている。 ---- */
+  .try-card {
+    --ink: #221D18; --surface: #FFFFFF;
+    --accent-fill: #E2A33D; --accent-fill-light: #E9BA6E; --accent-line: #A3782D; --accent-text: #694D11;
+    --accent-text-border: rgba(105, 77, 17, 0.45); --accent-wash: #F3E4C6; --accent-tint: #F9F1E4;
+    --ink-wash: #F0EFEC; --ink-hair: rgba(34, 29, 24, 0.14); --ink-wash-2: #F7F6F4;
+    --muted: #5C5548; --neutral: #A69C8C; --line: #E8E1D4;
+    --font-gothic: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Yu Gothic', sans-serif;
+    --font-latin: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Yu Gothic', sans-serif;
+    --radius: 0px; --radius-sm: 6px; --radius-bubble: 16px; --radius-photo: var(--radius-bubble);
+    --lh-heading: 1.5; --lh-base: 1.8; --lh-read: 1.9;
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px;
+    --text-hero-en: 32px; --font-phrase: var(--text-hero-en);
+  }
+  /* main.css .screen-body(中身の間は32px)。上下左右の余白はカードが持つ。 */
+  .try-card .screen-body { display: flex; flex-direction: column; gap: var(--space-6); }
+  .try-card .body-text { font-size: var(--text-md); line-height: var(--lh-read); color: var(--ink); white-space: pre-line; }
+  .try-card .scene-block { display: block; }
+  .try-card .scene-block .situation-line { margin: 12px 0 0; word-break: keep-all; overflow-wrap: anywhere; } /* 語の途中(キ／ョロ)で折らない。<wbr> の所でだけ折る */
+  .try-card .scene-holder { width: 100%; border-radius: var(--radius-photo); overflow: hidden; }
+  .try-card .scene-image { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-photo); background: var(--line); }
+  .try-card .next-block { display: flex; flex-direction: column; gap: var(--space-4); }
+  .try-card .next-block > * { margin-top: 0; }
+  .try-card .note { background: var(--ink-wash); border: 1px solid var(--ink-hair); border-radius: var(--radius); padding: 12px 16px; }
+  .try-card .note p { margin: 0; font-size: var(--text-md); line-height: var(--lh-read); color: var(--ink); white-space: pre-line; }
+  .try-card .note p + p { margin-top: 4px; }
+  .try-card .lead-mark { font-weight: 700; background: linear-gradient(transparent 45%, var(--accent-fill-light) 45%); -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 2px; }
+  .try-card .btn-row { display: flex; flex-direction: column; gap: var(--space-3); }
+  .try-card .btn-primary {
+    display: flex; align-items: center; justify-content: center; gap: var(--space-2); width: 100%;
+    font-family: var(--font-gothic); font-size: var(--text-lg); font-weight: 700; line-height: 1.3; text-align: center;
+    color: var(--ink); background: var(--accent-fill); border: none; border-radius: 0; padding: var(--space-2) 20px;
+    cursor: pointer; min-height: 56px; box-shadow: 0 3px 8px rgba(34, 29, 24, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    transition: transform 0.08s ease, box-shadow 0.08s ease; -webkit-tap-highlight-color: transparent;
+  }
+  .try-card .btn-primary:active { transform: scale(0.97); }
+  .try-card .btn-primary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .try-card .btn-arrow { color: var(--accent-line); }
+  .try-card .btn-primary .btn-arrow { color: var(--ink); }
+  .try-card .btn-small {
+    font-family: var(--font-gothic); font-size: var(--text-sm); font-weight: 700; color: var(--accent-text); background: none;
+    border: 1.5px solid var(--accent-text-border); border-radius: 0; padding: 9px 18px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .try-card .btn-link {
+    display: inline-block; background: none; border: none; color: var(--accent-text); font-family: var(--font-gothic);
+    font-size: var(--text-sm); text-decoration: underline; padding: var(--space-2) 0; margin-top: var(--space-2); cursor: pointer;
+  }
+  .try-card .nav-row { display: flex; gap: var(--space-3); }
+  .try-card .nav-row > button { flex: 1 1 auto; width: auto; margin-top: 0; }
+  /* .btn-primary 等の display:flex が [hidden] の既定を上書きしてしまうため明示 */
+  .try-card [hidden] { display: none !important; }
+  /* ---- ここから harmonyhorizon.foreigners の「言い方を選ぶ」画面
+     (js/earToVoice.js stepChoosePhrase + js/ui.js renderScreenHead/
+     modeRow + css/main.css)の、クラス名・数値ともそのままの移植。
+     HARU様2026-09-30「添付のスクリーンショットと1ピクセルも変えずに
+     再現してください」。色・行間は、上で .try-card に置いた本体の
+     トークン(--accent-text/--ink-wash/--muted 等)をそのまま使う。
+     class名の頭に ph- を付け、このLP既存の .chip/.progress 等と
+     衝突しないようにした(中身・数値は本体のまま)。 ---- */
+  /* 本体は見出し(.topbar 下余白16px)の下に .screen-body(上余白32px)なので、間は48px。 */
+  .ph-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 48px; }
+  .ph-cat { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; background: none; border: none; padding: 0; cursor: default; }
+  .ph-cat-top-row { display: flex; align-items: center; gap: 8px; }
+  .ph-cat-mark { flex: none; line-height: 0; }
+  .ph-cat-mark svg { width: 22px; height: 22px; display: block; }
+  .ph-cat-eyebrow { font-weight: 700; font-size: var(--text-lg); line-height: 1.3; letter-spacing: 0.03em; color: var(--ink); }
+  .ph-topbar-right { flex: none; }
+  .ph-progress { margin: 0; font-size: var(--text-md); font-weight: 700; letter-spacing: 0.04em; color: var(--muted); }
+  .ph-journey-mode { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2) var(--space-3); margin: 0; }
+  .ph-mode-name { display: inline-flex; align-items: center; padding: 6px 18px; border-radius: 999px; background: var(--accent-tint); color: var(--accent-text); font-family: var(--font-gothic); font-size: var(--text-lg); font-weight: 700; line-height: 1.6; white-space: nowrap; }
+  /* js/ui.js modeRow + main.css .mode-name.is-enter(2026-09-30 HARU様「全タイトルに動きを」)。
+     札が上からふわっと入り、金の輪が外へ広がる。練習の種類が変わった時(.is-changed)は輪を2回。
+     このデモの3画面は、どれも前の画面と種類が違う(スピーキング→リスニング＆スピーキング→
+     シミュレーション)ので、本体と同じく3つとも2回。 */
+  .ph-mode-name.is-enter { animation: modeIn 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both, modeGlow 1.2s ease-out 300ms 1; }
+  .ph-mode-name.is-enter.is-changed { animation: modeIn 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both, modeGlow 1.2s ease-out 300ms 2; }
+  @keyframes modeIn { from { opacity: 0; transform: translateY(-8px) scale(0.92); } to { opacity: 1; transform: none; } }
+  @keyframes modeGlow {
+    0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-fill) 60%, transparent); }
+    100% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--accent-fill) 0%, transparent); }
+  }
+  @media (prefers-reduced-motion: reduce) { .ph-mode-name.is-enter { animation: none; } }
+  .ph-screen-title { font-family: var(--font-gothic); font-weight: 700; font-size: var(--text-xl); line-height: var(--lh-heading); margin: 0 0 var(--space-2) 0; letter-spacing: 0; color: var(--ink); }
+  .ph-settings-collapsible { display: flex; flex-direction: column; align-items: center; }
+  .ph-say-carousel { display: flex; flex-direction: column; gap: 24px; }
+  .ph-carousel-card { position: relative; background: var(--ink-wash); border-radius: 0; padding: 24px; min-height: 72px; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+  .ph-carousel-head { display: flex; flex-direction: column; gap: 12px; }
+  .ph-choice-pos-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .ph-choice-pos { margin: 0; color: #4B3325; line-height: 1; } /* --umber */
+  .ph-choice-pos-n { font-size: var(--text-3xl); font-weight: 700; }
+  .ph-choice-pos-of { font-size: var(--text-md); font-weight: 400; }
+  .ph-badge-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .ph-chip { display: inline-block; flex: none; white-space: nowrap; background: var(--accent-wash); color: var(--accent-text); font-size: var(--text-sm); font-weight: 700; line-height: 1.4; border-radius: 999px; border: 1.5px solid transparent; padding: 4px 12px; }
+  .ph-chip-outline { background: transparent; border-color: var(--accent-line); }
+  .ph-carousel-stack { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .ph-carousel-gloss { margin: 0; font-size: var(--text-lg); font-weight: 700; line-height: var(--lh-heading); color: var(--ink); text-wrap: balance; }
+  .ph-carousel-nav { display: flex; justify-content: center; align-items: center; gap: 24px; margin: 0; }
+  .ph-carousel-arrow {
+    flex: none; width: 48px; height: 48px; padding: 0; background: var(--surface); border: 1px solid var(--ink-hair);
+    border-radius: 50%; font-size: var(--text-xl); line-height: 1; color: var(--ink); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent;
+  }
+  .ph-carousel-arrow:active { background: var(--ink-wash); }
+  /* LPだけ(HARU様 2026-09-29): 1つ目だけ聞いて「選択肢は1つ」と思わないように、
+     1つ目が鳴り終わった瞬間に「›」へ本体と同じ金の輪(modeGlow)を3回。矢印を押したら二度と出さない。
+     「あと2つ」は聞いていない言い方の数(全部聞いたら消える)。 */
+  .ph-carousel-arrow.is-hint { border-color: var(--accent-line); animation: modeGlow 1.2s ease-out 3; }
+  .ph-remain { margin-left: 12px; font-size: var(--text-sm); font-weight: 700; color: var(--accent-text); vertical-align: 0.15em; }
+  @media (prefers-reduced-motion: reduce) { .ph-carousel-arrow.is-hint { animation: none; } }
+  .ph-audio-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0; background: none; border: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .ph-audio-btn-circle {
+    flex: none; width: 56px; height: 56px; border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 34% 28%, #7a6e64 0%, #4a413a 38%, var(--ink) 72%, #120e0b 100%);
+    box-shadow: 0 14px 28px rgba(34,29,24,.32), 0 5px 10px rgba(34,29,24,.28), inset 0 2px 2px rgba(255,255,255,.28), inset 0 -6px 12px rgba(0,0,0,.38);
+  }
+  .ph-audio-btn-circle svg { width: 24px; height: 24px; margin-left: 3px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.45)); }
+  .ph-audio-btn.playing .ph-audio-btn-circle { box-shadow: 0 0 0 6px #F3E4C6, 0 14px 28px rgba(34,29,24,.32), 0 5px 10px rgba(34,29,24,.28), inset 0 2px 2px rgba(255,255,255,.28), inset 0 -6px 12px rgba(0,0,0,.38); }
+  /* ---- ここから harmonyhorizon.foreigners speakup/js/ui.js + css/main.css
+     の会話(chat-thread)の、クラス名・数値・トークンともそのままの写し。
+     2026-09-29 再監査で、行間(--lh-base/--lh-read)・入力中の点・
+     続けて話す時の詰め(.is-followup)・
+     「意味と英文を見る」(.btn-link。2026-10-02 から相手のセリフの下はこれ1つ)・自分の番の金の輪(.is-your-turn)・
+     ことばのメモ(.chat-word-note)・なぜ聞き取れない？(.tip-*)が
+     本体と違っていた/抜けていたので、本体の現在の規則で置き換えた。 ---- */
+  .chat-thread { display: flex; flex-direction: column; gap: var(--space-4); }
+  .chat-row { display: flex; animation: chatRowIn 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.05) both; }
+  .chat-row.is-followup { margin-top: -8px; }
+  .chat-row.is-partner { justify-content: flex-start; }
+  .chat-row.is-you { justify-content: flex-end; }
+  @keyframes chatRowIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .chat-col { max-width: 92%; min-width: 0; display: flex; flex-direction: column; padding-left: 48px; }
+  .chat-row.is-you .chat-col { align-items: flex-end; padding-left: 0; padding-right: 48px; }
+  .chat-head { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-1) -48px; }
+  .chat-row.is-you .chat-head { margin: 0 -48px var(--space-1) 0; flex-direction: row-reverse; }
+  .chat-avatar { flex: none; width: 40px; height: 40px; border-radius: 999px; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
+  .chat-avatar.is-partner { background: var(--surface); border: 1px solid var(--line); color: var(--muted); }
+  .chat-avatar.is-you { background: var(--ink); color: var(--surface); }
+  .chat-avatar-icon { width: 100%; height: 100%; display: block; }
+  .chat-sender { font-family: var(--font-gothic); font-size: var(--text-sm); color: var(--muted); margin: 0; }
+  .chat-bubble { border-radius: var(--radius-bubble); padding: 16px 18px; border: 1px solid var(--line); overflow-wrap: anywhere; }
+  .chat-typing { display: flex; align-items: center; gap: 5px; border-radius: 999px; padding: 14px 16px; }
+  .typing-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--neutral); animation: chatTypingDot 1.1s ease-in-out infinite; }
+  .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes chatTypingDot { 0%, 60%, 100% { transform: translateY(0); opacity: 0.45; } 30% { transform: translateY(-4px); opacity: 1; } }
+  .chat-row.is-voice-row .chat-col { width: 92%; }
+  .chat-row.is-voice-row .chat-bubble { width: 100%; }
+  .chat-bubble.is-partner { background: var(--surface); }
+  .chat-bubble.is-you { background: var(--ink-wash); }
+  .chat-bubble.is-said { border-color: var(--accent-fill); }
+  .chat-ja { font-family: var(--font-gothic); font-size: var(--text-md); line-height: var(--lh-read); font-weight: 400; color: var(--ink); margin: 0; }
+  .chat-en { font-family: var(--font-latin); font-size: var(--text-lg); line-height: var(--lh-base); color: var(--ink); margin: 6px 0 0; }
+  .chat-bubble.is-you .chat-en { font-size: var(--font-phrase); line-height: 1.3; letter-spacing: -0.005em; font-weight: 800; border-left: 4px solid var(--accent-fill); padding-left: var(--space-3); text-wrap: balance; margin: var(--space-3) 0 0; }
+  /* 2026-11-04 HARU様「自分が言うべきフレーズは、文章（答え）が見えているので意味がない。文字をぼやかして」:
+     体験の中の「あなた」の英文は、文字に頼らず音で真似するため、ぼかす。相手の英文（「意味と英文を見る」）はそのまま。 */
+  .try-card .chat-bubble.is-you .chat-en:not(.is-shown) { filter: blur(8px); -webkit-user-select: none; user-select: none; cursor: pointer; }
+  /* 見たい人は「タップで見る」(または英文)を押すと、ぼかしが外れる。 */
+  .chat-ja-meaning { font-size: var(--text-md); line-height: var(--lh-read); color: var(--ink); margin: 6px 0 0; }
+  .chat-voice { width: 100%; display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .chat-voice:first-child { margin-top: 0; }
+  /* コース本体 main.css と同じ(2026-10-06): 前の兄弟が隠れているだけの時も上を空けない(相手の吹き出しの▶聞くが下寄りだった) */
+  .chat-voice:not(:not([hidden]) ~ .chat-voice) { margin-top: 0; }
+  .chat-voice:disabled { cursor: default; }
+  .chat-voice-label { flex: none; display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-gothic); font-size: var(--text-sm); font-weight: 700; color: var(--accent-text); white-space: nowrap; }
+  .chat-voice-label svg { width: 18px; height: 18px; margin-right: 0; }
+  .chat-wave { flex: 1 1 auto; display: flex; align-items: center; gap: 2px; height: 24px; min-width: 0; overflow: hidden; }
+  .chat-wave i { flex: 1 1 0; min-width: 2px; border-radius: 2px; background: var(--ink-hair); display: block; }
+  .chat-voice.playing .chat-wave i { background: var(--accent-line); }
+  .chat-under { align-self: flex-start; margin: 6px 0 0 4px; }
+  .chat-under-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+  .chat-under-links .btn-link { padding: 4px 0; }
+  .chat-under-block { align-self: stretch; width: 100%; margin-top: 8px; }
+  .chat-link { font-size: var(--text-sm); }
+  .chat-word-note { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--ink-hair); }
+  .chat-word-note-must { margin: 0 0 var(--space-2); line-height: 1; } /* 本体 main.css と同じ(MUSTの札・見出しの上) */
+  .chat-word-note-word { margin: 0; font-weight: 700; line-height: var(--lh-heading); display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-2); }
+  .chat-word-note-en { font-family: var(--font-latin); font-size: var(--text-lg); color: var(--accent-text); }
+  .chat-word-note-mean { font-size: var(--text-md); color: var(--ink); }
+  .chat-word-note-text { margin: var(--space-2) 0 0; font-size: var(--text-md); line-height: var(--lh-read); color: var(--ink); white-space: pre-line; }
+  .chat-tail { display: flex; flex-direction: column; gap: var(--space-5); }
+  .chat-tail:empty { display: none; }
+  .chat-tail > * { margin-top: 0; margin-bottom: 0; }
+  /* LPだけ(HARU様 2026-09-29「なんかしら言ったを押す前まではアイコンが目立つように」
+     →「光が弱すぎて気がつかない」):本体は輪を2回広げて止めるが、LPは押すまで光り続ける。
+     輪は4px。その外に半透明の金の輪(12px)とぼかした光が、1.6秒で1回ふくらんで戻る。
+     ちかちかする点滅にはしない(光に敏感な人への配慮。動きを減らす設定では止める)。 */
+  .chat-row.is-your-turn .chat-avatar { box-shadow: 0 0 0 4px var(--accent-fill); animation: yourTurnBreath 1.6s ease-in-out infinite; }
+  @keyframes yourTurnBreath {
+    0%, 100% { box-shadow: 0 0 0 4px var(--accent-fill), 0 0 0 4px color-mix(in srgb, var(--accent-fill) 0%, transparent), 0 0 0 0 color-mix(in srgb, var(--accent-fill) 0%, transparent); }
+    50%      { box-shadow: 0 0 0 4px var(--accent-fill), 0 0 0 12px color-mix(in srgb, var(--accent-fill) 45%, transparent), 0 0 20px 14px color-mix(in srgb, var(--accent-fill) 55%, transparent); }
+  }
+  .chat-row.is-your-turn .chat-bubble { border-color: var(--accent-line); }
+  .chat-row.is-your-turn .chat-sender { color: var(--accent-text); font-weight: 700; }
+  @keyframes yourTurnGlow {
+    0%   { box-shadow: 0 0 0 3px var(--accent-fill), 0 0 0 0 color-mix(in srgb, var(--accent-fill) 60%, transparent); }
+    100% { box-shadow: 0 0 0 3px var(--accent-fill), 0 0 0 14px color-mix(in srgb, var(--accent-fill) 0%, transparent); }
+  }
+  /* js/ui.js tipAccordion/accordionItem/listeningBody(「なぜ聞き取れない？」) */
+  .tip-stack { display: flex; flex-direction: column; gap: 10px; }
+  /* LPだけ: 白い吹き出しの下に白い箱が続くと目が迷う(HARU様 2026-09-29)ので、本体の .note と同じ淡い地(--ink-wash)を敷く。
+     中のラベルは同じ地だと消えるので白(--surface)にする。 */
+  .tip-acc { background: var(--ink-wash); border: 1.5px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: 0 6px 18px rgba(34, 29, 24, 0.05); }
+  .tip-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: none; border: none; padding: 13px 16px; font-family: var(--font-gothic); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .tip-toggle:focus-visible { outline: 2px solid var(--accent-line); outline-offset: -2px; }
+  .tip-toggle-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .tip-toggle-title { font-weight: 700; font-size: var(--text-md); color: var(--ink); }
+  .tip-chevron { width: 18px; height: 18px; color: var(--muted); transition: transform 0.2s ease, color 0.2s ease; flex-shrink: 0; }
+  .tip-toggle[aria-expanded="true"] .tip-chevron { transform: rotate(90deg); color: var(--accent-text); }
+  .tip-body { font-size: var(--text-md); color: var(--ink); line-height: var(--lh-read); padding: 0 16px 16px; border-top: 1px solid var(--line); }
+  .tip-listen { padding-top: 12px; }
+  .tip-listen-cap { display: block; font-size: var(--text-xs); color: var(--muted); }
+  .tip-listen-kana { margin: 2px 0 0; font-size: var(--text-lg); color: var(--ink); line-height: var(--lh-read); }
+  .tip-listen-list { list-style: none; margin: 0; padding: 0; }
+  .tip-listen-item { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--ink-hair); }
+  .tip-listen-label { display: block; width: fit-content; font-weight: 700; font-size: var(--text-xs); color: var(--accent-text); background: var(--surface); border-radius: var(--radius-sm); padding: var(--space-1) var(--space-2); margin: 0 0 var(--space-2) 0; }
+  .tip-listen-text { margin: 0; font-size: var(--text-md); color: var(--ink); line-height: var(--lh-read); }
+  @media (prefers-reduced-motion: reduce) {
+    .chat-row { animation: none; }
+    .typing-dot { animation: none; opacity: 0.7; }
+    .chat-row.is-your-turn .chat-avatar { animation: none; }
+    .tip-chevron { transition: none; }
+  }
+  /* LPだけの物: 会話を終えた後の購入の案内(本体の「終わる ＞」の席)。 */
+  /* 会話を最後まで終えた時の締め(HARU様 2026-09-29「作業終了ではなく、達成感を感じて
+     褒められて嬉しくなる終了画面に」)。本体の copy.branches.chatBranchDone の .note の代わり。
+     新しい色・書体は足さず、本体の6段階の文字サイズだけで強弱を付ける:
+     英語の褒め言葉 = --text-3xl(本体で「Welcome back!」のような演出だけに使う一番大きい段)/
+     「最後まで会話できました。」= 画面見出しと同じ --text-xl 太字 / 添え書き = 本文 --text-md。
+     紙吹雪・星・絵文字は使わない。会話との間は細い罫線と48pxで区切る。 */
+  .try-done { text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--space-3); border-top: 1px solid var(--ink-hair); padding-top: var(--space-7); animation: chatRowIn 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.05) both; }
+  .try-done p { margin: 0; }
+  .try-done-en { font-family: var(--font-latin); font-size: var(--text-3xl); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
+  .try-done-title { font-size: var(--text-xl); font-weight: 700; line-height: var(--lh-heading); color: var(--ink); }
+  .try-done-sub { font-size: var(--text-md); line-height: var(--lh-read); color: var(--muted); }
+  /* 360px幅だけ1行に入らないので、意味の切れ目で折る(「。」だけが次の行に落ちないように)。 */
+  .try-done-br { display: none; }
+  @media (max-width: 370px) { .try-done-br { display: inline; } }
+  .try-done .try-done-cta { margin-top: var(--space-6); text-decoration: none; word-break: keep-all; }
+  /* 終了画面のボタンはページ内の値段(#price)へ運ぶ(HARU様 2026-09-29)。固定ヘッダーの下に「PRICE」が隠れないよう少し余白を取る。 */
+  #price, #try-it { scroll-margin-top: 24px; } /* #try-it: 一番上の「まずは無料で体験する」から飛んだ時、見出しがヘッダーに接していた */
+  /* 「コースでもっと挑戦する」は狭い画面で「挑／戦」と語の途中で折れないよう、<wbr>(コースで の後)でだけ折る。 */
+  @media (prefers-reduced-motion: reduce) { .try-done { animation: none; } }
+  /* speakup/js/ui.js voiceSpeedControls・segControl・
+     collapsibleVoiceSpeedControls の見た目のそのままの移植(クラス名・
+     数値とも同じ)。色トークンだけ、このLPの命名(--line/--gold/
+     --cream-soft/--ink-soft)に読み替えた。 */
+  .seg { display: grid; grid-template-columns: 1fr 1fr; width: 100%; background: var(--surface); border: 1px solid var(--ink-hair); border-radius: 0; padding: 3px; gap: 2px; }
+  .seg-btn { border: none; background: none; border-radius: 0; padding: 8px 10px; font-family: var(--font-gothic); font-size: var(--text-sm); font-weight: 400; color: var(--muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.3; min-width: 0; -webkit-tap-highlight-color: transparent; }
+  .seg-btn .seg-sub { font-family: var(--font-gothic); font-size: var(--text-sm); letter-spacing: 0.08em; opacity: 0.75; }
+  .seg-btn[aria-checked="true"] { background: var(--ink-wash); color: var(--ink); font-weight: 700; }
+  .seg-btn:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 2px; }
+  .controls-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+  .controls-row .seg { width: auto; flex: 1 1 150px; max-width: 210px; }
+  .controls-row .seg-btn { padding: 10px 4px; }
+  .controls-row .seg-label { font-size: var(--text-md); white-space: nowrap; }
+  .controls-row .seg-sub { white-space: nowrap; }
+  .audio-tools-row { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .settings-toggle { display: inline-flex; align-items: center; gap: 7px; border: 1.5px solid var(--line); background: var(--surface); border-radius: 0; padding: 7px 14px; font-family: var(--font-gothic); font-size: var(--text-xs); font-weight: 700; color: var(--muted); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease; }
+  .settings-toggle:active { transform: scale(0.97); }
+  /* LPだけ(HARU様 2026-09-30「声・速さのトグルに気がつくように。指が出てくるとかでも」):
+     会話の画面を開いた時、まだ一度も「声・速さ」を開いていなければ、指のアイコンが2回タップして消え、
+     トグルに「›」と同じ金の輪(modeGlow)を3回。押したら二度と出さない。コースには無い。 */
+  .settings-toggle { position: relative; }
+  .settings-toggle.is-hint { border-color: var(--accent-line); animation: modeGlow 1.2s ease-out 3; }
+  .tap-finger { position: absolute; right: -14px; bottom: -26px; width: 34px; height: 34px; pointer-events: none; color: var(--ink); opacity: 0; animation: tapFinger 2.6s ease-in-out 1 forwards; }
+  .tap-finger svg { width: 100%; height: 100%; display: block; fill: var(--surface); stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 2px rgba(0,0,0,.25)); }
+  @keyframes tapFinger {
+    0%   { opacity: 0; transform: translate(10px, 10px); }
+    15%  { opacity: 1; transform: translate(0, 0); }
+    28%  { transform: translate(-3px, -3px) scale(0.88); }
+    40%  { transform: translate(0, 0) scale(1); }
+    53%  { transform: translate(-3px, -3px) scale(0.88); }
+    65%  { opacity: 1; transform: translate(0, 0) scale(1); }
+    100% { opacity: 0; transform: translate(6px, 6px); }
+  }
+  @media (prefers-reduced-motion: reduce) { .settings-toggle.is-hint { animation: none; } .tap-finger { display: none; } }
+
+  .settings-toggle:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 2px; }
+  .settings-toggle[aria-expanded="true"] { border-color: var(--accent-line); color: var(--accent-text); background: var(--accent-tint); }
+  .settings-toggle-icon { width: 16px; height: 16px; flex-shrink: 0; }
+  .settings-toggle-label { white-space: nowrap; }
+  .settings-toggle-chevron { width: 14px; height: 14px; flex-shrink: 0; transition: transform 0.2s ease; }
+  .settings-toggle[aria-expanded="true"] .settings-toggle-chevron { transform: rotate(180deg); }
+  .settings-panel { width: 100%; margin-top: 12px; animation: settings-panel-in 0.18s ease; }
+  .settings-panel .controls-row { margin-top: 0; }
+  @keyframes settings-panel-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ---------------- Problem ---------------- */
+  /* Try It と同じ地色なので、上下の余白が2つ重なって広すぎた(HARU様 2026-09-29)。Try It の下の余白だけ残す。 */
+  /* 2026-10-06 削除: #try-it + section { padding-top: 0; }。Try It の下が同じ地色の Problem だった頃の物。
+     今は白い Why It Sticks が来るので、上の余白が0で詰まって見えていた(HARU様「上と下にもっとスペースを」)。 */
+  .card-list { display: flex; flex-direction: column; gap: 12px; margin: 28px 0; }
+  /* 2026-10-06 HARU様「カードが背景と同じ色にしか見えない」: カードは元から白(#FFF)、地は #FDFCFA でほぼ同じ白。
+     白をこれ以上白くはできないので、細い線と、はっきりした影で縁を見せる。 */
+  .card-list .item {
+    display: flex; gap: 14px; align-items: flex-start; background: #FFFFFF; border-radius: 14px;
+    padding: 17px 21px; border: 1px solid var(--line); /* 線1px分だけ内側を減らし、中の文字の幅は前と同じ */
+    box-shadow: 0 1px 3px rgba(26,20,16,0.06), 0 6px 18px -6px rgba(26,20,16,0.16);
+  }
+  .card-list .dot { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: var(--stone-deep); margin-top: 15px; }
+  .card-list p { margin: 0; font-size: var(--text-md); line-height: 1.8; }
+  /* HARU の紹介(2026-10-05)。色・大きさは既存の値だけ。 */
+  .haru-intro { display: flex; align-items: center; gap: 20px; margin: 28px 0; }
+  .haru-intro img { width: 112px; height: 112px; object-fit: cover; object-position: 50% 25%; border-radius: 50%; display: block; }
+  .haru-name { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--text-sm); color: var(--stone-deep); letter-spacing: .12em; }
+  .haru-lead { margin: 4px 0 0; font-weight: 700; font-size: var(--text-md); line-height: 1.6; color: var(--ink); }
+  /* おさらいの仕組みの小見出し(2026-10-06)。h2 より小さく、本文より大きく。既存の値だけ。 */
+  /* 2026-10-07 h3 の上限 20px に下げ、本文の太字と同じ大きさになったので、大きさではなく区切り線と余白で節の変わり目を示す */
+  /* 2026-11-04 HARU様「見出しの改行・節と段落の間隔をそろえる」: 見出しは語のまとまりで折り返し、
+     短い見出しは1行に収める。段落の間は1.4行ぶん、節の中の小見出しの上は節の余白と同じ。 */
+  h2 { word-break: keep-all; text-wrap: balance; }
+  .prose > p { margin: 0 0 1.4em; }
+  .prose > p:last-child { margin-bottom: 0; }
+  .prose > .who-list { margin: 4px 0 32px; }
+  .prose > .review-head { margin: 36px 0 28px; }
+  .sub-block { margin-top: var(--section-pad); }
+  .review-head { margin: 40px 0 0; padding-top: 32px; border-top: 1px solid var(--line); font-size: var(--text-md); line-height: 1.5; color: var(--gold);  /* 2026-10-07 前後の太字と同じ黒だと見出しに見えない(審査の指摘)。この節の結論なので金で立てる */ word-break: keep-all; }
+  /* 2026-10-06 HARU様「文字の大きさルール守ってる？」: 18px・灰で、下のカード(20px・--ink)より小さく薄く、
+     カードの見出しなのに注記に見えていた。カードの太字と同じ 20px・--ink にそろえる。 */
+  .haru-voices-cap { margin: 32px 0 0; font-size: var(--text-md); font-weight: 700; color: var(--ink); }
+  .haru-voice-name { display: block; margin-top: 6px; font-size: var(--text-xs); color: var(--ink-soft); }
+  /* 受講者の声(2026-10-06 HARU様「一流のプロは生徒のコメントをこんな軽く置く？」)。
+     箇条書きの点をやめ、引用符・本人の言葉の中の一番大事な一文を太字・名前を下に。
+     文は student-voices.html のまま(足さない・作らない)。 */
+  .voice-list { display: flex; flex-direction: column; gap: 16px; margin: 20px 0 0; }
+  .voice { margin: 0; background: #FFFFFF; border: 1px solid var(--line); border-left: 4px solid var(--gold-bright);
+    border-radius: 14px; padding: 22px 21px 20px; box-shadow: 0 1px 3px rgba(26,20,16,0.06), 0 6px 18px -6px rgba(26,20,16,0.16); }
+  .voice-mark { display: block; font-size: 48px; line-height: 0.6; height: 22px; color: var(--gold-bright); font-weight: 700; }
+  .voice blockquote { margin: 0; font-size: var(--text-md); line-height: 1.9; color: var(--ink); }
+  .voice blockquote strong { font-weight: 700; background: linear-gradient(transparent 60%, #F3E4C6 60%); }
+  .voice figcaption { margin-top: 12px; font-size: var(--text-md); font-weight: 700; color: var(--ink); }
+  .voice figcaption span { display: block; font-size: var(--text-xs); font-weight: 400; color: var(--stone-deep); }
+
+  /* ---------------- Method (steps) ---------------- */
+  /* 2026-08-08 Harumi指摘: 暗い背景のセクションが多すぎた(hero/method/
+     最後のCTAの3箇所)。heroだけ残し、ここは明るい背景に変える。 */
+  .method-steps { display: flex; flex-direction: column; gap: 12px; margin-top: 40px; }
+  .method-steps .row {
+    display: flex; gap: clamp(14px, 2.5vw, 22px); align-items: baseline; flex-wrap: wrap;
+    background: #FFFFFF; border: 1px solid var(--line); border-radius: 14px;
+    padding: 16px clamp(18px, 2.5vw, 24px); box-shadow: var(--shadow-soft);
+  }
+  .method-steps .n { font-family: var(--font-display); font-weight: 500; font-size: var(--text-md); color: var(--stone-deep); }
+  .method-steps .t { font-family: var(--font-display); font-weight: 500; font-size: var(--text-sm); min-width: 130px; color: var(--ink); }
+  .method-steps .d { flex: 1 1 220px; font-size: var(--text-md); color: var(--ink-soft); }
+
+
+  /* ---------------- Who list ---------------- */
+  .who-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; margin-top: 36px; }
+  @media (max-width: 700px) { .who-list { grid-template-columns: 1fr; } }
+  .who-item { display: flex; gap: 14px; align-items: flex-start; border-top: 1px solid var(--line); padding-top: 16px; }
+  .who-item .mark { font-family: var(--font-display); font-style: normal; font-weight: 700; color: var(--stone-deep); font-size: var(--text-md); min-width: 22px; }
+  .who-item p { margin: 0; font-size: var(--text-sm); }
+  /* 対象を絞る一言(HARU様 2026-09-30)。既存の文字・色の値だけを使う。 */
+  /* 2026-10-07 読む文は左揃え(CLAUDE.md「揃え方」)。中央だと折り返しがのこぎり状になる */
+  .who-note { margin: 28px 0 0; font-size: var(--text-sm); color: var(--ink-soft); word-break: keep-all; }
+
+  /* ---------------- Price ---------------- */
+  .price-card {
+    max-width: 460px; margin: 40px auto 0; background: #FFFFFF; border: 1px solid var(--line); border-radius: 22px;
+    padding: clamp(32px, 5vw, 44px); text-align: center; box-shadow: var(--shadow-card);
+  }
+  .price-card .label { font-size: var(--text-xs); letter-spacing: 0.14em; color: var(--stone-deep); font-weight: 500; margin-bottom: 6px; }
+  .price-card .product { font-family: var(--font-display); font-weight: 500; font-size: var(--text-sm); color: var(--ink); margin-bottom: 18px; }
+  .price-card .amount { font-family: var(--font-display); font-weight: 700; font-size: var(--text-3xl); color: var(--ink); line-height: 1; }
+  .price-card .note { font-size: var(--text-md); color: var(--ink-soft); margin: 8px 0 26px; }
+  .price-card hr { border: none; height: 1px; background: var(--line); margin-bottom: 24px; }
+  .price-card .includes { text-align: left; display: flex; flex-direction: column; gap: 11px; margin-bottom: 30px; }
+  .price-card .includes div { display: flex; gap: 10px; font-size: var(--text-md); }
+  .price-card .includes .ck { color: var(--stone-deep); font-weight: 500; }
+
+  /* ---------------- FAQ ---------------- */
+  .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 36px; }
+  .faq-item { background: #FFFFFF; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 1px 3px rgba(26,20,16,0.06), 0 6px 18px -6px rgba(26,20,16,0.16); } /* .card-list .item と同じ影(2026-10-06) */
+  .faq-item summary {
+    list-style: none; cursor: pointer; padding: 18px 22px; display: flex; align-items: center; justify-content: space-between;
+    font-weight: 500; font-size: var(--text-md); color: var(--ink);
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary .sign { color: var(--stone-deep); font-size: var(--text-sm); font-weight: 400; transition: transform 0.25s ease; }
+  .faq-item[open] summary .sign { transform: rotate(45deg); }
+  .faq-item .a { padding: 0 22px 20px; font-size: var(--text-md); color: var(--ink-soft); line-height: 1.85; }
+
+  /* ---------------- CTA band ---------------- */
+  /* 2026-08-27: 読む文章の中央揃えをやめる。
+     日本語の本文を中央に置くと、左右どちらの端もそろわず、のこぎり状に
+     なる。折り返しは端末の幅で変わるので、「ん。」「れない。」のような
+     1〜3文字の行が必ず出る。www のトップページは全部左揃えで、
+     だから上品に見えている（追補4 §170-B）。
+     中央に置いてよいのは、**折り返さない短いもの**だけ。 */
+  .cta-band { text-align: left; }
+  /* 2026-10-06 HARU様「PCで左寄せと中央がまばら」: 帯を左揃えにした後もこの段落だけ margin auto で中央に残っていた。 */
+  .cta-band .lede { max-width: 480px; margin-left: 0; margin-right: 0; }
+  /* 2026-08-08: 「暗すぎる」の指摘を受けhero含め全体を明るくしたが、
+     引き締めの一箇所として最後のCTAだけ濃色に戻す(Harumi了承)。 */
+  .cta-band.on-dark {
+    background:
+      radial-gradient(ellipse 800px 360px at 50% 0%, rgba(192,143,62,0.18), transparent 65%),
+      linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+  }
+  .cta-band.on-dark .eyebrow { color: var(--gold-bright); }
+  .cta-band.on-dark .eyebrow::before { background: var(--gold-bright); }
+  /* 2026-09-29 HARU様要望: 携帯だけ、最後のCTA(価格ボタンの節)の黒背景を
+     できるだけ減らしたい。卓上は2026-08-08にHaruみ了承済みの濃色のまま
+     残す。 */
+  @media (max-width: 899px) {
+    .cta-band.on-dark {
+      background: linear-gradient(180deg, var(--cream) 0%, var(--cream-soft) 100%);
+    }
+    .cta-band.on-dark .eyebrow { color: var(--gold); }
+    .cta-band.on-dark .eyebrow::before { background: var(--gold); }
+    .cta-band.on-dark h1, .cta-band.on-dark h2, .cta-band.on-dark h3 { color: var(--ink); }
+    .cta-band.on-dark .lede { color: var(--ink-soft); }
+  }
+
+  /* ---------------- Footer ---------------- */
+  footer { padding: 40px 0 32px; text-align: center; border-top: 1px solid var(--line); }
+  .on-dark footer { border-top-color: var(--line-light); }
+  /* 2026-09-28 HARU様要望: ゴールド・太字・イタリック・大きめを全部
+     同時に、との案だったが、強調が4つ重なると安っぽく見えるため審査の上
+     絞った。色(ゴールド)と大きさ(1段階)の2つだけを強調に使い、
+     太字・イタリックは付けない（design-rules の「強調は色・太さ・
+     大きさのどれか1〜2個まで」の方針に合わせた）。 */
+  .foot-tag { font-family: "Lora", Georgia, serif; font-style: italic; font-weight: 400; font-size: 18px; color: #8F6524; margin-bottom: 8px; } /* 全ページ共通(fonts.css の Lora の所に理由)。変えない */
+  .foot-copy { font-size: var(--text-xs); color: var(--ink-soft); opacity: 0.85; }
+  .foot-copy a { font-weight: 500; color: var(--ink); }
+  /* 販売しているページからは、特定商取引法の表記へ必ず辿れるようにする。
+     法律上の要請であり、探させてはいけない（追補2 §126）。 */
+  .foot-legal { display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 10px 22px; margin-top: 18px; font-size: var(--text-xs); }
+  .foot-legal a { color: var(--ink-soft); text-decoration: none;
+    border-bottom: 1px solid rgba(0,0,0,0.18);
+    display: inline-flex; align-items: center; min-height: 44px; }
+  .foot-legal a:hover { color: var(--ink); }
+
+  /* ---------------- Reveal ---------------- */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; animation: fadeUp 0.8s cubic-bezier(.16,1,.3,1) both; }
+  .rd1 { animation-delay: .05s; } .rd2 { animation-delay: .2s; } .rd3 { animation-delay: .35s; }
+  .rd4 { animation-delay: .5s; } .rd5 { animation-delay: .65s; } .rd6 { animation-delay: .8s; }
+
+  :focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+
+  /* ---------------- Mobile readability ----------------
+     2026-09-28: 「携帯だと文字が小さく感じる」への対処として、狭い画面
+     だけ文字を大きくする@mediaが並んでいたが、アプリのフォント・
+     サイズに揃えた今は不要になった —— アプリ自身がこの携帯基準の
+     大きさ(14/18/20/23/26/28/40px)を画面幅によらず一定で使っている
+     (speakup/css/tokens.css。狭い画面用の別の値を持たない)。
+     二重に大きくすると数字がまた揃わなくなるため、この節ごと削除した。 */
+
+  /* ヒーロー見出しだけは例外として残す。--text-3xl(40px)のまま320px幅に
+     出すと「自分から、／声をかけられ／る。」のように最後が「る。」だけの
+     孤立行になる(実測screenshotで発覚)。アプリにはこの「写真の上の大きな
+     見出し」という部品自体が無いので合わせる先が無く、このページ固有の
+     問題としてここだけ縮める。値はアプリの段の1つ(--text-2xl)を使う —
+     新しいサイズは作らない。 */
+  /* 2026-10-07 携帯・タブレット(〜899px)はすべて28px。他の販売LPと同じ境目 */
+  @media (max-width: 899px) {
+    .hero h1 { font-size: var(--text-2xl); }
+  }
+  /* 2026-12-02 見出し短縮後、320px幅で「声をかけられる自分」「に。」の2行目が
+     さらに折り返し、「に。」だけの孤立行になった(CLAUDE.md「320pxで見出しが収まらない
+     時はmax-width:380pxで見出しだけ一段下げる」のとおり対応)。本文の16pxは下げない。 */
+  @media (max-width: 380px) {
+    .hero h1 { font-size: var(--text-lg); }
+  }
+  /* 2026-12-05 Flap T 購入ページだけの足し(新しい色・太さは作らない。16px 下限を守る) */
+  .mail-note { margin: 20px 0 0; padding: 14px 16px; background: var(--cream-soft); border-left: 3px solid var(--gold-bright); }
+  .mail-note p { margin: 0; font-size: 16px; line-height: 1.75; color: var(--ink); }
+  .mail-note p + p { margin-top: 8px; }
+  .mail-note .mn-lab { font-weight: 700; }
+  .pay-only { margin: 16px 0 0; font-size: 16px; line-height: 1.7; color: var(--ink); text-align: left; }
+  .flow-note { margin: 24px 0 0; max-width: 32em; font-size: 16px; line-height: 1.8; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="#" class="brand">
+      <svg class="brand-mark" viewBox="0 0 200 200" role="img" aria-label="Ear to Voice">
+        <!-- ★2026-10-07 HARU様「古い紺色が残っている。統一して」。9/19 の「ロゴの金を #E2A33D に」の直し残し。
+             eatout/index.html と同じ値（地 #221D18・金 #E2A33D・中の輪は金の55%）。 -->
+        <circle cx="100" cy="100" r="96" fill="#221D18"/>
+        <circle cx="100" cy="100" r="69" fill="none" stroke="#E2A33D" stroke-width="8" opacity="0.55"/>
+        <circle cx="100" cy="100" r="46" fill="none" stroke="#E2A33D" stroke-width="12"/>
+        <circle cx="100" cy="100" r="16" fill="#E2A33D"/>
+      </svg>
+      <div>
+        <div class="brand-word">EAR TO VOICE</div>
+        <div class="brand-tag">耳から、声へ</div>
+      </div>
+    </a>
+    <a href="#price" class="btn btn-gold btn-small">申し込む</a><!-- 2026-11-02 HARU様: 右上は「申し込む」に変更(値段のカード #price へ。支払い画面へは直接飛ばさない)。
+         2026-10-06 HARU様: 中身を読む前に支払い画面(¥3,980だけ)へ飛ばさない。2026-10-07 監査: 右上も、最初は「試して」（本文のボタンと同じ無料の体験へ） -->
+  </div>
+</header>
+
+<!-- HERO -->
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__media">
+    <picture>
+      <source srcset="/assets/site/scene-kyoto-street.webp" type="image/webp">
+      <img src="/assets/site/scene-kyoto-street.jpg" alt="" width="1376" height="768" fetchpriority="high" decoding="async">
+    </picture>
+  </div>
+  <div class="hero__in">
+    <div class="container reveal rd1">
+      <span class="eyebrow">つながる音シリーズ</span>
+      <h1>知っている単語が、<br class="br-narrow"><em class="nw">聞き取れない</em>のはなぜ？</h1>
+      <p class="lede"><strong style="color:#FFFFFF;word-break:keep-all;">water の t が、<br><span class="nw">「ら行 or だ行」に近く</span><br><span class="nw">聞こえることがあります。</span></strong></p>
+      <p class="purpose-band">英語を練習してるけど、<br>あなたの本番っていつですか？</p>
+      <a href="#how" class="btn btn-gold">中身を見る&nbsp;↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY (HARU 12/5 の言葉。「英語は私が伝えればいいんじゃない？」は AI案の読み。HARUが直す前提) -->
+<section>
+  <div class="container">
+    <div style="max-width:740px;">
+    <span class="eyebrow">Why I Made This</span>
+    <h2>なぜ、音の<wbr>つながりを<wbr>伝えるのか。</h2>
+    <div class="prose">
+      <p class="lede" style="word-break:auto-phrase;text-wrap:pretty;">フランスに1年、カナダに25年以上。</p>
+      <p class="lede" style="word-break:auto-phrase;text-wrap:pretty;">フランス語の授業では、単語がつながる「リンクする音」を習います。<br>それなのに、なんで英語では習わないの？<br>そんな疑問を持っていたことが、はじまりです。</p>
+      <p class="lede" style="word-break:auto-phrase;text-wrap:pretty;">それなら、英語は私が伝えればいいんじゃない？<br>そう思って、このミニレッスンを作りました。</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLAP T -->
+<section style="background:var(--cream-soft);">
+  <div class="container">
+    <div style="max-width:740px;">
+    <span class="eyebrow">What Is Flap T</span>
+    <h2>Flap T って、<wbr>何？</h2>
+    <div class="prose">
+      <p class="lede" style="word-break:auto-phrase;text-wrap:pretty;">北米英語では、特定の条件で t の音が、軽くはじく音に変わることがあります。これが Flap T です。</p>
+      <p class="lede" style="word-break:auto-phrase;text-wrap:pretty;">「ら行 or だ行」に近く聞こえることがあります。<br>すべての t が変わるわけではありません。</p>
+      <p class="lede" style="word-break:auto-phrase;text-wrap:pretty;">知っている単語なのに聞き取れないのは、この音の変化を知らないからかもしれません。</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how">
+  <div class="container">
+    <span class="eyebrow">How It Works</span>
+    <h2>何を、<wbr>どんな順番で<wbr>するのか。</h2>
+    <div class="who-list">
+      <div class="who-item"><span class="mark">01</span><p>最初に、5文を音だけで聞きます。<br>文字は出ません。<br>「聞き取れた」か「まだ自信がない」かを、<br>自分で選びます。</p></div>
+      <div class="who-item"><span class="mark">02</span><p>日常でよく使う32文を、Flap T に注目して聞きます。気になった音をタップすると、その音の聞こえ方と、なぜそう聞こえるのかの説明が、画面に出ます。</p></div>
+      <div class="who-item"><span class="mark">03</span><p>声は3人です。同じ人の声だけで練習すると、その声に慣れただけかもしれません。男性の声で聞き取れても、別の声で聞き取れるとは限りません。だから、声を変えて聞きます。</p></div>
+      <div class="who-item"><span class="mark">04</span><p>最後に、最初と同じ5文を、別の声でもう一度。そして、練習に出てこなかった新しい6文を聞きます。練習した文を覚えているだけでなく、はじめて聞く文でも Flap T に気づけるかを、自分で確かめます。</p></div>
+      <div class="who-item"><span class="mark">05</span><p>結果は、最初と最後の「聞き取れた」を並べて見られます。PDFをメールで受け取れます。</p></div>
+    </div>
+    <p class="flow-note">32文で、英語が聞き取れるようになる、とは言いません。Flap T という音に気づく、きっかけにしてください。</p>
+    <p class="flow-note" style="margin-top:12px;color:var(--ink);"><strong>1回で終わらなくても大丈夫です。<br>数回に分けても、記録は残ります。記録は失われません。</strong></p>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section id="price" style="background:var(--cream-soft);">
+  <div class="container">
+    <span class="eyebrow">Price</span>
+    <h2>ご案内</h2>
+    <div class="price-card">
+      <div class="label">つながる音シリーズ</div>
+      <div class="product" style="word-break:keep-all;">Flap T 聞き取りミニコース</div>
+      <div class="amount">¥980</div>
+      <div class="note"><span class="nw">1回払い</span><br><span style="word-break: keep-all;">サブスクリプションでは<wbr>ありません</span></div>
+      <hr>
+      <div class="includes">
+        <div><span class="ck">✓</span>日常でよく使う32の英文</div>
+        <div><span class="ck">✓</span>声は3人</div>
+        <div><span class="ck">✓</span>タップで、音の聞こえ方と理由の説明</div>
+        <div><span class="ck">✓</span>最初と最後の聞き取りチェック</div>
+        <div><span class="ck">✓</span>はじめて聞く6文</div>
+        <div><span class="ck">✓</span>結果のPDF（メールでお届け）</div>
+      </div>
+      <div class="mail-note">
+        <p class="mn-lab">ご購入のメールアドレスについて</p>
+        <p>docomo・au・SoftBank・Hotmail のアドレスでの、ご購入は避けていただけると助かります。</p>
+        <p>結果のPDFをメールでお送りしますが、これらのアドレスは、PDF付きのメールが止まって届かないことがあるためです。あとから受け取れず、お手間になってしまいます。</p>
+      </div>
+      <p class="pay-only">お支払いは、クレジットカードのみです。</p>
+      <!-- 公開の「はい」のあとに、Stripe の支払いリンクの URL をここと下の cta-band の2か所に入れる(今は入れない) -->
+      <a href="#price" class="btn btn-gold buy-link" data-buy="1" style="width:100%;justify-content:center;margin-top:16px;">¥980で<wbr>はじめる&nbsp;→</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="container">
+    <div style="max-width:740px;">
+    <span class="eyebrow">FAQ</span>
+    <h2>よくある質問</h2>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>声に出したほうがいいですか？<span class="sign">+</span></summary>
+        <div class="a">声に出すことをおすすめしています。多くの生徒さんから、自分で言えるようになると、聞き取りも上がる、という声をたくさん聞いています。できるだけ声に出して、発音を上達させながら、聞き取りも同時に上げていけると嬉しいです。</div>
+      </details>
+      <details class="faq-item">
+        <summary>これで聞き取れるようになりますか？<span class="sign">+</span></summary>
+        <div class="a">約束はできません。できるのは、Flap T という音を、32の英文と3人の声で聞いて、なぜそう聞こえるのかを知ることです。</div>
+      </details>
+      <details class="faq-item">
+        <summary>無料のクイズとの違いは？<span class="sign">+</span></summary>
+        <div class="a">無料のクイズは、「こういう音がある」と気づくための5文です。このコースは、同じ音を32文、3人の声で聞いて、最後にもう一度確かめます。</div>
+      </details>
+      <details class="faq-item">
+        <summary>途中でやめたら、どうなりますか？<span class="sign">+</span></summary>
+        <div class="a">続きから始められます。数回に分けても、記録は残ります。</div>
+      </details>
+      <details class="faq-item">
+        <summary>支払い後、どうやって始めますか？<span class="sign">+</span></summary>
+        <div class="a">ご購入のメールアドレス宛てに、入口のリンクをお送りします。そのメールアドレスを入れて入ります。パスワードはありません。</div>
+      </details>
+      <details class="faq-item">
+        <summary>購入後、メールは届きますか？<span class="sign">+</span></summary>
+        <div class="a">ご案内のメールをお送りします。届かない時は、迷惑メールのフォルダもご確認ください。お支払いやメールの受け取りで困ったときは、<a href="mailto:haru@harmonyhorizon.space">haru@harmonyhorizon.space</a> までご連絡ください。</div>
+      </details>
+      <details class="faq-item">
+        <summary>返金はできますか？<span class="sign">+</span></summary>
+        <div class="a">デジタル商品という性質上、お支払い後の返金は承っておりません。ただし、技術的な不具合により購入されたコースが使えない場合、および二重にお支払いが行われた場合は、ご連絡ください。詳しくは、<a href="/legal/tokushoho/">特定商取引法に基づく表記</a>をご覧ください。</div>
+      </details>
+      <details class="faq-item">
+        <summary>スマホだけでできますか？<span class="sign">+</span></summary>
+        <div class="a">はい。スマホで使うように作っています。</div>
+      </details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA (HARU 12/4・12/5: 「できない」を「できる」に 一歩を踏み出そう。を2つ目のボタンの上に) -->
+<section class="cta-band on-dark">
+  <div class="container">
+    <span class="eyebrow">One Step Forward</span>
+    <h2>「できない」を「できる」に<br>一歩を踏み出そう。</h2>
+    <a href="#price" class="btn btn-gold buy-link" data-buy="2">¥980で<wbr>はじめる&nbsp;→</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-tag">Train your ears. Find your voice.</div>
+    <div class="foot-copy">© 2026 Harmony Horizon ・ <a href="mailto:haru@harmonyhorizon.space">haru@harmonyhorizon.space</a> ・ <a href="https://www.harmonyhorizon.space">harmonyhorizon.space</a></div>
+    <div class="foot-legal">
+      <a href="/legal/tokushoho/">特定商取引法に基づく表記</a>
+      <a href="/legal/terms/">利用規約</a>
+      <a href="/legal/privacy/">プライバシーポリシー</a>
+    </div>
+  </div>
+</footer>
+
+<!-- TRY IT: 「カラオケまでの道」(i-help-4)の体験。
+
+<!-- 無料クイズからの印(?src= と ?qs=)を、支払いリンクの client_reference_id に足す。英数字・_・- の1〜24字だけ。支払いリンクの URL(https://buy.stripe.com/…)が入るまで、何もしない -->
+<script>
+(function () {
+  try {
+    var p = new URLSearchParams(location.search), ok = /^[A-Za-z0-9_-]{1,24}$/;
+    var ref = [p.get('src'), p.get('qs')].filter(function (v) { return v && ok.test(v); }).join('_');
+    if (!ref) return;
+    document.querySelectorAll('a.buy-link').forEach(function (a) {
+      var h = a.getAttribute('href') || '';
+      if (h.indexOf('https://buy.stripe.com/') === 0) a.setAttribute('href', h + (h.indexOf('?') < 0 ? '?' : '&') + 'client_reference_id=' + encodeURIComponent(ref));
+    });
+  } catch (_) {}
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cbce8f1a5efe454ca00b354ec0f02307"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
