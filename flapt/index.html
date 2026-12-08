@@ -299,14 +299,10 @@
     section.hero h1 { margin-bottom: 20px; }
     section.hero .lede { line-height: 1.7; margin: 0 0 24px; }
     /* 2026-12-07 HARU「真ん中に高い建物がある写真がプロっぽく見えない」: 塔を右に寄せた切り出しにし、
-       写真を文字の後ろまでのばして、黒との境目をなくす(帯と黒い箱の2つに見えていた)。 */
-    .hero__media { height: calc(var(--hero-band) + 70px); }
-    .hero__media img { object-position: 50% 0%; }
-    .hero__media::after {
-      background: linear-gradient(180deg,
-        rgba(31,27,23,0) 0%, rgba(31,27,23,0) 34%, rgba(31,27,23,.38) 50%,
-        rgba(31,27,23,.74) 62%, rgba(31,27,23,.90) 76%, rgba(31,27,23,1) 100%);
-    }
+       (文字の後ろまで写真をのばす案は、HARU が戻した。) */
+    /* 2026-12-07 HARU「塔を右に寄せるのはいい。黒との境目は無くさないで、1つ前の黒さに」:
+       写真は帯の中だけ。黒さは元の階調(帯の下で黒になる)に戻した。塔を右に寄せた切り出しは残す。 */
+    .hero__media img { object-position: 50% 30%; }
   }
   /* 階調は帯の中で完結させ、帯の下端で完全に地色(--deep)と同じ濃さに
      到達させる ── 帯の下からは.heroの単色背景がそのまま続くので、
