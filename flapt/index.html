@@ -296,7 +296,6 @@
     .hero { --hero-band: clamp(200px, calc(100svh - 355px), 460px); }
     /* 2026-12-07 HARU「ここが窮屈に見える」: 見出しと文、文とボタンの間を空け、行間を広げる。
        太字は HARU の1文だけ。3行目は細い字にして、太字が3行続かないようにする。 */
-    section.hero h1 { margin-bottom: 20px; }
     section.hero .lede { line-height: 1.7; margin: 0 0 24px; }
     /* 2026-12-07 HARU「真ん中に高い建物がある写真がプロっぽく見えない」: 塔を右に寄せた切り出しにし、
        (文字の後ろまで写真をのばす案は、HARU が戻した。) */
@@ -869,6 +868,31 @@
     .cta-band.on-dark .eyebrow::before { background: var(--gold); }
     .cta-band.on-dark h1, .cta-band.on-dark h2, .cta-band.on-dark h3 { color: var(--ink); }
     .cta-band.on-dark .lede { color: var(--ink-soft); }
+  }
+
+  /* 2026-12-07 HARU「ブロードウェイのインパクト、遊び心、ダイナミックを」→ 案B を選択。
+     Speak Up のコースの完了ページの看板と同じ4つの部品(foreigners docs/rules/03「第2期の完了ページ」・js/day9Done.js .d9d-box / .d9d-band):
+     Noto Sans JP 900・−5度・金の帯(#E2A33D に墨の字)・ぼかした影。動きは付けない(止まった絵)。
+     書体は、この見出しの字だけを入れた小さい版(3KB)。このページの書体の決まり(ヒラギノ)の、見出し1つだけの例外。
+     見出しの文を変えたら、この書体も作り直すこと(無い字は別の書体で出てしまう)。 */
+  @font-face { font-family: 'Flapt Sign'; font-weight: 900; font-display: swap; src: url('/assets/site/fonts/noto-sans-jp-900-flapt-hero.woff2') format('woff2'); }
+  section.hero h1 {
+    font-family: 'Flapt Sign', 'Hiragino Sans', 'Yu Gothic', sans-serif; font-weight: 900;
+    font-size: 30px; line-height: 1.25; letter-spacing: 0; max-width: none;
+    transform: rotate(-5deg); transform-origin: left center; margin: 6px 0 34px;
+  }
+  section.hero h1 br { display: none; }
+  section.hero h1 em {
+    display: block; width: fit-content; margin-top: 12px; font-style: normal;
+    background: #E2A33D; color: #221D18; padding: 9px 16px 11px; font-size: 38px; line-height: 1;
+    box-shadow: 0 18px 26px -10px rgba(5,4,3,.7), 0 6px 12px -4px rgba(5,4,3,.4);
+  }
+  section.hero .eyebrow { margin-bottom: 26px; }
+  @media (max-width: 359px) { section.hero h1 { font-size: 25px; } section.hero h1 em { font-size: 31px; } }
+  @media (max-width: 899px) { section.hero { --hero-band: clamp(190px, calc(100svh - 410px), 460px); } }
+  @media (min-width: 900px) {
+    section.hero h1 { font-size: 44px; margin: 10px 0 48px; }
+    section.hero h1 em { font-size: 56px; padding: 12px 22px 15px; margin-top: 16px; }
   }
 
   /* 2026-12-07 HARU「女神を入れてほしい」: 聞いている女神(ヘッドホン)を、最後の帯の右下に立たせる。
