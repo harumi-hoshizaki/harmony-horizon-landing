@@ -884,15 +884,16 @@
   section.hero h1 br { display: none; }
   section.hero h1 em {
     display: block; width: fit-content; margin-top: 12px; font-style: normal;
-    background: #E2A33D; color: #221D18; padding: 9px 16px 11px; font-size: 38px; line-height: 1;
+    background: #E2A33D; color: #221D18; padding: 9px 0 11px 20px; font-size: 38px; line-height: 1;
+    /* 右の余白は 0: 「。」の字の右半分が空いているので、それが右の余白になる(HARU 12/7「箱が無駄に右に広がっている」)。 */
     box-shadow: 0 18px 26px -10px rgba(5,4,3,.7), 0 6px 12px -4px rgba(5,4,3,.4);
   }
   section.hero .eyebrow { margin-bottom: 26px; }
-  @media (max-width: 359px) { section.hero h1 { font-size: 25px; } section.hero h1 em { font-size: 31px; } }
+  @media (max-width: 359px) { section.hero h1 { font-size: 25px; } section.hero h1 em { font-size: 31px; padding-left: 16px; } }
   @media (max-width: 899px) { section.hero { --hero-band: clamp(190px, calc(100svh - 410px), 460px); } }
   @media (min-width: 900px) {
     section.hero h1 { font-size: 44px; margin: 10px 0 48px; }
-    section.hero h1 em { font-size: 56px; padding: 12px 22px 15px; margin-top: 16px; }
+    section.hero h1 em { font-size: 56px; padding: 12px 0 15px 30px; margin-top: 16px; }
   }
 
   /* 2026-12-07 HARU「女神を入れてほしい」: 聞いている女神(ヘッドホン)を、最後の帯の右下に立たせる。
