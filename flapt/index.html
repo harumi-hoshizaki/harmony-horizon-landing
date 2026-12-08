@@ -955,6 +955,7 @@
   .cta-dust { position: absolute; pointer-events: none; }
   .cta-dust.is-back { z-index: 0; } .cta-goddess { z-index: 1; } .cta-dust.is-front { z-index: 2; }
   .cta-band.has-goddess .container { z-index: 3; }
+  .cta-band.has-goddess .btn { position: relative; z-index: 1; }
 
   /* 2026-12-07 HARU「女神を入れてほしい」: 聞いている女神(ヘッドホン)を、最後の帯の右下に立たせる。
      一番上は景色だけにして、ごちゃごちゃさせない。女神は飾りなので、文字とボタンには重ねない。 */
@@ -1253,50 +1254,47 @@
     if (peek && shot && 'IntersectionObserver' in window && !reduced) {
       new IntersectionObserver(function (es) { es.forEach(function (e) { peek.classList.toggle('is-in', e.isIntersecting); }); }, { threshold: 0.45 }).observe(shot);
     }
-    var g = document.querySelector('.cta-goddess'), band = document.querySelector('.cta-band.has-goddess');
-    if (!g || !band || reduced || !('IntersectionObserver' in window)) return;
-    var mk = function (cls, before) { var c = document.createElement('canvas'); c.className = 'cta-dust ' + cls; c.setAttribute('aria-hidden', 'true'); band.insertBefore(c, before); return c; };
-    var back = mk('is-back', g), front = mk('is-front', g.nextSibling), bx = back.getContext('2d'), fx = front.getContext('2d');
+    /* 2026-12-07 HARU「980円のまわりを Fairy Dust がキラキラ照り、その粒がヘッドホンの両側の耳に吸いこまれていく」:
+       粒は「¥980ではじめる」のボタンのまわりで生まれて光り、そのあと曲線を描いて、左右どちらかの耳当てへ入って消える(耳から入る = INPUT)。 */
+    var g = document.querySelector('.cta-goddess'), band = document.querySelector('.cta-band.has-goddess'), btn = band && band.querySelector('.btn');
+    if (!g || !band || !btn || reduced || !('IntersectionObserver' in window)) return;
+    var cv = document.createElement('canvas'); cv.className = 'cta-dust is-front'; cv.setAttribute('aria-hidden', 'true');
+    cv.style.cssText = 'left:0;top:0;width:100%;height:100%'; band.insertBefore(cv, g.nextSibling);
+    var ctx = cv.getContext('2d');
     var sp = document.createElement('canvas'); sp.width = sp.height = 32;
     var sx = sp.getContext('2d'), gr = sx.createRadialGradient(16, 16, 0, 16, 16, 16);
     gr.addColorStop(0, 'rgba(255,246,214,1)'); gr.addColorStop(0.25, 'rgba(255,214,130,.9)'); gr.addColorStop(0.6, 'rgba(226,163,61,.3)'); gr.addColorStop(1, 'rgba(226,163,61,0)');
     sx.fillStyle = gr; sx.fillRect(0, 0, 32, 32);
     var seed = 29, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-    var N = 84, P = [], dpr = Math.min(window.devicePixelRatio || 1, 1.75), on = false, raf = 0;
-    var born = function (now, first) { return { t0: now - (first ? rnd() * 5200 : 0), life: 4200 + rnd() * 2600, ang: rnd() * 6.283, r: 0.9 + rnd() * 0.28, tilt: (rnd() - 0.5) * 0.5, spin: 0.75 + rnd() * 0.5, lift: rnd() * 0.5, s: 0.9 + Math.pow(rnd(), 2) * 2.2, a: 0.6 + rnd() * 0.4, ph: rnd() * 6.283 }; };
+    var N = 110, P = [], dpr = Math.min(window.devicePixelRatio || 1, 1.75), on = false, raf = 0;
+    var EARS = [[0.352, 0.345], [0.655, 0.335]]; /* 女神の絵の中の、左右の耳当ての真ん中(幅・高さに対する割合) */
+    var born = function (now, first) { return { t0: now - (first ? rnd() * 6000 : 0), life: 4600 + rnd() * 2400, ang: rnd() * 6.283, rx: 0.5 + rnd() * 0.16, ry: 0.72 + rnd() * 0.5, spin: (rnd() < 0.5 ? -1 : 1) * (0.4 + rnd() * 0.5), ear: rnd() < 0.5 ? 0 : 1, bend: 0.25 + rnd() * 0.5, s: 0.9 + Math.pow(rnd(), 2) * 2.4, a: 0.6 + rnd() * 0.4, ph: rnd() * 6.283 }; };
     var smooth = function (a, b, v) { var t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
-    var W = 0, H = 0, PAD = 0.32;
-    var place = function () {
-      var w = g.offsetWidth, h = g.offsetHeight, pad = w * PAD;
-      [back, front].forEach(function (c) {
-        c.style.left = (g.offsetLeft - pad) + 'px'; c.style.top = (g.offsetTop - pad) + 'px';
-        c.style.width = (w + pad * 2) + 'px'; c.style.height = (h * 0.72 + pad) + 'px';
-        c.width = Math.round((w + pad * 2) * dpr); c.height = Math.round((h * 0.72 + pad) * dpr);
-      });
-      W = w; H = h;
-    };
+    var size = function () { var w = band.clientWidth, h = band.clientHeight; if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); } };
     var step = function (now) {
       if (!on) return;
-      if (W !== g.offsetWidth) place();
-      bx.clearRect(0, 0, back.width, back.height); fx.clearRect(0, 0, front.width, front.height);
-      var pad = W * PAD, cx = pad + W * 0.497, cy = pad + H * 0.325, rx = W * 0.33, ry = W * 0.105; /* ヘッドホンの高さ・頭のまわりの輪 */
+      size(); ctx.clearRect(0, 0, cv.width, cv.height);
+      var br = band.getBoundingClientRect(), r = btn.getBoundingClientRect(), gg = g.getBoundingClientRect();
+      var cx = r.left - br.left + r.width / 2, cy = r.top - br.top + r.height / 2;
       for (var k = 0; k < N; k++) {
         var q = P[k], u = (now - q.t0) / q.life;
         if (u >= 1) { q = P[k] = born(now, false); u = 0; }
-        var ang = q.ang + q.spin * u * 6.283, c = Math.cos(ang), sn = Math.sin(ang);
-        var x = cx + c * rx * q.r, y = cy + sn * ry * q.r + c * rx * q.tilt * 0.35 - (u - 0.5) * H * 0.16 * (0.4 + q.lift);
-        var a = q.a * smooth(0, 0.15, u) * (1 - smooth(0.75, 1, u)) * (0.55 + 0.45 * Math.sin(u * 23 + q.ph));
+        var ang = q.ang + q.spin * u * 3.2;
+        var ox = cx + Math.cos(ang) * r.width * q.rx, oy = cy + Math.sin(ang) * r.height * q.ry; /* ボタンのまわり */
+        var ex = gg.left - br.left + gg.width * EARS[q.ear][0], ey = gg.top - br.top + gg.height * EARS[q.ear][1]; /* 耳当て */
+        var t = smooth(0.42, 0.97, u), mx = (ox + ex) / 2, my = Math.min(oy, ey) - Math.abs(ex - ox) * q.bend * 0.45;
+        var x = (1 - t) * (1 - t) * ox + 2 * (1 - t) * t * mx + t * t * ex, y = (1 - t) * (1 - t) * oy + 2 * (1 - t) * t * my + t * t * ey;
+        var a = q.a * smooth(0, 0.1, u) * (1 - smooth(0.93, 1, u)) * (0.5 + 0.5 * Math.sin(u * 26 + q.ph + now / 1000 * 3));
         if (a < 0.02) continue;
-        var isFront = sn > 0, ctx = isFront ? fx : bx, s = q.s * (isFront ? 1.15 : 0.8) * dpr, hs = s * 2.6;
+        var sc = q.s * (1 - 0.6 * t) * dpr, hs = sc * 2.6;
         ctx.globalCompositeOperation = 'lighter';
         ctx.globalAlpha = a * 0.4; ctx.drawImage(sp, x * dpr - hs, y * dpr - hs, hs * 2, hs * 2);
-        ctx.globalAlpha = a * (isFront ? 1 : 0.7); ctx.drawImage(sp, x * dpr - s, y * dpr - s, s * 2, s * 2); ctx.drawImage(sp, x * dpr - s * 0.6, y * dpr - s * 0.6, s * 1.2, s * 1.2);
+        ctx.globalAlpha = a; ctx.drawImage(sp, x * dpr - sc, y * dpr - sc, sc * 2, sc * 2); ctx.drawImage(sp, x * dpr - sc * 0.6, y * dpr - sc * 0.6, sc * 1.2, sc * 1.2);
       }
       raf = requestAnimationFrame(step);
     };
-    var start = function () { if (on) return; on = true; place(); if (!P.length) { var n = performance.now(); for (var k = 0; k < N; k++) P.push(born(n, true)); } raf = requestAnimationFrame(step); };
+    var start = function () { if (on) return; on = true; if (!P.length) { var n = performance.now(); for (var k = 0; k < N; k++) P.push(born(n, true)); } raf = requestAnimationFrame(step); };
     new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) start(); else { on = false; cancelAnimationFrame(raf); } }); }, { threshold: 0.05 }).observe(band);
-    window.addEventListener('resize', function () { if (on) place(); });
   } catch (_) {}
 })();
 </script>
