@@ -896,17 +896,49 @@
     section.hero h1 em { font-size: 56px; padding: 12px 0 15px 30px; margin-top: 16px; }
   }
 
+  /* 2026-12-07 HARU「GOOD の女神を、スクロールの途中で横から出す」: Speak Up の「のぞく女神」と同じ作り(js/peekStatue.js)。
+     画面の左はし=壁。練習の画面が見えたら顔を出し(0.55秒)、見えている間はそのまま、通り過ぎたら引っ込む。
+     動きを減らす設定では、動かさずに出したまま。絵は foreigners statue-reveal/bravo-peek-thumb.webp。 */
+  .shot-wrap { position: relative; }
+  .good-peek {
+    position: absolute; z-index: 2; pointer-events: none; height: auto;
+    left: calc(-1 * max(40px, (100vw - 1100px) / 2 + 40px)); top: 36%;
+    width: clamp(104px, 29vw, 170px);
+    transform: translateX(-105%); transition: transform .5s ease-in;
+  }
+  .good-peek.is-in { transform: translateX(0); transition: transform .55s cubic-bezier(.2,.9,.3,1.12); }
+  @media (prefers-reduced-motion: reduce) { .good-peek { transform: none; transition: none; } }
+  section:has(.shot-wrap) { overflow-x: clip; }
+  @media (min-width: 900px) { .good-peek { left: calc(50% - 50vw); } }
+
+  /* 2026-12-07 HARU「もっと FAIRY DUST・BROADWAY。今はおとなしすぎる」: 最後の帯は、携帯でも夜の色にする
+     (Speak Up の購入ページは携帯だけ明るい地 = 2026-09-29 の決まり。このページだけの例外)。
+     暗い地の上で、女神のヘッドホンのまわりを Fairy Dust が回る(下の script)。 */
+  @media (max-width: 899px) {
+    .cta-band.on-dark.has-goddess {
+      background:
+        radial-gradient(ellipse 420px 300px at 78% 100%, rgba(226,163,61,0.22), transparent 70%),
+        linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+    }
+    .cta-band.on-dark.has-goddess .eyebrow { color: var(--gold-bright); }
+    .cta-band.on-dark.has-goddess .eyebrow::before { background: var(--gold-bright); }
+    .cta-band.on-dark.has-goddess h2 { color: #FFFFFF; }
+  }
+  .cta-dust { position: absolute; pointer-events: none; }
+  .cta-dust.is-back { z-index: 0; } .cta-goddess { z-index: 1; } .cta-dust.is-front { z-index: 2; }
+  .cta-band.has-goddess .container { z-index: 3; }
+
   /* 2026-12-07 HARU「女神を入れてほしい」: 聞いている女神(ヘッドホン)を、最後の帯の右下に立たせる。
      一番上は景色だけにして、ごちゃごちゃさせない。女神は飾りなので、文字とボタンには重ねない。 */
   .cta-band.has-goddess { position: relative; overflow: hidden; }
   .cta-band.has-goddess .container { position: relative; z-index: 1; }
   .cta-goddess {
     position: absolute; right: max(8px, calc((100vw - 1100px) / 2)); bottom: 0;
-    width: clamp(132px, 36vw, 300px); height: auto; display: block; pointer-events: none;
+    width: clamp(150px, 42vw, 300px); height: auto; display: block; pointer-events: none;
   }
   @media (max-width: 899px) {
     .cta-band.has-goddess { padding-bottom: 0; }
-    .cta-band.has-goddess .container { padding-bottom: clamp(150px, 42vw, 240px); }
+    .cta-band.has-goddess .container { padding-bottom: clamp(190px, 52vw, 260px); }
   }
 
   /* ---------------- Footer ---------------- */
@@ -967,9 +999,11 @@
   .mail-note p + p { margin-top: 8px; }
   .mail-note .mn-lab { font-weight: 700; }
   .pay-only { margin: 16px 0 0; font-size: 16px; line-height: 1.7; color: var(--ink); text-align: left; }
-  .screen-shot { margin: 32px 0 0; max-width: 343px; }
+  .screen-shot { margin: 40px auto 0; max-width: 280px; }
   .screen-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-soft); }
-  .screen-shot figcaption { margin-top: 10px; font-size: 16px; line-height: 1.7; color: var(--ink-soft); text-align: left; }
+  .screen-shot figcaption { margin-top: 12px; font-size: 16px; line-height: 1.7; color: var(--ink-soft); text-align: center; }
+  /* 2026-12-07 HARU「この部分はセンターに」: 絵・絵の説明・下の1行は、どれも折り返さない短い物なので真ん中(揃え方の決まりの「中央に置いてよい物」)。 */
+  .flow-note.is-center { margin: 20px auto 0; text-align: center; }
   .hero .purpose-band { margin-top: 20px; }
   .flow-note { margin: 24px 0 0; max-width: 32em; font-size: 16px; line-height: 1.8; color: var(--ink-soft); }
 </style>
@@ -1045,6 +1079,8 @@
       <div class="who-item"><span class="mark">02</span><p><strong>文字と音を、見くらべる。</strong><br>金の印が、音が変わる所です。タップすると、聞こえ方の説明が出ます。</p></div>
       <div class="who-item"><span class="mark">03</span><p><strong>はじめての文で、確かめる。</strong><br>練習に出てこなかった文で、自分の耳を試します。</p></div>
     </div>
+    <div class="shot-wrap">
+    <img class="good-peek" src="/assets/site/flapt/goddess-good-peek.webp" alt="" aria-hidden="true" width="368" height="900" loading="lazy" decoding="async">
     <figure class="screen-shot">
       <picture>
         <source srcset="/assets/site/flapt/practice.webp" type="image/webp">
@@ -1052,7 +1088,8 @@
       </picture>
       <figcaption>練習の画面。金の印が Flap T です。</figcaption>
     </figure>
-    <p class="flow-note" style="color:var(--ink);">数回に分けても、記録は残ります。</p>
+    </div>
+    <p class="flow-note is-center" style="color:var(--ink);">数回に分けても、記録は残ります。</p>
   </div>
 </section>
 
@@ -1175,6 +1212,63 @@
       var h = a.getAttribute('href') || '';
       if (h.indexOf('https://buy.stripe.com/') === 0) a.setAttribute('href', h + (h.indexOf('?') < 0 ? '?' : '&') + 'client_reference_id=' + encodeURIComponent(ref));
     });
+  } catch (_) {}
+})();
+</script>
+<script>
+/* 2026-12-07 のぞく女神(Good)と、ヘッドホンのまわりの Fairy Dust。Speak Up の js/peekStatue.js・js/homeDust.js と同じ考え方・同じ粒の色。
+   動きを減らす設定では、粒は出さない。見えていない間は止める。 */
+(function () {
+  try {
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var peek = document.querySelector('.good-peek'), shot = document.querySelector('.screen-shot');
+    if (peek && shot && 'IntersectionObserver' in window && !reduced) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { peek.classList.toggle('is-in', e.isIntersecting); }); }, { threshold: 0.45 }).observe(shot);
+    }
+    var g = document.querySelector('.cta-goddess'), band = document.querySelector('.cta-band.has-goddess');
+    if (!g || !band || reduced || !('IntersectionObserver' in window)) return;
+    var mk = function (cls, before) { var c = document.createElement('canvas'); c.className = 'cta-dust ' + cls; c.setAttribute('aria-hidden', 'true'); band.insertBefore(c, before); return c; };
+    var back = mk('is-back', g), front = mk('is-front', g.nextSibling), bx = back.getContext('2d'), fx = front.getContext('2d');
+    var sp = document.createElement('canvas'); sp.width = sp.height = 32;
+    var sx = sp.getContext('2d'), gr = sx.createRadialGradient(16, 16, 0, 16, 16, 16);
+    gr.addColorStop(0, 'rgba(255,246,214,1)'); gr.addColorStop(0.25, 'rgba(255,214,130,.9)'); gr.addColorStop(0.6, 'rgba(226,163,61,.3)'); gr.addColorStop(1, 'rgba(226,163,61,0)');
+    sx.fillStyle = gr; sx.fillRect(0, 0, 32, 32);
+    var seed = 29, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    var N = 84, P = [], dpr = Math.min(window.devicePixelRatio || 1, 1.75), on = false, raf = 0;
+    var born = function (now, first) { return { t0: now - (first ? rnd() * 5200 : 0), life: 4200 + rnd() * 2600, ang: rnd() * 6.283, r: 0.9 + rnd() * 0.28, tilt: (rnd() - 0.5) * 0.5, spin: 0.75 + rnd() * 0.5, lift: rnd() * 0.5, s: 0.9 + Math.pow(rnd(), 2) * 2.2, a: 0.6 + rnd() * 0.4, ph: rnd() * 6.283 }; };
+    var smooth = function (a, b, v) { var t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+    var W = 0, H = 0, PAD = 0.32;
+    var place = function () {
+      var w = g.offsetWidth, h = g.offsetHeight, pad = w * PAD;
+      [back, front].forEach(function (c) {
+        c.style.left = (g.offsetLeft - pad) + 'px'; c.style.top = (g.offsetTop - pad) + 'px';
+        c.style.width = (w + pad * 2) + 'px'; c.style.height = (h * 0.72 + pad) + 'px';
+        c.width = Math.round((w + pad * 2) * dpr); c.height = Math.round((h * 0.72 + pad) * dpr);
+      });
+      W = w; H = h;
+    };
+    var step = function (now) {
+      if (!on) return;
+      if (W !== g.offsetWidth) place();
+      bx.clearRect(0, 0, back.width, back.height); fx.clearRect(0, 0, front.width, front.height);
+      var pad = W * PAD, cx = pad + W * 0.497, cy = pad + H * 0.325, rx = W * 0.33, ry = W * 0.105; /* ヘッドホンの高さ・頭のまわりの輪 */
+      for (var k = 0; k < N; k++) {
+        var q = P[k], u = (now - q.t0) / q.life;
+        if (u >= 1) { q = P[k] = born(now, false); u = 0; }
+        var ang = q.ang + q.spin * u * 6.283, c = Math.cos(ang), sn = Math.sin(ang);
+        var x = cx + c * rx * q.r, y = cy + sn * ry * q.r + c * rx * q.tilt * 0.35 - (u - 0.5) * H * 0.16 * (0.4 + q.lift);
+        var a = q.a * smooth(0, 0.15, u) * (1 - smooth(0.75, 1, u)) * (0.55 + 0.45 * Math.sin(u * 23 + q.ph));
+        if (a < 0.02) continue;
+        var isFront = sn > 0, ctx = isFront ? fx : bx, s = q.s * (isFront ? 1.15 : 0.8) * dpr, hs = s * 2.6;
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = a * 0.4; ctx.drawImage(sp, x * dpr - hs, y * dpr - hs, hs * 2, hs * 2);
+        ctx.globalAlpha = a * (isFront ? 1 : 0.7); ctx.drawImage(sp, x * dpr - s, y * dpr - s, s * 2, s * 2); ctx.drawImage(sp, x * dpr - s * 0.6, y * dpr - s * 0.6, s * 1.2, s * 1.2);
+      }
+      raf = requestAnimationFrame(step);
+    };
+    var start = function () { if (on) return; on = true; place(); if (!P.length) { var n = performance.now(); for (var k = 0; k < N; k++) P.push(born(n, true)); } raf = requestAnimationFrame(step); };
+    new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) start(); else { on = false; cancelAnimationFrame(raf); } }); }, { threshold: 0.05 }).observe(band);
+    window.addEventListener('resize', function () { if (on) place(); });
   } catch (_) {}
 })();
 </script>
