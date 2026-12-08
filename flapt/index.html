@@ -289,6 +289,10 @@
        切れた ── 実測して選んだ値)。 */
     object-position: 68% 50%;
   }
+  /* 2026-12-07 ニューヨークの景色: 塔が真ん中。空を広く見せる。 */
+  .hero__media img { object-position: 50% 30%; }
+  /* 景色を大きく見せる(HARU 12/7「もっと大きな景色」)。文が短くなったので、帯を高くしてもボタンは最初の画面に入る(393×659 で測る)。 */
+  @media (max-width: 899px) { .hero { --hero-band: clamp(200px, calc(100svh - 325px), 460px); } }
   /* 階調は帯の中で完結させ、帯の下端で完全に地色(--deep)と同じ濃さに
      到達させる ── 帯の下からは.heroの単色背景がそのまま続くので、
      ここで隙間なく繋がっていれば境界線に見えない。写真はできるだけ
@@ -366,7 +370,7 @@
        transform は毎回作り直す前提で一度リセットする。
        この写真はもとから女性が左寄り・光の当たる側に写っているので、
        反転は不要。object-position だけで顔の位置を微調整。 */
-    .hero__media img { object-position: 62% 32%; }
+    .hero__media img { object-position: 50% 38%; }
     .hero__media::after {
       background:
         linear-gradient(90deg,
@@ -856,6 +860,19 @@
     .cta-band.on-dark .lede { color: var(--ink-soft); }
   }
 
+  /* 2026-12-07 HARU「女神を入れてほしい」: 聞いている女神(ヘッドホン)を、最後の帯の右下に立たせる。
+     一番上は景色だけにして、ごちゃごちゃさせない。女神は飾りなので、文字とボタンには重ねない。 */
+  .cta-band.has-goddess { position: relative; overflow: hidden; }
+  .cta-band.has-goddess .container { position: relative; z-index: 1; }
+  .cta-goddess {
+    position: absolute; right: max(8px, calc((100vw - 1100px) / 2)); bottom: 0;
+    width: clamp(132px, 36vw, 300px); height: auto; display: block; pointer-events: none;
+  }
+  @media (max-width: 899px) {
+    .cta-band.has-goddess { padding-bottom: 0; }
+    .cta-band.has-goddess .container { padding-bottom: clamp(150px, 42vw, 240px); }
+  }
+
   /* ---------------- Footer ---------------- */
   footer { padding: 40px 0 32px; text-align: center; border-top: 1px solid var(--line); }
   .on-dark footer { border-top-color: var(--line-light); }
@@ -949,9 +966,12 @@
 <!-- HERO -->
 <section class="hero">
   <div class="hero__media">
+    <!-- 2026-12-07 HARU「海外にいる感じ」「もっと大きな景色」: 京都の写真から、ニューヨークを上から見た夕方の景色へ。
+         写真は HARU が Pixabay から選んだ4枚目(c1ri-sunset-3875817)。携帯は空と街の上側だけを切り出した物。 -->
     <picture>
-      <source srcset="/assets/site/scene-kyoto-street.webp" type="image/webp">
-      <img src="/assets/site/scene-kyoto-street.jpg" alt="" width="1376" height="768" fetchpriority="high" decoding="async">
+      <source media="(max-width: 899px)" srcset="/assets/site/flapt/hero-nyc-m.webp" type="image/webp">
+      <source srcset="/assets/site/flapt/hero-nyc.webp" type="image/webp">
+      <img src="/assets/site/flapt/hero-nyc.jpg" alt="" width="1920" height="1280" fetchpriority="high" decoding="async">
     </picture>
   </div>
   <div class="hero__in">
@@ -1085,7 +1105,8 @@
 </section>
 
 <!-- FINAL CTA (HARU 12/4・12/5: 「できない」を「できる」に 一歩を踏み出そう。を2つ目のボタンの上に) -->
-<section class="cta-band on-dark">
+<section class="cta-band on-dark has-goddess">
+  <img class="cta-goddess" src="/assets/site/flapt/goddess-headphones.webp" alt="" width="584" height="700" loading="lazy" decoding="async">
   <div class="container">
     <span class="eyebrow">One Step Forward</span>
     <h2>「できない」を「できる」に<br>一歩を踏み出そう。</h2>
