@@ -823,7 +823,7 @@
   .price-card .note { font-size: var(--text-md); color: var(--ink-soft); margin: 8px 0 26px; }
   .price-card hr { border: none; height: 1px; background: var(--line); margin-bottom: 24px; }
   .price-card .includes { text-align: left; display: flex; flex-direction: column; gap: 11px; margin-bottom: 30px; }
-  .price-card .includes div { display: flex; gap: 10px; font-size: var(--text-md); }
+  .price-card .includes div { display: flex; gap: 10px; font-size: var(--text-md); word-break: keep-all; }
   .price-card .includes .ck { color: var(--stone-deep); font-weight: 500; }
 
   /* ---------------- FAQ ---------------- */
@@ -1006,7 +1006,9 @@
   .mail-note { margin: 20px 0 0; padding: 14px 16px; background: var(--cream-soft); border-left: 3px solid var(--gold-bright); }
   .mail-note p { margin: 0; font-size: 16px; line-height: 1.75; color: var(--ink); }
   .mail-note p + p { margin-top: 8px; }
-  .mail-note .mn-lab { font-weight: 700; }
+  .mail-note .mn-lab { font-weight: 700; text-align: left; }
+  .mail-note .nb { white-space: nowrap; }
+  @media (max-width: 359px) { .mail-note .nb { white-space: normal; } } /* 320px では箱からはみ出すので、ここだけ折り返す */
   .pay-only { margin: 16px 0 0; font-size: 16px; line-height: 1.7; color: var(--ink); text-align: left; }
   .screen-shot { margin: 40px auto 0; max-width: 280px; }
   .screen-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-soft); }
@@ -1098,7 +1100,6 @@
       <figcaption>練習の画面。金の印が Flap T です。</figcaption>
     </figure>
     </div>
-    <p class="flow-note is-center" style="color:var(--ink);">数回に分けても、記録は残ります。</p>
   </div>
 </section>
 
@@ -1119,8 +1120,9 @@
       </div>
     </div>
     <div class="prose">
-      <p class="lede" style="word-break:auto-phrase;text-wrap:pretty;">「全部聞き取れなくても、内容が分かればいい。」<br>それだと、同じ所が、毎回聞き取れないままです。</p>
-      <p class="lede" style="word-break:auto-phrase;text-wrap:pretty;">聞き取れない所を、聞き取れるように練習する。<br>そのために、これを作りました。</p>
+      <!-- 2026-12-07 HARU が自分で書いた文(一字も変えない) -->
+      <p class="lede" style="word-break:auto-phrase;text-wrap:pretty;">「全部聞き取れなくても、内容が分かればいい。」<br>それだと、同じ所が、毎回聞き取れないまま。<br>パニくって聞き取れないし、英語が怖くなるばかり。</p>
+      <p class="lede" style="word-break:auto-phrase;text-wrap:pretty;">聞き取れない音に気づき、聞き取れるように練習する。<br>それだけのために、これを作りました。</p>
     </div>
     <p class="haru-voices-cap">受講した方の声</p>
     <div class="voice-list">
@@ -1143,16 +1145,15 @@
       <div class="note"><span class="nw">1回払い</span><br><span style="word-break: keep-all;">サブスクリプションでは<wbr>ありません</span></div>
       <hr>
       <div class="includes">
-        <div><span class="ck">✓</span>スマートフォンだけでできます</div>
-        <div><span class="ck">✓</span>よく使う32の英文を、3人の声で</div>
-        <div><span class="ck">✓</span>音の聞こえ方の説明つき</div>
-        <div><span class="ck">✓</span>結果のPDF（メールでお届け）</div>
+        <div><span class="ck">✓</span>スマートフォンだけで<wbr>できます</div>
+        <div><span class="ck">✓</span>音の聞こえ方の<wbr>説明つき</div>
+        <div><span class="ck">✓</span>結果のPDF<wbr>（メールでお届け）</div>
       </div>
       <!-- 公開の「はい」のあとに、Stripe の支払いリンクの URL をここと下の cta-band の2か所に入れる(今は入れない) -->
       <a href="#price" class="btn btn-gold buy-link" data-buy="1" style="width:100%;justify-content:center;margin-top:16px;">¥980で<wbr>はじめる&nbsp;→</a>
       <div class="mail-note">
         <p class="mn-lab">ご購入のメールアドレスについて</p>
-        <p>docomo・au・SoftBank・Hotmail は、できれば避けてください。結果のPDFのメールが、届かないことがあります。</p>
+        <p style="word-break:keep-all;text-align:left;"><span class="nb">docomo・au・SoftBank は、</span><br>できれば避けてください。<br>結果のPDFのメールが、<br>届かないことがあります。</p>
       </div>
     </div>
   </div>
