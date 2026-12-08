@@ -932,20 +932,6 @@
     .cta-band.on-dark.has-goddess .eyebrow::before { background: var(--gold-bright); }
     .cta-band.on-dark.has-goddess h2 { color: #FFFFFF; }
   }
-  /* 2026-12-07 HARU「夜の景色がだんだん暗くなって、ヘッドホンの女神が浮かび上がってくる」: 最後の帯だけ。
-     一番上と同じニューヨークの写真を敷く。帯が見えたら、写真が3秒かけて暗くなり(2割ぐらい残す。真っ黒にしない)、女神がゆっくり浮かぶ。1回だけ。
-     絵は動かさない(暗くなるだけ。HARU は動く背景で酔ったことがある = 11/17)。携帯は女神を真ん中に大きく、パソコンは右寄り。
-     script が動かない時・動きを減らす設定の時は、最初から出来上がった絵(暗い景色 + 女神)。 */
-  .cta-night { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: #14110E url('/assets/site/flapt/hero-nyc-m.webp') 50% 100% / cover no-repeat; filter: brightness(.24) saturate(.75); }
-  .cta-night::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,17,14,.92) 0%, rgba(20,17,14,.78) 38%, rgba(20,17,14,.15) 70%, rgba(20,17,14,.5) 100%); }
-  @media (min-width: 900px) {
-    .cta-night { background-image: url('/assets/site/flapt/hero-nyc.webp'); background-position: 50% 60%; }
-    .cta-night::after { background: linear-gradient(90deg, rgba(20,17,14,.92) 0%, rgba(20,17,14,.7) 40%, rgba(20,17,14,.15) 75%); }
-  }
-  .cta-band.has-goddess.is-anim .cta-night { filter: brightness(.85) saturate(1); transition: filter 3s cubic-bezier(.4,0,.2,1); }
-  .cta-band.has-goddess.is-anim .cta-goddess { opacity: 0; transition: opacity 2.4s ease-out .9s; }
-  .cta-band.has-goddess.is-anim.is-live .cta-night { filter: brightness(.24) saturate(.75); }
-  .cta-band.has-goddess.is-anim.is-live .cta-goddess { opacity: 1; }
   .cta-dust { position: absolute; pointer-events: none; }
   .cta-dust.is-back { z-index: 0; } .cta-goddess { z-index: 1; } .cta-dust.is-front { z-index: 2; }
   .cta-band.has-goddess .container { z-index: 3; }
@@ -961,8 +947,7 @@
   }
   @media (max-width: 899px) {
     .cta-band.has-goddess { padding-bottom: 0; }
-    .cta-band.has-goddess .container { padding-bottom: clamp(250px, 72vw, 400px); }
-    .cta-goddess { right: auto; left: 50%; margin-left: calc(clamp(220px, 64vw, 340px) / -2); width: clamp(220px, 64vw, 340px); }
+    .cta-band.has-goddess .container { padding-bottom: clamp(190px, 52vw, 260px); }
   }
 
   /* ---------------- Footer ---------------- */
@@ -1204,7 +1189,6 @@
 
 <!-- FINAL CTA (HARU 12/4・12/5: 「できない」を「できる」に 一歩を踏み出そう。を2つ目のボタンの上に) -->
 <section class="cta-band on-dark has-goddess">
-  <div class="cta-night" aria-hidden="true"></div>
   <img class="cta-goddess" src="/assets/site/flapt/goddess-headphones.webp" alt="" width="584" height="700" loading="lazy" decoding="async">
   <div class="container">
     <span class="eyebrow">One Step Forward</span>
@@ -1255,8 +1239,6 @@
        粒は「¥980ではじめる」のボタンのまわりで生まれて光り、そのあと曲線を描いて、左右どちらかの耳当てへ入って消える(耳から入る = INPUT)。 */
     var g = document.querySelector('.cta-goddess'), band = document.querySelector('.cta-band.has-goddess'), btn = band && band.querySelector('.btn');
     if (!g || !band || !btn || reduced || !('IntersectionObserver' in window)) return;
-    band.classList.add('is-anim'); /* ここから下が動く時だけ、最初の絵(明るい景色・女神なし)にする */
-    new IntersectionObserver(function (es, ob) { es.forEach(function (e) { if (e.isIntersecting) { band.classList.add('is-live'); ob.disconnect(); } }); }, { threshold: 0.35 }).observe(band);
     var cv = document.createElement('canvas'); cv.className = 'cta-dust is-front'; cv.setAttribute('aria-hidden', 'true');
     cv.style.cssText = 'left:0;top:0;width:100%;height:100%'; band.insertBefore(cv, g.nextSibling);
     var ctx = cv.getContext('2d');
@@ -1275,11 +1257,9 @@
       size(); ctx.clearRect(0, 0, cv.width, cv.height);
       var br = band.getBoundingClientRect(), r = btn.getBoundingClientRect(), gg = g.getBoundingClientRect();
       var cx = r.left - br.left + r.width / 2, cy = r.top - br.top + r.height / 2;
-      if (!band.classList.contains('is-live')) { raf = requestAnimationFrame(step); return; } /* 女神が浮かび始めてから、粒を出す */
       for (var k = 0; k < N; k++) {
         var q = P[k], u = (now - q.t0) / q.life;
         if (u >= 1) { q = P[k] = born(now, false); u = 0; }
-        if (u < 0) continue;
         var ang = q.ang + q.spin * u * 3.2;
         var ox = cx + Math.cos(ang) * r.width * q.rx, oy = cy + Math.sin(ang) * r.height * q.ry; /* ボタンのまわり */
         var ex = gg.left - br.left + gg.width * EARS[q.ear][0], ey = gg.top - br.top + gg.height * EARS[q.ear][1]; /* 耳当て */
@@ -1294,7 +1274,7 @@
       }
       raf = requestAnimationFrame(step);
     };
-    var start = function () { if (on) return; on = true; if (!P.length) { var n = performance.now() + 1400; for (var k = 0; k < N; k++) { P.push(born(n, false)); P[k].t0 = n + rnd() * 5200; } } raf = requestAnimationFrame(step); };
+    var start = function () { if (on) return; on = true; if (!P.length) { var n = performance.now(); for (var k = 0; k < N; k++) P.push(born(n, true)); } raf = requestAnimationFrame(step); };
     new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) start(); else { on = false; cancelAnimationFrame(raf); } }); }, { threshold: 0.05 }).observe(band);
   } catch (_) {}
 })();
