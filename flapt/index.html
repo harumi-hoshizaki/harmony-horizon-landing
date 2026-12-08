@@ -1301,13 +1301,13 @@
       };
       var TW = null, setT = function () { try { TW = tower(); if (lit) { lit.style.setProperty('--tx', TW.x + 'px'); lit.style.setProperty('--ty', ((TW.top + TW.bot) / 2) + 'px'); lit.style.setProperty('--tw', (TW.w * 2.6) + 'px'); lit.style.setProperty('--th', ((TW.bot - TW.top) * 0.72) + 'px'); } } catch (_) { TW = null; } };
       setT(); window.addEventListener('resize', setT);
-      var TS = T0 + 1700, S = [], SN = 90; /* 塔へ流れる粒 */
-      var mkS = function (now, first) { return { t0: now + (first ? rn() * 4200 : rn() * 1200), life: 4600 + rn() * 1600, tn: 2.2 + rn() * 1.6, lift: 0.25 + rn() * 0.5, ty: rn(), s: 1.0 + Math.pow(rn(), 2) * 2.0, a: 0.7 + rn() * 0.4, ph: rn() * 6.283, first: first }; };
+      var TS = T0 + 1700, S = [], SN = 46; /* 塔へ流れる粒 */
+      var mkS = function (now, first) { return { t0: now + (first ? rn() * 11000 : rn() * 2500), life: 10500 + rn() * 4500, tn: 1.5 + rn() * 1.0, lift: 0.25 + rn() * 0.5, ty: rn(), s: 1.0 + Math.pow(rn(), 2) * 2.0, a: 0.7 + rn() * 0.4, ph: rn() * 6.283, first: first }; };
       for (var k2 = 0; k2 < SN; k2++) S.push(mkS(TS, true));
-      var M = 56, Q = [];
-      var mk = function (now) { return { t0: now, life: 2400 + rn() * 2000, e: rn() < 0.5 ? 0 : 1, th: (rn() - 0.5) * 1.5, far: 0.34 + rn() * 0.3, wav: 0.012 + rn() * 0.03, fq: 2 + rn() * 2.5, ph: rn() * 6.283, s: 0.7 + Math.pow(rn(), 2) * 1.9, a: 0.55 + rn() * 0.45 }; };
+      var M = 30, Q = [];
+      var mk = function (now) { return { t0: now, life: 5200 + rn() * 3600, e: rn() < 0.5 ? 0 : 1, th: (rn() - 0.5) * 1.5, far: 0.34 + rn() * 0.3, wav: 0.012 + rn() * 0.03, fq: 1 + rn() * 1.2, ph: rn() * 6.283, s: 0.7 + Math.pow(rn(), 2) * 1.9, a: 0.55 + rn() * 0.45 }; };
       var sm = function (a, b, v) { var t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
-      for (var k = 0; k < M; k++) { Q.push(mk(T0)); Q[k].t0 = T0 + rn() * 4200; }
+      for (var k = 0; k < M; k++) { Q.push(mk(T0)); Q[k].t0 = T0 + rn() * 8000; }
       var tick = function (now) {
         if (!live) return;
         var w = hc.clientWidth, h = hc.clientHeight;
@@ -1322,7 +1322,7 @@
           var E = EAR[p.e], ang = E.dir + p.th, t = sm(0, 1, u2), dist = W * (p.far * (1 - t) + 0.035 * t);
           var wob = Math.sin(u2 * 6.283 * p.fq + p.ph) * W * p.wav * (1 - t);
           var x = ox + W * E.x + Math.cos(ang) * dist - Math.sin(ang) * wob, y = oy + gr2.height * E.y + Math.sin(ang) * dist * 0.85 + Math.cos(ang) * wob;
-          var a = p.a * sm(0, 0.18, u2) * (1 - sm(0.86, 1, u2)) * (0.55 + 0.45 * Math.sin(u2 * 24 + p.ph));
+          var a = p.a * sm(0, 0.18, u2) * (1 - sm(0.86, 1, u2)) * (0.6 + 0.4 * Math.sin(u2 * 40 + p.ph));
           if (a < 0.02) continue;
           var sc = p.s * (w > 900 ? 1.8 : 1) * (1 - 0.45 * t) * d2, hs = sc * 2.6;
           x2.globalCompositeOperation = 'lighter'; x2.globalAlpha = a * 0.4; x2.drawImage(s2, x * d2 - hs, y * d2 - hs, hs * 2, hs * 2);
@@ -1345,8 +1345,8 @@
               var r2 = (v - F) / (1 - F), th2 = q.ph + r2 * 6.283 * q.tn, rr = TW.w * (2.3 - 1.6 * Math.min(1, r2 * 1.2)) + (r2 > 0.8 ? TW.w * (r2 - 0.8) * 14 * (q.ty - 0.5) : 0);
               xx = bx + Math.sin(th2) * rr; yy = by - r2 * (TH * 1.12 + TW.top * 0.6); dep = Math.cos(th2) < 0 ? 0.35 : 1;
             }
-            var tt = v;
-            var aa = dep * q.a * sm(0, 0.08, v) * (1 - sm(0.82, 1, v)) * (0.6 + 0.4 * Math.sin(v * 22 + q.ph));
+            var tt = v; xx += Math.sin(v * 21 + q.ph * 3) * TW.w * 0.5; yy += Math.cos(v * 17 + q.ph * 2) * TW.w * 0.35;
+            var aa = dep * q.a * sm(0, 0.08, v) * (1 - sm(0.82, 1, v)) * (0.55 + 0.45 * Math.sin(v * 60 + q.ph));
             if (aa < 0.02) continue;
             var c2 = q.s * (w > 900 ? 1.9 : 1) * (1 - 0.35 * tt) * d2, h2 = c2 * 2.6;
             x2.globalCompositeOperation = 'lighter'; x2.globalAlpha = aa * 0.4; x2.drawImage(s2, xx * d2 - h2, yy * d2 - h2, h2 * 2, h2 * 2);
