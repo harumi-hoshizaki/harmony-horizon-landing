@@ -926,12 +926,35 @@
   section.hero.is-anim.is-live .hero__media > picture:not(.hero-lit) img { filter: brightness(.32) saturate(.8); }
   section.hero.is-anim.is-live .hero-goddess { opacity: 1; }
 
-  /* 2026-12-07 HARU「マーカーで書いてるみたいに」: 金の帯を、左から右へ1回だけ引く(Speak Up の看板の帯と同じ動き = js/day9Done.js d9d-wipe)。
-     1行目が出たあと(1.1秒)に、0.6秒で引く。一番上で動くのは、この帯の1回だけ。くり返さない。 */
+  /* 2026-12-07 HARU「聞き取れないのアニメーションをもっと Broadway 風に。Very boring」→ マーカーの1回引きをやめ、劇場の看板の動きにした。
+     (1) 帯が上から「どん」と落ちて、はずんで止まる(1回) (2) 帯の上を光が横切る(くり返し、6.5秒に1回)
+     (3) 電球の光が、帯のまわりを走り続ける(薄い電球 ::before は光ったまま、明るい電球 ::after に流れる影をかける)。
+     動きを減らす設定の時は、全部止まった絵(今までどおり、電球は光ったまま)。 */
+  section.hero h1 em::before { content: ''; position: absolute; inset: -15px; pointer-events: none; opacity: .38;
+    --b: radial-gradient(circle at 50% 50%, #fff8dc 0 2.4px, rgba(255,205,110,.9) 3.2px, rgba(255,180,70,.3) 5.5px, rgba(255,180,70,0) 8px);
+    background: var(--b) 0 0 / 18px 16px space no-repeat, var(--b) 0 100% / 18px 16px space no-repeat, var(--b) 0 0 / 16px 18px no-repeat space, var(--b) 100% 0 / 16px 18px no-repeat space; }
   @media (prefers-reduced-motion: no-preference) {
-    section.hero h1 em { animation: flaptMarker .6s cubic-bezier(.2,.8,.2,1) 1.1s both; }
+    section.hero h1 em {
+      background-image: linear-gradient(105deg, rgba(255,255,255,0) 42%, rgba(255,250,225,.85) 50%, rgba(255,255,255,0) 58%);
+      background-size: 260% 100%; background-repeat: no-repeat; background-position: 130% 0;
+      transform-origin: 30% 50%;
+      animation: flaptSlam .62s cubic-bezier(.2,.9,.25,1) 1s both, flaptShine 6.5s ease-in-out 1.75s infinite, flaptGlow 1.3s ease-in-out 1.7s infinite alternate;
+    }
+    section.hero h1 em::after {
+      -webkit-mask-image: linear-gradient(100deg, #000 0%, #000 22%, rgba(0,0,0,.05) 50%, rgba(0,0,0,.05) 72%, #000 100%); mask-image: linear-gradient(100deg, #000 0%, #000 22%, rgba(0,0,0,.05) 50%, rgba(0,0,0,.05) 72%, #000 100%);
+      -webkit-mask-size: 72px 100%; mask-size: 72px 100%; -webkit-mask-repeat: repeat; mask-repeat: repeat;
+      animation: flaptChase .8s linear 1.6s infinite;
+    }
   }
-  @keyframes flaptMarker { from { clip-path: inset(-60% 112% -60% -10%); } to { clip-path: inset(-60% -10% -60% -10%); } }
+  @keyframes flaptSlam {
+    0% { opacity: 0; transform: translateY(-70px) scale(1.9) rotate(7deg); }
+    55% { opacity: 1; transform: translateY(0) scale(.92) rotate(-2deg); }
+    78% { transform: scale(1.05) rotate(.8deg); }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes flaptShine { 0% { background-position: 130% 0; } 16%, 100% { background-position: -60% 0; } }
+  @keyframes flaptGlow { from { box-shadow: 0 0 24px 0 rgba(255,190,80,.22), 0 18px 26px -10px rgba(5,4,3,.7); } to { box-shadow: 0 0 44px 8px rgba(255,200,95,.5), 0 18px 26px -10px rgba(5,4,3,.7); } }
+  @keyframes flaptChase { from { -webkit-mask-position: 0 0; mask-position: 0 0; } to { -webkit-mask-position: 72px 0; mask-position: 72px 0; } }
 
   /* 2026-12-07 HARU「GOOD の女神を、スクロールの途中で横から出す」: Speak Up の「のぞく女神」と同じ作り(js/peekStatue.js)。
      画面の左はし=壁。練習の画面が見えたら顔を出し(0.55秒)、見えている間はそのまま、通り過ぎたら引っ込む。
