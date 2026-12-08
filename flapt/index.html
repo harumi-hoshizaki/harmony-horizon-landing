@@ -938,13 +938,15 @@
       background-image: linear-gradient(105deg, rgba(255,255,255,0) 42%, rgba(255,250,225,.85) 50%, rgba(255,255,255,0) 58%);
       background-size: 260% 100%; background-repeat: no-repeat; background-position: 130% 0;
       transform-origin: 30% 50%;
-      animation: flaptSlam .62s cubic-bezier(.2,.9,.25,1) 1s both, flaptShine 6.5s ease-in-out 1.75s infinite, flaptGlow 1.3s ease-in-out 1.7s infinite alternate;
+      animation: flaptSlam .62s cubic-bezier(.2,.9,.25,1) 1s both, flaptShine 6.5s ease-in-out 1.75s 1 both, flaptGlow 1.3s ease-in-out 1.7s 3 alternate both;
     }
     section.hero h1 em::after {
       -webkit-mask-image: linear-gradient(100deg, #000 0%, #000 22%, rgba(0,0,0,.05) 50%, rgba(0,0,0,.05) 72%, #000 100%); mask-image: linear-gradient(100deg, #000 0%, #000 22%, rgba(0,0,0,.05) 50%, rgba(0,0,0,.05) 72%, #000 100%);
       -webkit-mask-size: 72px 100%; mask-size: 72px 100%; -webkit-mask-repeat: repeat; mask-repeat: repeat;
-      animation: flaptChase .8s linear 1.6s infinite;
+      animation: flaptChase .8s linear 1.6s 5;
     }
+    /* HARU 12/7: 電球は数秒(4秒)走ったら、全部光ったまま止まる。光の横切りも1回だけ。 */
+    section.hero h1 em::before { animation: flaptAllOn .7s ease-out 5.3s both; }
   }
   @keyframes flaptSlam {
     0% { opacity: 0; transform: translateY(-70px) scale(1.9) rotate(7deg); }
@@ -954,6 +956,7 @@
   }
   @keyframes flaptShine { 0% { background-position: 130% 0; } 16%, 100% { background-position: -60% 0; } }
   @keyframes flaptGlow { from { box-shadow: 0 0 24px 0 rgba(255,190,80,.22), 0 18px 26px -10px rgba(5,4,3,.7); } to { box-shadow: 0 0 44px 8px rgba(255,200,95,.5), 0 18px 26px -10px rgba(5,4,3,.7); } }
+  @keyframes flaptAllOn { from { opacity: .38; } to { opacity: 1; } }
   @keyframes flaptChase { from { -webkit-mask-position: 0 0; mask-position: 0 0; } to { -webkit-mask-position: 72px 0; mask-position: 72px 0; } }
 
   /* 2026-12-07 HARU「GOOD の女神を、スクロールの途中で横から出す」: Speak Up の「のぞく女神」と同じ作り(js/peekStatue.js)。
