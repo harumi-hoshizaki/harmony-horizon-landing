@@ -292,7 +292,18 @@
   /* 2026-12-07 ニューヨークの景色: 塔が真ん中。空を広く見せる。 */
   .hero__media img { object-position: 50% 30%; }
   /* 景色を大きく見せる(HARU 12/7「もっと大きな景色」)。文が短くなったので、帯を高くしてもボタンは最初の画面に入る(393×659 で測る)。 */
-  @media (max-width: 899px) { .hero { --hero-band: clamp(200px, calc(100svh - 325px), 460px); } }
+  @media (max-width: 899px) {
+    .hero { --hero-band: clamp(200px, calc(100svh - 325px), 460px); }
+    /* 2026-12-07 HARU「真ん中に高い建物がある写真がプロっぽく見えない」: 塔を右に寄せた切り出しにし、
+       写真を文字の後ろまでのばして、黒との境目をなくす(帯と黒い箱の2つに見えていた)。 */
+    .hero__media { height: calc(var(--hero-band) + 70px); }
+    .hero__media img { object-position: 50% 0%; }
+    .hero__media::after {
+      background: linear-gradient(180deg,
+        rgba(31,27,23,0) 0%, rgba(31,27,23,0) 34%, rgba(31,27,23,.38) 50%,
+        rgba(31,27,23,.74) 62%, rgba(31,27,23,.90) 76%, rgba(31,27,23,1) 100%);
+    }
+  }
   /* 階調は帯の中で完結させ、帯の下端で完全に地色(--deep)と同じ濃さに
      到達させる ── 帯の下からは.heroの単色背景がそのまま続くので、
      ここで隙間なく繋がっていれば境界線に見えない。写真はできるだけ
