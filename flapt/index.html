@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flap T 聞こえる耳トレ — つながる音シリーズ | Harmony Horizon</title>
+<title>聞こえる耳トレ「Tの音」 — つながる音シリーズ | Harmony Horizon</title>
 <meta name="description" content="知っている単語なのに、聞き取れない。聞き取れない音の1つが Flap T。北米英語で t が「ら行 or だ行」に近く聞こえる音を、自分の耳で確かめるドリルです。">
 <!-- 公開前(HARU 12/5): 買えるようになるまで索引に載せない。公開の「はい」のあとに、この1行を外す -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://www.harmonyhorizon.space/flapt/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Flap T 聞こえる耳トレ — つながる音シリーズ">
+<meta property="og:title" content="聞こえる耳トレ「Tの音」 — つながる音シリーズ">
 <meta property="og:description" content="知っている単語なのに、聞き取れない。聞き取れない音の1つが Flap T。北米英語で t が「ら行 or だ行」に近く聞こえる音を、自分の耳で確かめるドリルです。">
 <meta property="og:url" content="https://www.harmonyhorizon.space/flapt/">
 <meta property="og:locale" content="ja_JP">
@@ -1203,7 +1203,7 @@
     <h2>ご案内</h2>
     <div class="price-card">
       <div class="label">つながる音シリーズ</div>
-      <div class="product" style="word-break:keep-all;">Flap T 聞こえる耳トレ</div>
+      <div class="product" style="word-break:keep-all;">聞こえる耳トレ<wbr>「Tの音」</div>
       <div class="amount">¥980</div>
       <div class="note"><span class="nw">1回払い</span><br><span style="word-break: keep-all;">サブスクリプションでは<wbr>ありません</span></div>
       <hr>
@@ -1269,22 +1269,52 @@
       <a href="/legal/terms/">利用規約</a>
       <a href="/legal/privacy/">プライバシーポリシー</a>
     </div>
+    <p style="font-size:16px;color:var(--ink-soft);max-width:560px;margin:16px auto 0;text-align:left;">氏名・メールアドレスは、計測では取得しません。利用状況の把握のため、端末を区別するランダムなIDと、操作の記録を保存します。</p>
   </div>
 </footer>
 
 <!-- TRY IT: 「カラオケまでの道」(i-help-4)の体験。
 
-<!-- 無料クイズからの印(?src= と ?qs=)を、支払いリンクの client_reference_id に足す。英数字・_・- の1〜24字だけ。支払いリンクの URL(https://buy.stripe.com/…)が入るまで、何もしない -->
+<!-- 計測(計測設計 v2)と、支払いリンクの印。
+     ・開いた時に sale_view、¥980 のボタンを押した時に buy_click を送る(返事は待たない。送れなくても、リンクは止めない)。送るのは本番のドメインで開いた時だけ。
+     ・無料クイズから来た人は ?src= と ?qs=(クイズの回の番号)。直接来た人は direct。
+     ・https://buy.stripe.com/ のリンクにだけ client_reference_id=<src>_<回の番号> か <src>_direct を足す(src が無い時は none)。
+     ・氏名・メールアドレスは扱わない。 -->
 <script>
 (function () {
   try {
-    var p = new URLSearchParams(location.search), ok = /^[A-Za-z0-9_-]{1,24}$/;
-    var ref = [p.get('src'), p.get('qs')].filter(function (v) { return v && ok.test(v); }).join('_');
-    if (!ref) return;
+    var API = 'https://app.harmonyhorizon.space/api/flapt-event/';
+    var ID = /^[A-Za-z0-9]{12}$/, SRC = /^[A-Za-z0-9_-]{1,24}$/;
+    var p = new URLSearchParams(location.search);
+    var rand = function () { var a = 'abcdefghijklmnopqrstuvwxyz0123456789', s = ''; for (var i = 0; i < 12; i++) s += a.charAt(Math.floor(Math.random() * a.length)); return s; };
+    var keep = function (store, key, value, re) {
+      try {
+        var box = window[store];
+        if (value && re.test(value)) { box.setItem(key, value); return value; }
+        var old = box.getItem(key); return old && re.test(old) ? old : '';
+      } catch (_) { return value && re.test(value) ? value : ''; }
+    };
+    var src = keep('sessionStorage', 'hh.flapt.src', p.get('src'), SRC);
+    var quiz = keep('sessionStorage', 'hh.flapt.qs', p.get('qs'), ID);
+    var session = quiz || keep('sessionStorage', 'hh.flapt.direct', '', ID) || keep('sessionStorage', 'hh.flapt.direct', rand(), ID);
+    var device = keep('localStorage', 'hh.flapt.device', '', ID) || keep('localStorage', 'hh.flapt.device', rand(), ID);
+    var live = /^(www\.)?harmonyhorizon\.space$/.test(location.hostname);
+    var send = function (event) {
+      try {
+        var body = { event: event, session_id: session, device: device, src: src || null, direct: !quiz };
+        (window.__flaptEvents = window.__flaptEvents || []).push(body);
+        if (!live) return;
+        var text = JSON.stringify(body);
+        if (!(navigator.sendBeacon && navigator.sendBeacon(API, text))) fetch(API, { method: 'POST', mode: 'no-cors', keepalive: true, body: text }).catch(function () {});
+      } catch (_) {}
+    };
+    var ref = (src || 'none') + '_' + (quiz || 'direct');
     document.querySelectorAll('a.buy-link').forEach(function (a) {
       var h = a.getAttribute('href') || '';
-      if (h.indexOf('https://buy.stripe.com/') === 0) a.setAttribute('href', h + (h.indexOf('?') < 0 ? '?' : '&') + 'client_reference_id=' + encodeURIComponent(ref));
+      if (h.indexOf('https://buy.stripe.com/') === 0 && h.indexOf('client_reference_id=') < 0) a.setAttribute('href', h + (h.indexOf('?') < 0 ? '?' : '&') + 'client_reference_id=' + encodeURIComponent(ref));
+      a.addEventListener('click', function () { send('buy_click'); });
     });
+    send('sale_view');
   } catch (_) {}
 })();
 </script>
