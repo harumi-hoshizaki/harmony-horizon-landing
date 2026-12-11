@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>聞こえる耳トレ「Tの音」 — つながる音シリーズ | Harmony Horizon</title>
+<title>聞こえる耳トレ【Tの音】 — つながる音シリーズ | Harmony Horizon</title>
 <meta name="description" content="知っている単語なのに、聞き取れない。聞き取れない音の1つが Flap T。北米英語で t が「ら行 or だ行」に近く聞こえる音を、自分の耳で確かめるドリルです。">
 <!-- 公開前(HARU 12/5): 買えるようになるまで索引に載せない。公開の「はい」のあとに、この1行を外す -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://www.harmonyhorizon.space/flapt/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="聞こえる耳トレ「Tの音」 — つながる音シリーズ">
+<meta property="og:title" content="聞こえる耳トレ【Tの音】 — つながる音シリーズ">
 <meta property="og:description" content="知っている単語なのに、聞き取れない。聞き取れない音の1つが Flap T。北米英語で t が「ら行 or だ行」に近く聞こえる音を、自分の耳で確かめるドリルです。">
 <meta property="og:url" content="https://www.harmonyhorizon.space/flapt/">
 <meta property="og:locale" content="ja_JP">
@@ -343,7 +343,7 @@
      「最初の一画面」(CLAUDE.md)を保つ(393×659・430×690でボタンの下端が
      画面内)。 */
   .hero .lede { max-width: 30em; margin: 12px 0 10px; font-size: var(--text-md); line-height: 1.55; color: rgba(251,249,246,0.92); }
-  /* 2026-12-02 HARU様指示: 練習を始める前に目的へ気づいてもらう一文を、ボタンの上に金の帯で。
+  /* 2026-12-02 HARU様指示: 練習を始める前に目的へ気づいてもらう一文を、ボタンの上に黄色の帯で。
      見出し(h1/h2/h3)と同じ書体・太さ(var(--font-display)・700)。色はボタン(--gold-bright)より
      1段淡い--gold-paleにして、ボタンより目立たせすぎないようにする。行分けは文の2つの塊
      (「英語を練習してるけど、」/「あなたの本番っていつですか？」)の間で固定(<br>)。
@@ -351,7 +351,7 @@
   /* 2026-12-02 HARU様指摘「黄色い箱の中が左寄せで空きが大きい」。display:blockだと
      親(.lede・ボタンと同じ30em)いっぱいに広がり、文字より箱がずっと広いままだった。
      ボタン(.btn-gold、inline-flex)と同じく、中身の幅だけの箱にする。 */
-  /* 2026-12-02 プロ監修の指摘「塗りつぶしの金の箱(.btn-gold)と、角丸ゼロ・太字700・
+  /* 2026-12-02 プロ監修の指摘「塗りつぶしの黄色の箱(.btn-gold)と、角丸ゼロ・太字700・
      近い明るさの金色で、形がほぼ同一。押せない文章を押せるボタンと同じ見た目にすると、
      訪問者がどちらが本物のボタンか迷う」。塗りをやめ、枠線だけに変更(押せない印象に
      しつつ、金で目立たせる役目は残す)。文字色は地の上で既に実測済みの--gold-pale
@@ -365,7 +365,7 @@
      形で、説明文まで入れると1行に収まらず携帯幅で折り返して崩れる
      (HARU様「見た目がいい方を教えて」への回答)。ラベル+説明の対は
      .who-item(297行目付近)と同じ考え方 —— 新しい部品は作らない。 */
-  /* 金のボタンはアプリと同じく地の明暗を問わず1色(--gold-bright)の
+  /* 黄色のボタンはアプリと同じく地の明暗を問わず1色(--gold-bright)の
      ままにする。反転はもうしない。 */
 
   @media (min-width: 900px) {
@@ -526,7 +526,7 @@
   .ph-journey-mode { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2) var(--space-3); margin: 0; }
   .ph-mode-name { display: inline-flex; align-items: center; padding: 6px 18px; border-radius: 999px; background: var(--accent-tint); color: var(--accent-text); font-family: var(--font-gothic); font-size: var(--text-lg); font-weight: 700; line-height: 1.6; white-space: nowrap; }
   /* js/ui.js modeRow + main.css .mode-name.is-enter(2026-09-30 HARU様「全タイトルに動きを」)。
-     札が上からふわっと入り、金の輪が外へ広がる。練習の種類が変わった時(.is-changed)は輪を2回。
+     札が上からふわっと入り、黄色の輪が外へ広がる。練習の種類が変わった時(.is-changed)は輪を2回。
      このデモの3画面は、どれも前の画面と種類が違う(スピーキング→リスニング＆スピーキング→
      シミュレーション)ので、本体と同じく3つとも2回。 */
   .ph-mode-name.is-enter { animation: modeIn 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both, modeGlow 1.2s ease-out 300ms 1; }
@@ -559,7 +559,7 @@
   }
   .ph-carousel-arrow:active { background: var(--ink-wash); }
   /* LPだけ(HARU様 2026-09-29): 1つ目だけ聞いて「選択肢は1つ」と思わないように、
-     1つ目が鳴り終わった瞬間に「›」へ本体と同じ金の輪(modeGlow)を3回。矢印を押したら二度と出さない。
+     1つ目が鳴り終わった瞬間に「›」へ本体と同じ黄色の輪(modeGlow)を3回。矢印を押したら二度と出さない。
      「あと2つ」は聞いていない言い方の数(全部聞いたら消える)。 */
   .ph-carousel-arrow.is-hint { border-color: var(--accent-line); animation: modeGlow 1.2s ease-out 3; }
   .ph-remain { margin-left: 12px; font-size: var(--text-sm); font-weight: 700; color: var(--accent-text); vertical-align: 0.15em; }
@@ -576,7 +576,7 @@
      の会話(chat-thread)の、クラス名・数値・トークンともそのままの写し。
      2026-09-29 再監査で、行間(--lh-base/--lh-read)・入力中の点・
      続けて話す時の詰め(.is-followup)・
-     「意味と英文を見る」(.btn-link。2026-10-02 から相手のセリフの下はこれ1つ)・自分の番の金の輪(.is-your-turn)・
+     「意味と英文を見る」(.btn-link。2026-10-02 から相手のセリフの下はこれ1つ)・自分の番の黄色の輪(.is-your-turn)・
      ことばのメモ(.chat-word-note)・なぜ聞き取れない？(.tip-*)が
      本体と違っていた/抜けていたので、本体の現在の規則で置き換えた。 ---- */
   .chat-thread { display: flex; flex-direction: column; gap: var(--space-4); }
@@ -639,7 +639,7 @@
   .chat-tail > * { margin-top: 0; margin-bottom: 0; }
   /* LPだけ(HARU様 2026-09-29「なんかしら言ったを押す前まではアイコンが目立つように」
      →「光が弱すぎて気がつかない」):本体は輪を2回広げて止めるが、LPは押すまで光り続ける。
-     輪は4px。その外に半透明の金の輪(12px)とぼかした光が、1.6秒で1回ふくらんで戻る。
+     輪は4px。その外に半透明の黄色の輪(12px)とぼかした光が、1.6秒で1回ふくらんで戻る。
      ちかちかする点滅にはしない(光に敏感な人への配慮。動きを減らす設定では止める)。 */
   .chat-row.is-your-turn .chat-avatar { box-shadow: 0 0 0 4px var(--accent-fill); animation: yourTurnBreath 1.6s ease-in-out infinite; }
   @keyframes yourTurnBreath {
@@ -716,7 +716,7 @@
   .settings-toggle:active { transform: scale(0.97); }
   /* LPだけ(HARU様 2026-09-30「声・速さのトグルに気がつくように。指が出てくるとかでも」):
      会話の画面を開いた時、まだ一度も「声・速さ」を開いていなければ、指のアイコンが2回タップして消え、
-     トグルに「›」と同じ金の輪(modeGlow)を3回。押したら二度と出さない。コースには無い。 */
+     トグルに「›」と同じ黄色の輪(modeGlow)を3回。押したら二度と出さない。コースには無い。 */
   .settings-toggle { position: relative; }
   .settings-toggle.is-hint { border-color: var(--accent-line); animation: modeGlow 1.2s ease-out 3; }
   .tap-finger { position: absolute; right: -14px; bottom: -26px; width: 34px; height: 34px; pointer-events: none; color: var(--ink); opacity: 0; animation: tapFinger 2.6s ease-in-out 1 forwards; }
@@ -872,7 +872,7 @@
 
   /* 2026-12-07 HARU「ブロードウェイのインパクト、遊び心、ダイナミックを」→ 案B を選択。
      Speak Up のコースの完了ページの看板と同じ4つの部品(foreigners docs/rules/03「第2期の完了ページ」・js/day9Done.js .d9d-box / .d9d-band):
-     Noto Sans JP 900・−5度・金の帯(#E2A33D に墨の字)・ぼかした影。動きは付けない(止まった絵)。
+     Noto Sans JP 900・−5度・黄色の帯(#E2A33D に墨の字)・ぼかした影。動きは付けない(止まった絵)。
      書体は、この見出しの字だけを入れた小さい版(3KB)。このページの書体の決まり(ヒラギノ)の、見出し1つだけの例外。
      見出しの文を変えたら、この書体も作り直すこと(無い字は別の書体で出てしまう)。 */
   @font-face { font-family: 'Flapt Sign'; font-weight: 900; font-display: swap; src: url('/assets/site/fonts/noto-sans-jp-900-flapt-hero.woff2') format('woff2'); }
@@ -889,7 +889,7 @@
     box-shadow: 0 18px 26px -10px rgba(5,4,3,.7), 0 6px 12px -4px rgba(5,4,3,.4);
   }
   section.hero .eyebrow { margin-bottom: 26px; }
-  /* 2026-12-07 HARU「なぜ LIGHTS が『聞き取れない』から消えたの？」→ 金の帯のまわりに電球の列(Speak Up の看板の電球 .d9d-bulb と同じ色)。
+  /* 2026-12-07 HARU「なぜ LIGHTS が『聞き取れない』から消えたの？」→ 黄色の帯のまわりに電球の列(Speak Up の看板の電球 .d9d-bulb と同じ色)。
      光ったまま止まっている(点滅させない)。角の電球が重なるよう、上下と左右の列は同じ間隔で、はしからはしまで並べる(repeat: space)。 */
   section.hero h1 em { position: relative; margin-top: 24px; box-shadow: 0 0 30px 2px rgba(255,190,80,.30), 0 18px 26px -10px rgba(5,4,3,.7); }
   section.hero h1 em::after {
@@ -1081,7 +1081,7 @@
     <a href="#" class="brand">
       <svg class="brand-mark" viewBox="0 0 200 200" role="img" aria-label="Ear to Voice">
         <!-- ★2026-10-07 HARU様「古い紺色が残っている。統一して」。9/19 の「ロゴの金を #E2A33D に」の直し残し。
-             eatout/index.html と同じ値（地 #221D18・金 #E2A33D・中の輪は金の55%）。 -->
+             eatout/index.html と同じ値（地 #221D18・金 #E2A33D・中の輪は黄色の55%）。 -->
         <circle cx="100" cy="100" r="96" fill="#221D18"/>
         <circle cx="100" cy="100" r="69" fill="none" stroke="#E2A33D" stroke-width="8" opacity="0.55"/>
         <circle cx="100" cy="100" r="46" fill="none" stroke="#E2A33D" stroke-width="12"/>
@@ -1150,7 +1150,7 @@
     <h2>やることは、<wbr>3つ。</h2>
     <div class="who-list">
       <div class="who-item"><span class="mark">01</span><p><strong>音だけで聞く。</strong><br>文字は出ません。目ではなく、耳から始めます。</p></div>
-      <div class="who-item"><span class="mark">02</span><p><strong>文字と音を、見くらべる。</strong><br>金の印が、音が変わる所です。タップすると、聞こえ方の説明が出ます。</p></div>
+      <div class="who-item"><span class="mark">02</span><p><strong>文字と音を、見くらべる。</strong><br>黄色の印が、音が変わる所です。タップすると、聞こえ方の説明が出ます。</p></div>
       <div class="who-item"><span class="mark">03</span><p><strong>はじめての文で、確かめる。</strong><br>練習に出てこなかった文で、自分の耳を試します。</p></div>
     </div>
     <div class="shot-wrap">
@@ -1158,9 +1158,9 @@
     <figure class="screen-shot">
       <picture>
         <source srcset="/assets/site/flapt/practice.webp" type="image/webp">
-        <img src="/assets/site/flapt/practice.jpg" alt="練習の画面。英文 It doesn't matter. の tt に金の印が付き、下に、タップできる単語が並んでいる" width="780" height="1240" loading="lazy" decoding="async">
+        <img src="/assets/site/flapt/practice.jpg" alt="練習の画面。英文 It doesn't matter. の tt に黄色の印が付き、下に、タップできる単語が並んでいる" width="780" height="1240" loading="lazy" decoding="async">
       </picture>
-      <figcaption>練習の画面。金の印が Flap T です。</figcaption>
+      <figcaption>練習の画面。黄色の印が Flap T です。</figcaption>
     </figure>
     </div>
   </div>
@@ -1203,7 +1203,7 @@
     <h2>ご案内</h2>
     <div class="price-card">
       <div class="label">つながる音シリーズ</div>
-      <div class="product" style="word-break:keep-all;">聞こえる耳トレ<wbr>「Tの音」</div>
+      <div class="product" style="word-break:keep-all;">聞こえる耳トレ<wbr>【Tの音】</div>
       <div class="amount">¥980</div>
       <div class="note"><span class="nw">1回払い</span><br><span style="word-break: keep-all;">サブスクリプションでは<wbr>ありません</span></div>
       <hr>
@@ -1331,7 +1331,7 @@
     /* 一番上: 景色が暗くなって女神が浮かぶ。
        2026-12-07 HARU「顔のまわりの粒はやめて」→「ヘッドホンのまわりに、音を表す Fairy Dust を、きれいに Magical に」:
        粒は顔の上を通さない。左右それぞれの耳当ての「外側」から、音の波のようにゆれながら耳当てへ集まって消える(音が耳に入る)。
-       同じ向きに、細い金の弧(音の波)が外から耳当てへ寄ってくる。耳当てのふちに、小さなきらめき。 */
+       同じ向きに、細い黄色の弧(音の波)が外から耳当てへ寄ってくる。耳当てのふちに、小さなきらめき。 */
     (function () {
       var hero = document.querySelector('section.hero'), hg = document.querySelector('.hero-goddess'), hc = document.querySelector('.hero-dust');
       if (!hero || !hg || reduced) return;
