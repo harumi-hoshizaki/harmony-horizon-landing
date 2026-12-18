@@ -340,10 +340,17 @@
      訪問者がどちらが本物のボタンか迷う」。塗りをやめ、枠線だけに変更(押せない印象に
      しつつ、金で目立たせる役目は残す)。文字色は地の上で既に実測済みの--gold-pale
      (eyebrow・h1 emと同じ、4.5:1以上)。 */
-  .purpose-band { display: block; width: fit-content; max-width: 100%; margin: 0 0 8px; padding: 8px 10px;
-    background: transparent; border: 1.5px solid var(--gold-pale); color: var(--gold-pale);
+  /* 2026-12-18 HARU様「読みにくいです」(実機スクリーンショット): 文字が18pxで、すぐ上の白い説明文(20px)より
+     小さく、行間1.3・内側の余白8pxで枠に文字が貼りついていた。→ 説明文と同じ20px(--text-md)、行間1.5、
+     余白を広げて読みやすくする。金・枠線のまま(ボタンより弱い)。ボタンの下端は 393×659 で画面内に収まることを実測。 */
+  /* 地は暗い半透明(金ではない=ボタンと取り違えない)。卓上では写真の明るい所の上に直接乗るので、文字の対比を地で保つ */
+  .purpose-band { display: block; width: fit-content; max-width: 100%; margin: 0 0 14px; padding: 12px 16px;
+    background: rgba(31, 27, 23, 0.62); border: 1.5px solid var(--gold-pale); color: var(--gold-pale);
     font-family: var(--font-display);
-    font-weight: 700; font-size: var(--text-sm); line-height: 1.3; word-break: keep-all; }
+    font-weight: 700; font-size: var(--text-md); line-height: 1.5; word-break: keep-all; }
+  /* 320px: 20px×14字=280px が、枠の内側(280−16×2−3=245px)に入らず「？」が枠の外へ出た。この幅だけ18px・左右8pxにする
+     (14字×18=252px+16+3=271px ≤ 280px。下限16pxは守る) */
+  @media (max-width: 340px) { .purpose-band { padding: 12px 8px; font-size: var(--text-sm); } }
   .hero-note { font-size: var(--text-xs); color: rgba(251,249,246,0.74); margin-top: 10px; text-align: left; }
   /* 2026-09-30: 丸いタグ(ピル)から2列のリストに変更。ピルは短い言葉用の
      形で、説明文まで入れると1行に収まらず携帯幅で折り返して崩れる
