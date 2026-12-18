@@ -343,14 +343,16 @@
   /* 2026-12-18 HARU様「読みにくいです」(実機スクリーンショット): 文字が18pxで、すぐ上の白い説明文(20px)より
      小さく、行間1.3・内側の余白8pxで枠に文字が貼りついていた。→ 説明文と同じ20px(--text-md)、行間1.5、
      余白を広げて読みやすくする。金・枠線のまま(ボタンより弱い)。ボタンの下端は 393×659 で画面内に収まることを実測。 */
-  /* 地は暗い半透明(金ではない=ボタンと取り違えない)。卓上では写真の明るい所の上に直接乗るので、文字の対比を地で保つ */
-  .purpose-band { display: block; width: fit-content; max-width: 100%; margin: 0 0 14px; padding: 12px 16px;
-    background: rgba(31, 27, 23, 0.62); border: 1.5px solid var(--gold-pale); color: var(--gold-pale);
+  /* 2026-12-18 HARU様「一流プロ並みに直して」: 枠線だけの箱は「枠だけのボタン」(ゴーストボタン)と同じ形で、すぐ下の
+     塗りのボタンと2つ並ぶと、どちらも押せる物に見えた。箱をやめ、左の金線+金の文字だけの「問いかけ」にする
+     (引用・呼びかけの形=押せない)。右端が無くなるので、ボタンと幅がそろわない問題も消える。
+     上は説明文と近づけて一続きに、下はボタンとの間を広く取り、問い→行動の間(ま)を作る。 */
+  .purpose-band { display: block; max-width: 30em; margin: 4px 0 22px; padding: 1px 0 1px 14px;
+    border-left: 3px solid var(--gold-pale); color: var(--gold-pale);
     font-family: var(--font-display);
     font-weight: 700; font-size: var(--text-md); line-height: 1.5; word-break: keep-all; }
-  /* 320px: 20px×14字=280px が、枠の内側(280−16×2−3=245px)に入らず「？」が枠の外へ出た。この幅だけ18px・左右8pxにする
-     (14字×18=252px+16+3=271px ≤ 280px。下限16pxは守る) */
-  @media (max-width: 340px) { .purpose-band { padding: 12px 8px; font-size: var(--text-sm); } }
+  /* 320px: 20px×14字=280px が幅(280−17=263px)に入らないので、この幅だけ18px(252px)。下限16pxは守る */
+  @media (max-width: 340px) { .purpose-band { font-size: var(--text-sm); } }
   .hero-note { font-size: var(--text-xs); color: rgba(251,249,246,0.74); margin-top: 10px; text-align: left; }
   /* 2026-09-30: 丸いタグ(ピル)から2列のリストに変更。ピルは短い言葉用の
      形で、説明文まで入れると1行に収まらず携帯幅で折り返して崩れる
@@ -393,7 +395,11 @@
     .hero__in > .container { width: 100%; max-width: none; margin: 0; padding-left: clamp(24px, 5vw, 96px); }
     /* 文字は階調が濃い範囲に収める。はみ出すと読めなくなる。 */
     .hero h1 { max-width: 16em; }
-    .hero .lede { max-width: 27em; margin: 0 0 28px; }
+    .hero .lede { max-width: 27em; margin: 0 0 14px; } /* 2026-12-18 下に問いの帯が続くので 28→14px(帯の下で28px取る) */
+    /* 卓上は写真の上に直接乗る。金の文字が明るい所に重なると対比が 2.3:1 まで落ちた(実測)ので、
+       右へ消えていく暗い下地を敷く(右端を作らない=箱・ボタンに見えない)。 */
+    .purpose-band { margin: 0 0 28px; padding: 10px 0 10px 16px;
+      background: linear-gradient(90deg, rgba(31,27,23,0.80) 0%, rgba(31,27,23,0.80) 62%, rgba(31,27,23,0) 100%); }
     .hero .btn-gold { margin-bottom: 20px; }
   }
 
