@@ -435,7 +435,7 @@ h2{font-family:var(--font-display);font-weight:700;color:var(--navy-deep);
       <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>ネイティブ並みに自然なAI音声（女性・男性）</li>
       <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>通常速度・ゆっくり速度</li>
       <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>つながる音・発音のTips</li>
-      <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>マイクでの発音チェック</li>
+      <!-- ★2026-12-19 「マイクでの発音チェック」は前のコースの物なので外した -->
     </ul>
     <!-- ★2026-09-19 HARU様「買い切り ・ 追加料金なし  嘘なので消して」。
          AI英会話チャレンジが公開されると、10シーンごとに ¥980 の
@@ -445,10 +445,10 @@ h2{font-family:var(--font-display);font-weight:700;color:var(--navy-deep);
          「買い切り」(月々の支払いが無いこと)は本当なので残す。
          ★AI英会話チャレンジが公開される日に、ここへ
            「AIの追加パックは別料金」と書き足すか決めること。 -->
-    <div class="price"><b>¥1,980</b><span>買い切り</span></div>
-    <a class="btn" style="margin-top:22px" id="buy"
-       href="https://buy.stripe.com/dRmbJ19z07bqbjiaoGeEo09?client_reference_id=eatout_quiz"
-       target="_blank" rel="noopener">コツを見てみる →</a>
+    <div class="price"><b>¥3,980</b><span>買い切り</span></div><!-- ★2026-12-19 新しいコースの値段 -->
+    <!-- ★2026-12-19 HARU様「困ります なおして」: 前のコースの支払いリンクに飛んでいた。ここから買うと新しいコースに入れないため、新しいコースの販売ページ(値段の所)へ。
+         リールの印(?v=)は src-tag.js が localStorage に残すので、販売ページの購入ボタンに引き継がれる -->
+    <a class="btn" style="margin-top:22px" id="buy" href="/eatout/#price">コツを見てみる →</a>
     <p class="center" style="margin-top:18px">
       <button class="tlink" id="again" type="button">もう一度クイズをやる</button></p>
     <!-- ★2026-10-07 サイト監査（成長役）「Reelの行き先に10/15レッスンへの道が無い」。
