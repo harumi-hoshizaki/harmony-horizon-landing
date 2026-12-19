@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="896">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"飲食店の英会話（Ear to Voice）","description":"海外のカフェ・ファーストフード・レストランで「え？今なんて？」を減らす Ear to Voice。よく聞かれる質問を耳で聞き取り、声に出して、旅行前に何度でも練習できます。","url":"https://www.harmonyhorizon.space/eatout/","inLanguage":"ja","provider":{"@type":"Organization","name":"Harmony Horizon","url":"https://www.harmonyhorizon.space/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"英語に自信がなくても大丈夫ですか?","acceptedAnswer":{"@type":"Answer","text":"はい。基本的な質問パターンを繰り返し練習できる設計なので、初心者の方でも少しずつ自信をつけられます。"}},{"@type":"Question","name":"どのくらいの時間で終わりますか?","acceptedAnswer":{"@type":"Answer","text":"スキマ時間で進められる設計です。移動時間や空き時間に、少しずつ練習を積み重ねられます。目安は30日間ですが、ペースは自由です。まとめて数日分を1日で進めても構いません。"}},{"@type":"Question","name":"スマホのアプリですか?","acceptedAnswer":{"@type":"Answer","text":"アプリストアからの入手は要りません。ブラウザで開いてお使いいただけます。「ホーム画面に追加」をしておくと、次からはアプリと同じように1タップで開けます。追加のしかたは、はじめの画面で写真つきでご案内します。"}},{"@type":"Question","name":"実際のお店と同じ質問が出ますか?","acceptedAnswer":{"@type":"Answer","text":"よく聞かれる質問パターンをもとに構成していますが、実際のお店やスタッフによって質問内容は異なります。あくまで「聞き取り」と「答え方」に慣れるための練習教材としてご利用ください。\n\nなお、発音の解説は北米英語を基準にしています。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"英語に自信がなくても大丈夫ですか?","acceptedAnswer":{"@type":"Answer","text":"はい。基本的な質問パターンを繰り返し練習できる設計なので、初心者の方でも少しずつ自信をつけられます。"}},{"@type":"Question","name":"どのくらいの時間で終わりますか?","acceptedAnswer":{"@type":"Answer","text":"スキマ時間で進められる設計です。Day 1 から Day 15 まで、毎朝メールで次の Day をお知らせします。遅れた日があっても、続きからまとめて進められます。"}},{"@type":"Question","name":"スマホで使えますか?","acceptedAnswer":{"@type":"Answer","text":"はい。ブラウザで開いて使います。ダウンロードは要りません。「ホーム画面に追加」をしておくと、次からは1タップで開けます。"}},{"@type":"Question","name":"実際のお店と同じ質問が出ますか?","acceptedAnswer":{"@type":"Answer","text":"よく聞かれる質問パターンをもとに構成していますが、実際のお店やスタッフによって質問内容は異なります。あくまで「聞き取り」と「答え方」に慣れるための練習教材としてご利用ください。\n\nなお、発音の解説は北米英語を基準にしています。"}}]}</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='96' fill='%23221D18'/%3E%3Ccircle cx='100' cy='100' r='69' fill='none' stroke='%23E2A33D' stroke-width='8' opacity='0.55'/%3E%3Ccircle cx='100' cy='100' r='46' fill='none' stroke='%23E2A33D' stroke-width='12'/%3E%3Ccircle cx='100' cy='100' r='16' fill='%23E2A33D'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/assets/site/fonts.css">
 <style>
@@ -731,7 +731,7 @@
     </a>
     <!-- 2026-10-07 監査：右上は値段・支払いではなく、無料の体験へ（HARU様「興味がない人に値段を見せるのは間違い」）。
          支払いは、体験の直後と値段のカードから。 -->
-    <span class="btn btn-soon btn-small" aria-disabled="true" style="white-space:nowrap;">Coming back soon</span><!-- 2026-11-02 HARU様: 右上を「Coming back soon」に(押せない表示) -->
+    <a href="#try" class="btn btn-gold btn-small">無料で試す</a><!-- ★2026-12-19 HARU様「直して」: 販売再開。11/02 の「Coming back soon」の前と同じ「無料で試す」に戻した -->
   </div>
 </header>
 
@@ -931,23 +931,13 @@
         <div class="nice" id="trialResultHeadline">Nice! 🎉</div>
         <p class="trial-heard" id="trialHeard"></p>
         <p class="lede" style="margin-bottom:0;">実際の海外旅行では、<br>こうしたやり取りが次々に出てきます。</p>
-        <span class="btn btn-soon" aria-disabled="true" style="margin-top:22px;width:100%;justify-content:center;">Coming soon</span>
+        <a href="#price" class="btn btn-gold" style="margin-top:22px;width:100%;justify-content:center;">もっと練習してみる →</a>
+        <div class="trial-cta-note">¥3,980 ・ サブスクではありません</div>
       </div>
     </div>
   </div>
 
-  <!-- ★2026-10-07 サイト監査（成長役）「10/15レッスンへのリンクが、サイトのどこにも無い」。
-       体験の直後に1行だけ置く。最初の一画面には足さない（無料ボタンがさらに下がるため）。
-       申込締切(10/14 24:00 JST = 10/14 15:00 UTC)を過ぎたら、下のスクリプトで自動で消える。 -->
-  <div class="container lesson-invite" data-until="2026-10-14T15:00:00Z" style="max-width:640px;margin-top:32px;">
-    <p class="lede" style="margin-bottom:12px;"><span class="nowrap">10/15（木）21:30</span><span class="nowrap">（日本時間）から、</span><span class="nowrap">Zoomで90分の</span><span class="nowrap">グループレッスンがあります。</span><span class="nowrap">なぜ聞き取れないのかを、</span><span class="nowrap">音のルール4つで練習します。</span></p>
-    <a href="/eatout/lesson/" class="btn btn-outline">レッスンの詳細を見る →</a>
-  </div>
-  <script>
-    document.querySelectorAll('[data-until]').forEach(function (el) {
-      if (Date.now() > Date.parse(el.getAttribute('data-until'))) el.remove();
-    });
-  </script>
+  <!-- ★2026-12-19 10/15 のグループレッスンへの案内(10/14 で自動で消える物)を外した。終わったレッスンのため -->
 
 
 </section>
@@ -987,28 +977,30 @@
          残り3枚(コース内で説明していなかった機能)だけをここに残す。 -->
     <p class="lede" style="margin-top:56px;">ほかにも、こんな工夫があります。</p>
     <div class="trio">
-      <div class="trio-card">
-        <div class="trio-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4.5" height="7" rx="2.2"/><rect x="16.5" y="13" width="4.5" height="7" rx="2.2"/></svg>
-        </div>
-        <h3>手が離せない時は、聞き流す</h3>
-        <p>移動中でも、料理をしながらでも。苦手なフレーズだけを選んで流せます。画面を閉じても鳴り続け、止めたい時はワンタップです。</p>
-      </div>
-
+      <!-- ★2026-12-19 新しいコース(app.harmonyhorizon.space/eatout-course/)にある物だけに書き直した(AI案。HARU様の確認待ち)。
+           前の3枚(聞き流しが画面を閉じても鳴る・出発日から逆算・自分の言葉に置き換え)は、前のコースの物 -->
       <div class="trio-card">
         <div class="trio-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M9 15l2 2 4-4"/></svg>
         </div>
-        <h3>旅行の日から、逆算する</h3>
-        <p>出発の日を決めると、あと何日かが見えます。練習した日は連続日数として積み上がるので、続けている実感が残ります。</p>
+        <h3>毎朝、次の Day が届く</h3>
+        <p>買った日が Day 1 です。次の朝から、毎朝メールで次の Day をお知らせします。遅れた日があっても、続きからまとめて進められます。</p>
       </div>
 
       <div class="trio-card">
         <div class="trio-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4.5" height="7" rx="2.2"/><rect x="16.5" y="13" width="4.5" height="7" rx="2.2"/></svg>
         </div>
-        <h3>自分の言葉に置き換えられる</h3>
-        <p>アレルギーや「抜いてほしい物」は、ご自分のものに差し替えられます。覚えるのは、実際に使う一文だけです。</p>
+        <h3>終えた文を、聞き流す</h3>
+        <p>終えた Day の文は、「聞き流し」でまとめて聞けます。移動中や家事の間に、耳を慣らせます。</p>
+      </div>
+
+      <div class="trio-card">
+        <div class="trio-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+        </div>
+        <h3>あなた専用のレポート</h3>
+        <p>その日の練習のまとめを、PDF でメールに受け取れます。聞き取れた文と、まだ苦手な文が一目で分かります。</p>
       </div>
     </div>
   </div>
@@ -1037,13 +1029,13 @@
   <div class="container">
     <span class="eyebrow">Price</span>
     <h2>今日から、<br>備えを始める。</h2>
-    <p class="lede" style="max-width:32em;">海外旅行の前に、<br>耳と口を慣らしておきましょう。<br>目安は30日間、隙間時間で少しずつ。</p>
+    <p class="lede" style="max-width:32em;">海外旅行の前に、<br>耳と口を慣らしておきましょう。<br>Day 1 から Day 15 まで、隙間時間で少しずつ。</p>
 
     <div class="price-card">
       <div class="label">EAR TO VOICE</div>
       <div class="product">飲食店の英会話</div>
-      <div class="amount">Coming soon</div>
-      <div class="note">コースとなり生まれ変わって戻ってきます</div>
+      <div class="amount">¥3,980</div>
+      <div class="note">サブスクではありません</div>
       <!-- ★2026-09-19 HARU様「買い切り ・ 追加料金なし  嘘なので消して」。
            AI英会話チャレンジが公開されると、10シーンごとに ¥980 の
            追加パックがある(app側 eatout/listening の AI_PRICE_JA)。
@@ -1054,15 +1046,15 @@
              「AIの追加パックは別料金」と書き足すか決めること。 -->
       <hr>
       <div class="includes">
-        <!-- 意味の切れ目で自分で改行を決める(CLAUDE.md「キャプション文言の改行」)。
-             幅任せだと320pxで「ファーストフー／ド」「13／場面」と割れた。 -->
-        <div><span class="ck">✓</span><span>カフェ・<wbr>ファーストフード・<wbr>レストラン<br>入店から<wbr>退店までの<wbr>13場面</span></div>
+        <!-- ★2026-12-19 新しいコースの中身に書き直した。「基本文法の解説」「意味確認クイズ」「マイクで発音を確かめる練習」「13場面」は前のコースの物なので外した -->
+        <div><span class="ck">✓</span><span>カウンター編<wbr>（ファーストフード・<wbr>カフェ）<wbr>Day 1〜5</span></div>
+        <div><span class="ck">✓</span><span>レストラン編<wbr>（入店から<wbr>会計まで）<wbr>Day 7〜11</span></div>
+        <div><span class="ck">✓</span><span>復習の日<wbr>（Day 6・Day 12）</span></div>
+        <div><span class="ck">✓</span><span>お店で本番<wbr>（AIの店員さんと会話）<wbr>Day 13〜15</span></div><!-- ★2026-12-19 HARU「Yes, build it」: 最後の3日は、カフェ・ファストフード・レストランの本番 -->
         <div><span class="ck">✓</span><span>ネイティブ並みに自然なAI音声<wbr>（男性・女性）</span></div>
         <div><span class="ck">✓</span><span>速度調整<wbr>（ふつう / ゆっくり）</span></div>
         <div><span class="ck">✓</span><span>つながる音・<wbr>リンキングのコツ</span></div>
-        <div><span class="ck">✓</span>基本文法の解説</div>
-        <div><span class="ck">✓</span>意味確認クイズ</div>
-        <div><span class="ck">✓</span><span>マイクで<wbr>発音を<wbr>確かめる練習</span></div>
+        <div><span class="ck">✓</span><span>毎朝のメールと、<wbr>PDF のレポート</span></div>
       </div>
 
       <!-- ★2026-09-20 HARU様ご指示でこの段落を削除。
@@ -1075,7 +1067,7 @@
            「買い切り」は「これで全部」に読めてしまうが、実際は
            AI追加パックがある。「サブスクではありません」は
            月々の支払いが無いことだけを言う、より狭く正しい主張。 -->
-      <span class="btn btn-soon" aria-disabled="true" style="width:100%;justify-content:center;">Coming soon</span>
+      <a href="https://buy.stripe.com/bJe5kDdPggM0drqdASeEo0n?client_reference_id=eatout" target="_blank" rel="noopener" class="btn btn-gold" style="width:100%;justify-content:center;">Ear to Voiceを始める</a><!-- ★2026-12-19 新しいコースの支払いリンク(¥3,980)。HARU様 12/19 にリンクを受け取り差し替え済み -->
     </div>
   </div>
 </section>
@@ -1092,13 +1084,13 @@
       </details>
       <details class="faq-item">
         <summary>どのくらいの時間で終わりますか？<span class="sign">+</span></summary>
-        <div class="a">スキマ時間で進められる設計です。移動時間や空き時間に、少しずつ練習を積み重ねられます。目安は30日間ですが、ペースは自由です。まとめて数日分を1日で進めても構いません。</div>
+        <div class="a">スキマ時間で進められる設計です。Day 1 から Day 15 まで、毎朝メールで次の Day をお知らせします。遅れた日があっても、続きからまとめて進められます。</div>
       </details>
       <!-- ★2026-09-19 「アプリストアで探したが無い」で止まる人が出ます。
            コースはブラウザで開く形なので、先に言っておきます。 -->
       <details class="faq-item">
-        <summary>スマホのアプリですか？<span class="sign">+</span></summary>
-        <div class="a">アプリストアからの入手は要りません。ブラウザで開いてお使いいただけます。「ホーム画面に追加」をしておくと、次からはアプリと同じように1タップで開けます。追加のしかたは、はじめの画面で写真つきでご案内します。</div>
+        <summary>スマホで使えますか？<span class="sign">+</span></summary>
+        <div class="a">はい。ブラウザで開いて使います。ダウンロードは要りません。「ホーム画面に追加」をしておくと、次からは1タップで開けます。</div>
       </details>
       <details class="faq-item">
         <summary>実際のお店と同じ質問が出ますか？<span class="sign">+</span></summary>
@@ -1114,7 +1106,8 @@
     <span class="eyebrow">Before You Order</span>
     <p class="cta-lede-pre">練習できるのは、<br>旅行の前の、今のうちだけです。<br>まずは1問、聞いて、<br class="br-mobile-only">答えてみてください。</p>
     <h2>海外の注文で、<br>固まらないために。</h2>
-    <span class="btn btn-soon" aria-disabled="true">Coming soon</span>
+    <a href="#price" class="btn btn-gold">今すぐ練習を始める →</a>
+    <div class="cta-price-note">¥3,980 ・ サブスクではありません</div>
   </div>
 </section>
 
