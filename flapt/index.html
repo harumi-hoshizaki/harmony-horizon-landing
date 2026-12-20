@@ -1118,6 +1118,8 @@
   .pay-only { margin: 16px 0 0; font-size: 16px; line-height: 1.7; color: var(--ink); text-align: left; }
   .screen-shot { margin: 40px auto 0; max-width: 280px; }
   .screen-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-soft); }
+  .try-frame { max-width: 400px; }
+  .try-frame iframe { display: block; width: 100%; height: min(760px, 82svh); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow-soft); background: #FFFFFF; }
   .screen-shot figcaption { margin-top: 12px; font-size: 16px; line-height: 1.7; color: var(--ink-soft); text-align: center; }
   /* 2026-12-07 HARU「この部分はセンターに」: 絵・絵の説明・下の1行は、どれも折り返さない短い物なので真ん中(揃え方の決まりの「中央に置いてよい物」)。 */
   .flow-note.is-center { margin: 20px auto 0; text-align: center; }
@@ -1174,8 +1176,26 @@
       <span class="eyebrow">つながる音シリーズ</span>
       <h1>知っている単語なのに、<br class="br-narrow"><em class="nw">聞き取れない。</em></h1>
       <p class="lede" style="word-break:keep-all;"><strong style="color:#FFFFFF;">英語ぜんぶじゃなくて、<br>まずは<wbr>目の前の<wbr>1つの音だけ。</strong><br>耳で、何度も聞いて<wbr>練習します。</p>
-      <a href="#how" class="btn btn-gold">中身を見る&nbsp;↓</a>
+      <a href="#try" class="btn btn-gold">中身を見る&nbsp;↓</a>
       <p class="hero-note" style="font-size:16px;color:#FFFFFF;">¥980（1回払い）</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRY (2026-12-20 HARU「コースの見た目をできるだけ速く見てもらって」: 本物の練習の窓を、一番上のすぐ下へ。Speak Up のLPの Try It と同じ位置) -->
+<section id="try">
+  <div class="container">
+    <span class="eyebrow">Try It</span>
+    <h2>まずは、1文だけ<wbr>試してみてください。</h2>
+    <div class="shot-wrap">
+    <img class="good-peek" src="/assets/site/flapt/goddess-good-peek.webp" alt="" aria-hidden="true" width="368" height="900" loading="lazy" decoding="async">
+    <!-- ★2026-12-20 HARU「フラップティーの同じページを1個だけやれるように」「1 コースの画面をそのまま使う」: 練習の画面の画像(12/20 より前の古い画面)をやめ、
+         本物のコースの画面で「It doesn't matter.」の1文だけ試せる窓にした。中身は app の speakup/flapt/try/(コースと同じ作り。記録は残さない)。
+         www から app へつながない決まりの例外(HARU 12/20 の選択。無料の1日体験と同じ扱い)。 -->
+    <figure class="screen-shot try-frame">
+      <iframe src="https://app.harmonyhorizon.space/speakup/flapt/try/" title="練習の画面を、1文だけ試せます" allow="autoplay"></iframe>
+      <figcaption>本物の練習の画面です。押して、試してみてください。音が出ます。</figcaption>
+    </figure>
     </div>
   </div>
 </section>
@@ -1190,17 +1210,7 @@
       <p class="lede" style="word-break:auto-phrase;text-wrap:pretty;">母音と母音にはさまれた t は、「ら行」や「だ行」に近く聞こえることがあるんです。これが Flap T。</p>
       <p class="lede" style="word-break:auto-phrase;text-wrap:pretty;">知ってる単語なのに聞き取れないのは、語彙力のせいとは限りません。</p>
     </div>
-    <!-- 2026-12-20 HARU「Matter の TT が『ドン』と出てくる」「全部作って」: ぼやけた英文 → くっきり → tt が落ちて止まる → 下に聞こえ方のかな。
-         かなはコースのデータ(speakup/data/flapt.json FT03)のまま「めぁらr」。音はコースの FT03_A(ふつう)と FT03_A_x05(ゆっくり)。押した時だけ鳴る。 -->
-    <div class="mt-demo" aria-label="It doesn't matter. の聞こえ方">
-      <p class="mt-en" lang="en">It doesn&rsquo;t <span class="mt-word">ma<span class="mt-tt">tt</span>er</span>.</p>
-      <p class="mt-kana" aria-label="聞こえ方 めぁらr">めぁ<span class="mt-ra">ら</span>r</p>
-      <p class="mt-ja">そんなの関係ないよ</p>
-      <div class="mt-play">
-        <button type="button" class="mt-btn" data-src="/assets/site/flapt/audio/matter.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>ふつうの速さで聞く</span></button>
-        <button type="button" class="mt-btn" data-src="/assets/site/flapt/audio/matter-slow.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>ゆっくり聞く</span></button>
-      </div>
-    </div>
+    <!-- 2026-12-20 matter の動きの箱(tt がドン・かな・音のボタン)は、HARU「これいる？」→ 下の本物の練習の窓と同じ1文なので外した。 -->
     </div>
   </div>
 </section>
@@ -1219,16 +1229,6 @@
       <div class="who-item"><span class="mark">05</span><p><strong>最初の自分と、比べる。</strong><br>同じ5つの文を、もう一度。そのあと、練習に出てこなかった6つの文で、自分の耳を試します。</p></div>
     </div>
     <p class="lede" style="margin-top:28px;word-break:auto-phrase;text-wrap:pretty;">32の文は、16文ずつ2回に分かれています。続けてやっても、次の日にやっても大丈夫。</p>
-    <div class="shot-wrap">
-    <img class="good-peek" src="/assets/site/flapt/goddess-good-peek.webp" alt="" aria-hidden="true" width="368" height="900" loading="lazy" decoding="async">
-    <figure class="screen-shot">
-      <picture>
-        <source srcset="/assets/site/flapt/practice.webp" type="image/webp">
-        <img src="/assets/site/flapt/practice.jpg" alt="練習の画面。英文 It doesn't matter. の tt に黄色の印が付き、下に、タップできる単語が並んでいる" width="780" height="1240" loading="lazy" decoding="async">
-      </picture>
-      <figcaption>練習の画面。黄色の印が Flap T です。</figcaption>
-    </figure>
-    </div>
   </div>
 </section>
 
