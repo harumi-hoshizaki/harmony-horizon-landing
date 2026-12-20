@@ -97,6 +97,7 @@ HARU様の指摘:「確認メール（領収書）の（）が半角になって
 
 - www のどのページからも `app.harmonyhorizon.space` へリンクしない
   - **例外（HARU様 2026-11-16）: 無料の1日体験 `https://app.harmonyhorizon.space/speakup/day9/` だけ。** /speakup/ の「無料体験はこちら」ボタンから開く。有料の中身（コース本体）へは今も禁止
+  - **例外（HARU様 2026-12-20「1 コースの画面をそのまま使う」）: `/flapt/` の練習の窓（iframe）に `https://app.harmonyhorizon.space/speakup/flapt/try/` だけ。** 1文（It doesn't matter.）だけを試す入口で、記録は残さない。コース本体（`/speakup/flapt/`）へは今も禁止
 - 販売の導線は www 側の `/eatout/` `/immigration/` の販売LPだけ
 - アプリ側の各ページには `<meta name="robots" content="noindex, nofollow">`
   を入れてある。**robots.txt では止めない。** 巡回を止めると
