@@ -988,6 +988,8 @@
   @media (prefers-reduced-motion: reduce) { .good-peek { transform: none; transition: none; } }
   section:has(.shot-wrap) { overflow-x: clip; }
   @media (min-width: 900px) { .good-peek { left: calc(50% - 50vw); } }
+  /* 2026-12-21 携帯では、のぞく女神が「1文試せる窓」の左はしに重なって、中の文字とボタンを隠していた → 携帯では出さない(窓の中が主役) */
+  @media (max-width: 899px) { .try-frame ~ .good-peek, .shot-wrap:has(.try-frame) .good-peek { display: none; } }
 
   /* 2026-12-07 HARU「もっと FAIRY DUST・BROADWAY。今はおとなしすぎる」: 最後の帯は、携帯でも夜の色にする
      (Speak Up の購入ページは携帯だけ明るい地 = 2026-09-29 の決まり。このページだけの例外)。
