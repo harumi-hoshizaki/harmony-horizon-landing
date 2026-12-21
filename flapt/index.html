@@ -1121,6 +1121,7 @@
   .screen-shot { margin: 40px auto 0; max-width: 280px; }
   .screen-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-soft); }
   .try-frame { max-width: 400px; }
+  .try-lede { margin: 16px 0 32px; color: var(--ink-soft); } /* ★2026-12-21 声に出す一言(見出しとの間を Speak Up の余白で) */
   .try-frame iframe { display: block; width: 100%; height: min(760px, 82svh); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow-soft); background: #FFFFFF; }
   .screen-shot figcaption { margin-top: 12px; font-size: 16px; line-height: 1.7; color: var(--ink-soft); text-align: center; }
   /* 2026-12-07 HARU「この部分はセンターに」: 絵・絵の説明・下の1行は、どれも折り返さない短い物なので真ん中(揃え方の決まりの「中央に置いてよい物」)。 */
@@ -1189,13 +1190,15 @@
   <div class="container">
     <span class="eyebrow">Try It</span>
     <h2>まずは、1文だけ<wbr>試してみてください。</h2>
+    <!-- ★2026-12-21 HARU「声に出すことが一切書いてない」: HARU の言葉のまま -->
+    <p class="lede try-lede">耳で、何度も聞いて<wbr>声に出して練習します。</p>
     <div class="shot-wrap">
     <img class="good-peek" src="/assets/site/flapt/goddess-good-peek.webp" alt="" aria-hidden="true" width="368" height="900" loading="lazy" decoding="async">
     <!-- ★2026-12-20 HARU「フラップティーの同じページを1個だけやれるように」「1 コースの画面をそのまま使う」: 練習の画面の画像(12/20 より前の古い画面)をやめ、
          本物のコースの画面で「It doesn't matter.」の1文だけ試せる窓にした。中身は app の speakup/flapt/try/(コースと同じ作り。記録は残さない)。
          www から app へつながない決まりの例外(HARU 12/20 の選択。無料の1日体験と同じ扱い)。 -->
     <figure class="screen-shot try-frame">
-      <iframe src="https://app.harmonyhorizon.space/speakup/flapt/try/" title="練習の画面を、1文だけ試せます" allow="autoplay"></iframe>
+      <iframe src="https://app.harmonyhorizon.space/speakup/flapt/try/" title="練習の画面を、1文だけ試せます" allow="autoplay; microphone"></iframe>
       <figcaption>本物の練習の画面です。押して、試してみてください。音が出ます。</figcaption>
     </figure>
     </div>
@@ -1230,7 +1233,7 @@
       <div class="who-item"><span class="mark">04</span><p><strong>自分の声と、聞き比べる。</strong><br>苦手だった文だけ、録音して、お手本と聞き比べます。録音した声は、あなたの携帯の中だけに残ります。</p></div>
       <div class="who-item"><span class="mark">05</span><p><strong>最初の自分と、比べる。</strong><br>同じ5つの文を、もう一度。そのあと、練習に出てこなかった6つの文で、自分の耳を試します。</p></div>
     </div>
-    <p class="lede" style="margin-top:28px;word-break:auto-phrase;text-wrap:pretty;">32の文は、16文ずつ2回に分かれています。続けてやっても、次の日にやっても大丈夫。</p>
+    <p class="lede" style="margin-top:28px;word-break:auto-phrase;text-wrap:pretty;">練習の文は、2回に分かれています。続けてやっても、次の日にやっても大丈夫。</p>
   </div>
 </section>
 
@@ -1294,6 +1297,8 @@
   <div class="container">
     <span class="eyebrow">Price</span>
     <h2>ご案内</h2>
+    <!-- ★2026-12-21 HARU「この2つで入れる」: 申し込みのすぐ上に、HARU の言葉のまま -->
+    <p class="lede price-lede" style="max-width:560px;margin:16px 0 32px;word-break:keep-all;">フレーズを覚えるコースではありません。<wbr>英語に何度も出てくる『Tの音』を、<wbr>聞こえる耳と、<wbr>言える口にするコースです。</p>
     <div class="price-card">
       <div class="label">つながる音シリーズ</div>
       <div class="product" style="word-break:keep-all;">聞こえる耳トレ<wbr>【Tの音】</div>
@@ -1302,7 +1307,7 @@
       <hr>
       <div class="includes">
         <!-- ★2026-12-19 HARU「32の英文って多くない。それじゃ上達できないと思われる」→ 量を先に見せる(売れている教材の型)。数は speakup/data/flapt.json から数えた事実だけ。AI案(HARU 確認待ち) -->
-        <div><span class="ck">✓</span>Tの音が入った英文<wbr>32文</div>
+        <div><span class="ck">✓</span>Tの音が入った<wbr>たくさんの英文</div>
         <div><span class="ck">✓</span>1文を、3つの速さで<wbr>聞く練習</div>
         <div><span class="ck">✓</span>3つから選ぶ<wbr>聞き取りチェック</div>
         <div><span class="ck">✓</span>自分の声と、<wbr>お手本の聞き比べ</div>
@@ -1331,8 +1336,8 @@
     <div class="faq-list">
       <!-- ★2026-12-19 AI案(HARU 確認待ち)。数は flapt.json の事実: 練習32文・Tの変わり方35通り・チェック16文(最初5・最後5・はじめての文6) -->
       <details class="faq-item">
-        <summary>32文で、足りますか？<span class="sign">+</span></summary>
-        <div class="a">はい、Tの音1つなら足ります。32の文には、いろいろな単語でTの音が入っていて、1文を3回ずつ、女性と男性の声で聞けます。同じ音を、ちがう文と声で何度も聞くと、耳が「この音だ」と気づけるようになります。最後に、練習していない6つの文で、聞き取れるか確かめます。</div>
+        <summary>文の数は、足りますか？<span class="sign">+</span></summary>
+        <div class="a">はい、Tの音1つなら足ります。練習の文には、いろいろな単語でTの音が入っていて、1文を3回ずつ、女性と男性の声で聞けます。同じ音を、ちがう文と声で何度も聞くと、耳が「この音だ」と気づけるようになります。最後に、練習していない6つの文で、聞き取れるか確かめます。</div>
       </details>
       <details class="faq-item">
         <summary>これで聞き取れるようになりますか？<span class="sign">+</span></summary>
