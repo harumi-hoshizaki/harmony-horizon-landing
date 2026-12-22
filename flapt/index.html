@@ -1122,6 +1122,8 @@
   .screen-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-soft); }
   .try-frame { max-width: 400px; }
   .try-lede { margin: 16px 0 32px; color: var(--ink-soft); } /* ★2026-12-21 声に出す一言(見出しとの間を Speak Up の余白で) */
+  .try-peek { max-width: 300px; }
+  .try-video-cta { margin: 28px 0 0; text-align: center; }
   .try-frame iframe { display: block; width: 100%; height: min(760px, 82svh); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow-soft); background: #FFFFFF; }
   .screen-shot figcaption { margin-top: 12px; font-size: 16px; line-height: 1.7; color: var(--ink-soft); text-align: center; }
   /* 2026-12-07 HARU「この部分はセンターに」: 絵・絵の説明・下の1行は、どれも折り返さない短い物なので真ん中(揃え方の決まりの「中央に置いてよい物」)。 */
@@ -1197,10 +1199,13 @@
     <!-- ★2026-12-20 HARU「フラップティーの同じページを1個だけやれるように」「1 コースの画面をそのまま使う」: 練習の画面の画像(12/20 より前の古い画面)をやめ、
          本物のコースの画面で「It doesn't matter.」の1文だけ試せる窓にした。中身は app の speakup/flapt/try/(コースと同じ作り。記録は残さない)。
          www から app へつながない決まりの例外(HARU 12/20 の選択。無料の1日体験と同じ扱い)。 -->
-    <figure class="screen-shot try-frame">
-      <iframe src="https://app.harmonyhorizon.space/speakup/flapt/try/" title="練習の画面を、1文だけ試せます" allow="autoplay; microphone"></iframe>
-      <figcaption>本物の練習の画面です。押して、試してみてください。音が出ます。</figcaption>
+    <!-- ★2026-12-22 HARU「画面の中の画面。スクロールが面倒、見える物が小さい」→「1」: 窓をやめ、Speak Up の Try It と同じく、絵 + 金のボタンで、お試しを画面いっぱいに開く。
+         最後の「¥980ではじめる」は、このページの #price に戻る。絵は、お試しの最初の画面(本番)の写し。 -->
+    <figure class="screen-shot try-frame try-peek">
+      <a href="https://app.harmonyhorizon.space/speakup/flapt/try/" aria-label="1文だけ試してみる"><img src="/assets/site/flapt/try-peek.jpg" alt="お試しの最初の画面。夜景の上に Water の文字" width="481" height="792" loading="lazy" decoding="async"></a>
+      <figcaption>本物の練習の画面です。音が出ます。</figcaption>
     </figure>
+    <p class="try-video-cta"><a href="https://app.harmonyhorizon.space/speakup/flapt/try/" class="btn btn-gold">1文だけ試してみる&nbsp;→</a></p>
     </div>
   </div>
 </section>
