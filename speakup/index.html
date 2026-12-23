@@ -847,6 +847,13 @@
   .price-card .amount { font-family: var(--font-display); font-weight: 700; font-size: var(--text-3xl); color: var(--ink); line-height: 1; }
   .price-card .note { font-size: var(--text-md); color: var(--ink-soft); margin: 8px 0 26px; }
   .price-card hr { border: none; height: 1px; background: var(--line); margin-bottom: 24px; }
+  /* 1月のグループ(2026-12-23)。読む文は左揃え・20px。地は既存の --cream-soft、枠は --line だけ */
+  .price-card .jan-group { text-align: left; background: var(--cream-soft); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin: 0 0 28px; }
+  .price-card .jan-group .jan-label { font-size: 22px; font-weight: 700; color: var(--ink); margin: 0 0 10px; }
+  .price-card .jan-group p { margin: 0; font-size: var(--text-md); line-height: 1.8; color: var(--ink); word-break: keep-all; }
+  .price-card .jan-group p + p { margin-top: 14px; }
+  .price-card .jan-group .jan-label + p { margin-top: 0; }
+  @media (max-width: 380px) { .price-card .jan-group { margin-left: -14px; margin-right: -14px; padding: 18px 16px; } .price-card .jan-group p { font-size: 18px; } }
   .price-card .includes { text-align: left; display: flex; flex-direction: column; gap: 11px; margin-bottom: 30px; }
   .price-card .includes div { display: flex; gap: 10px; font-size: var(--text-md); }
   .price-card .includes .ck { color: var(--stone-deep); font-weight: 500; }
@@ -1196,6 +1203,12 @@
       <div class="product" style="word-break:keep-all;">外国人に<wbr>自分から<wbr>話しかけられる<wbr>自分に、<wbr>変わる<wbr>20日間コース</div>
       <div class="amount">¥3,980</div>
       <div class="note"><span class="nw">いつでも始められます</span><br><span class="nw">お申し込みの日が、Day 1</span><br><span style="word-break: keep-all;">サブスクリプションでは<wbr>ありません</span></div>
+      <div class="jan-group">
+        <p class="jan-label">1月のグループ</p>
+        <p><span class="nw">1月14日（木）夜9時半から</span><br><span class="nw">HARUと一緒に声を出す、</span><br><span class="nw">1時間のグループZoomが</span><wbr>あります。</p>
+        <p><span class="nw">参加できるのは、</span><wbr><span class="nw">1月6日（水）までに</span><br><span class="nw">お申し込みの方です。</span></p>
+        <p class="jan-jst">（どちらも日本時間）</p>
+      </div>
       <hr>
       <div class="includes">
         <div><span class="ck">✓</span>20日間のオンライン英会話練習</div>
