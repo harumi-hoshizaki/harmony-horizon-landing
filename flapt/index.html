@@ -808,7 +808,7 @@
   @media (max-width: 700px) { .who-list { grid-template-columns: 1fr; } }
   .who-item { display: flex; gap: 14px; align-items: flex-start; border-top: 1px solid var(--line); padding-top: 16px; }
   .who-item .mark { font-family: var(--font-display); font-style: normal; font-weight: 700; color: var(--stone-deep); font-size: var(--text-md); min-width: 22px; }
-  .who-item p { margin: 0; font-size: var(--text-sm); }
+  .who-item p { margin: 0; font-size: var(--text-sm); word-break: keep-all; overflow-wrap: anywhere; }
   /* 対象を絞る一言(HARU様 2026-09-30)。既存の文字・色の値だけを使う。 */
   /* 2026-10-07 読む文は左揃え(CLAUDE.md「揃え方」)。中央だと折り返しがのこぎり状になる */
   .who-note { margin: 28px 0 0; font-size: var(--text-sm); color: var(--ink-soft); word-break: keep-all; }
@@ -1128,6 +1128,20 @@
   /* 2026-12-07 HARU「この部分はセンターに」: 絵・絵の説明・下の1行は、どれも折り返さない短い物なので真ん中(揃え方の決まりの「中央に置いてよい物」)。 */
   .flow-note.is-center { margin: 20px auto 0; text-align: center; }
   .hero .purpose-band { margin-top: 20px; }
+  /* 2026-12-23 どこにでも出てくる音(お試しの最後の「今日つかんだ音」と同じ形) / 進み方の表 */
+  .t-tiles { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; max-width: 520px; margin-top: 24px; }
+  .t-tile { background: #FFFFFF; border: 2px solid var(--gold-bright); border-radius: 12px; padding: 16px 8px 12px; text-align: center; }
+  .t-tile .kana { display: inline-block; background: var(--gold-bright); color: var(--ink); font-weight: 900; font-size: var(--text-lg); line-height: 1.5; padding: 0 7px; transform: rotate(-2deg); white-space: nowrap; }
+  .t-tile .en { display: block; margin-top: 6px; font-size: var(--text-md); font-weight: 700; line-height: 1.4; }
+  @media (max-width: 345px) { .t-tiles { gap: 8px; } .t-tile { padding: 14px 2px 10px; } .t-tile .kana { font-size: 20px; padding: 0 5px; } }
+  .plan-head { margin: 56px 0 0; font-size: var(--text-lg); line-height: 1.4; word-break: keep-all; }
+  .plan { max-width: 740px; margin-top: 24px; display: flex; flex-direction: column; gap: 28px; }
+  .plan-day { display: inline-block; background: var(--gold-bright); color: var(--ink); font-weight: 800; font-size: var(--text-md); line-height: 1.4; padding: 4px 14px; white-space: nowrap; }
+  .plan-row p { margin: 10px 0 0; font-size: var(--text-md); line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere; }
+  .plan-note { max-width: 740px; margin: 28px 0 0; font-size: var(--text-sm); line-height: 1.75; color: var(--ink-soft); word-break: keep-all; overflow-wrap: anywhere; }
+  section:not(.hero) h2 { word-break: keep-all; overflow-wrap: anywhere; } /* 語の途中で折らない(折る所は <wbr>) */
+  @media (min-width: 760px) { .t-tiles { grid-template-columns: repeat(4, minmax(0,1fr)); max-width: 740px; } .plan-row { display: grid; grid-template-columns: 190px 1fr; gap: 24px; align-items: start; } .plan-row p { margin: 2px 0 0; } .plan-day { justify-self: start; } }
+  .price-card .includes small { font-size: 16px; color: var(--ink-soft); }
   .flow-note { margin: 24px 0 0; max-width: 32em; font-size: 16px; line-height: 1.8; color: var(--ink-soft); }
 </style>
 </head>
@@ -1216,8 +1230,16 @@
     <span class="eyebrow">What Is Flap T</span>
     <h2>matter の tt が、<wbr>「ら」に<wbr>聞こえるかも？</h2>
     <div class="prose">
-      <p class="lede" style="word-break:auto-phrase;text-wrap:pretty;">母音と母音にはさまれた t は、「ら行」や「だ行」に近く聞こえることがあるんです。これが Flap T。</p>
-      <p class="lede" style="word-break:auto-phrase;text-wrap:pretty;">知ってる単語なのに聞き取れないのは、語彙力のせいとは限りません。</p>
+      <p class="lede" style="word-break:keep-all;overflow-wrap:anywhere;">母音と母音に<wbr>はさまれた t は、<wbr>「ら行」や<wbr>「だ行」に近く<wbr>聞こえることが<wbr>あるんです。<br>これが Flap T。</p>
+      <p class="lede" style="word-break:keep-all;overflow-wrap:anywhere;">知ってる単語なのに<wbr>聞き取れないのは、<wbr>語彙力のせいとは<wbr>限りません。</p>
+      <p class="lede" style="word-break:keep-all;overflow-wrap:anywhere;">しかもこの音、<wbr>いつもの単語に<wbr>たくさん<wbr>入っています。</p>
+    </div>
+    <!-- 2026-12-23 HARU「絶対受けたいと思えるような状態になってますか」: 1つの音を練習する値打ちを、読むより先に見せる。かなは4つとも HARU が OK した物(pron-data)。文は AI案 -->
+    <div class="t-tiles">
+      <div class="t-tile"><span class="kana">わーらr</span><span class="en" lang="en">water</span></div>
+      <div class="t-tile"><span class="kana">べらr</span><span class="en" lang="en">better</span></div>
+      <div class="t-tile"><span class="kana">れぃらr</span><span class="en" lang="en">later</span></div>
+      <div class="t-tile"><span class="kana">せぁらrでぃ</span><span class="en" lang="en">Saturday</span></div>
     </div>
     <!-- 2026-12-20 matter の動きの箱(tt がドン・かな・音のボタン)は、HARU「これいる？」→ 下の本物の練習の窓と同じ1文なので外した。 -->
     </div>
@@ -1232,15 +1254,20 @@
     <!-- 2026-12-22 01 とチェックの行: コースのチェックは 12/21 から「聞こえたままを書く」形(3つから選ぶ形は使っていない)。AI案。 -->
     <!-- 2026-12-20 HARU「Speak Up のLPを元に、もっと口語っぽく」。中身は 12/20 本番のコース(flapt.js)の事実だけ。AI案(HARU 確認待ち) -->
     <div class="who-list">
-      <div class="who-item"><span class="mark">01</span><p><strong>まずは、今の耳を試す。</strong><br>5つの文を聞いて、空いている所に、聞こえたままを書きます。ひらがなでも、英語でも大丈夫。自分の声も録音しておきます。</p></div>
-      <div class="who-item"><span class="mark">02</span><p><strong>音だけで、聞いてみる。</strong><br>最初は文字なし。ふつう・ゆっくり・もっとゆっくりの3回で聞いて、どれくらい聞けたか、3段階で押します。</p></div>
-      <div class="who-item"><span class="mark">03</span><p><strong>文字と音を、見くらべる。</strong><br>黄色の印が、音が変わる所。タップすると、聞こえ方の説明が出ます。「あー！だからそう聞こえたんだ！」ってなるはず。</p></div>
-      <div class="who-item"><span class="mark">04</span><p><strong>自分の声と、聞き比べる。</strong><br>苦手だった文だけ、録音して、お手本と聞き比べます。録音した声は、あなたの携帯の中だけに残ります。</p></div>
-      <div class="who-item"><span class="mark">05</span><p><strong>最初の自分と、比べる。</strong><br>同じ5つの文を、もう一度。そのあと、練習に出てこなかった6つの文で、自分の耳を試します。</p></div>
+      <div class="who-item"><span class="mark">01</span><p><strong>まずは、今の耳を試す。</strong><br>5つの文を聞いて、<wbr>空いている所に、<wbr>聞こえたままを<wbr>書きます。<wbr>ひらがなでも、<wbr>英語でも大丈夫。<wbr>自分の声も<wbr>録音しておきます。</p></div>
+      <div class="who-item"><span class="mark">02</span><p><strong>音だけで、聞いてみる。</strong><br>最初は文字なし。<wbr>ふつう・<wbr>ゆっくり・<wbr>もっとゆっくりの<wbr>3回で聞いて、<wbr>どれくらい聞けたか、<wbr>3段階で押します。</p></div>
+      <div class="who-item"><span class="mark">03</span><p><strong>文字と音を、見くらべる。</strong><br>黄色の印が、<wbr>音が変わる所。<wbr>タップすると、<wbr>聞こえ方の説明が<wbr>出ます。<wbr>「あー！<wbr>だからそう<wbr>聞こえたんだ！」<wbr>ってなるはず。</p></div>
+      <div class="who-item"><span class="mark">04</span><p><strong>自分の声と、聞き比べる。</strong><br>苦手だった文だけ、<wbr>録音して、<wbr>お手本と<wbr>聞き比べます。<wbr>録音した声は、<wbr>あなたの携帯の<wbr>中だけに残ります。</p></div>
+      <div class="who-item"><span class="mark">05</span><p><strong>最初の自分と、比べる。</strong><br>同じ5つの文を、<wbr>もう一度。<wbr>そのあと、<wbr>練習に<wbr>出てこなかった<wbr>6つの文で、<wbr>自分の耳を試します。</p></div>
     </div>
-    <!-- 2026-12-22 HARU「1」(5日間+2週間の朝のメール)。事実は speakup/data/flapt.json と flapt-daily.js から。AI案 -->
-    <p class="lede" style="margin-top:28px;word-break:auto-phrase;text-wrap:pretty;">練習は、Day 1からDay 5の5日間です。1日に12文ずつ。5日目は、復習と最後のチェックの日です。次の日の練習は、日本時間の朝5:55に開きます。遅れても、開いた日から続けられます。</p>
-    <p class="lede" style="word-break:auto-phrase;text-wrap:pretty;">終わった次の朝からは、2週間、毎朝メールで3つの文が届きます。</p>
+    <!-- ★2026-12-23 HARU「2週間毎朝メールで3つの文章って、新しいのか同じ文章なのか復習なのか、書いてない」: 1つの表に。事実は speakup/data/flapt.json(Day 1〜4 = 12文ずつ・朝のメール33文)と js/flaptMailDay.js(12〜14日目 = 苦手だった文)から。文は あやめ案 -->
+    <h3 class="plan-head">5日間と、<wbr>そのあとの2週間</h3>
+    <div class="plan">
+      <div class="plan-row"><span class="plan-day">Day 1〜4</span><p><strong>新しい文を、1日12文。</strong><br>4日間で、<wbr>48文を<wbr>練習します。</p></div>
+      <div class="plan-row"><span class="plan-day">Day 5</span><p><strong>復習と、最後のチェック。</strong><br>「全然」「まだかな」を<wbr>押した文だけ、<wbr>もう一度。<wbr>最初の自分と、<wbr>点数を<wbr>比べます。</p></div>
+      <div class="plan-row"><span class="plan-day">そのあと2週間</span><p><strong>毎朝、メールで3文。</strong><br>最初の11日は、<wbr>コースに無かった<wbr>新しい文。<wbr>全部で33文です。<br>最後の3日は、<wbr>あなたが苦手だった文の<wbr>復習です。</p></div>
+    </div>
+    <p class="plan-note">次の日の練習は、<br class="br-phone">日本時間の<wbr>朝5:55に開きます。<br>遅れても、<wbr>開いた日から<wbr>続けられます。</p>
   </div>
 </section>
 
@@ -1288,14 +1315,14 @@
 <section>
   <div class="container">
     <div style="max-width:740px;">
-    <span class="eyebrow">Day 5 &amp; 2 Weeks</span>
+    <span class="eyebrow">2 More Weeks</span>
     <h2>終わったら、<wbr>それで終わり？</h2>
     <div class="prose">
-      <p class="lede" style="word-break:auto-phrase;text-wrap:pretty;">1回聞き取れても、くり返さないと忘れちゃいますよね。「やったのにー。なんだったっけ？」って、なったことありませんか？</p>
-      <p class="lede" style="word-break:auto-phrase;text-wrap:pretty;">人は、忘れかけたころに思い出すと、記憶に残りやすいと言われています。</p>
-      <p class="lede" style="word-break:auto-phrase;text-wrap:pretty;">だから、5日目は、コースの中の復習の日。「全然」「まだかな」を押した文だけが、もう一度出てきます。</p>
-      <p class="lede" style="word-break:auto-phrase;text-wrap:pretty;">コースを終えた次の朝から2週間、毎朝メールが届きます。メールのボタンから開くと、コースに出てこなかった3つの文。知らない文の中でも、Tの音に気づけるかをたしかめます。</p>
-      <p class="lede" style="word-break:auto-phrase;text-wrap:pretty;">7日目の朝は、最初の5文のチェックも、もう一度。最後の3日間は、あなたが苦手だった文の聞き直しです。追加の料金はかかりません。</p>
+      <p class="lede" style="word-break:keep-all;overflow-wrap:anywhere;">1回聞き取れても、<wbr>くり返さないと<wbr>忘れちゃいますよね。<br>「やったのにー。<wbr>なんだったっけ？」って、<wbr>なったこと<wbr>ありませんか？</p>
+      <p class="lede" style="word-break:keep-all;overflow-wrap:anywhere;">人は、<wbr>忘れかけたころに<wbr>思い出すと、<wbr>記憶に<wbr>残りやすいと<wbr>言われています。</p>
+      <p class="lede" style="word-break:keep-all;overflow-wrap:anywhere;">だから、<wbr>終わったあとも<wbr>2週間、<wbr>毎朝メールが<wbr>届きます。</p>
+      <p class="lede" style="word-break:keep-all;overflow-wrap:anywhere;">はじめて聞く文でも、<wbr>Tの音に<wbr>気づけるかを<wbr>試します。<br>最後は、<wbr>苦手だった文だけ、<wbr>もう一度。</p>
+      <p class="lede" style="word-break:keep-all;overflow-wrap:anywhere;">7日目の朝は、<wbr>最初の5文の<wbr>チェックも、<wbr>もう一度。<br>追加の料金は<wbr>かかりません。</p>
     </div>
     </div>
   </div>
@@ -1316,11 +1343,11 @@
       <hr>
       <div class="includes">
         <!-- ★2026-12-19 HARU「32の英文って多くない。それじゃ上達できないと思われる」→ 量を先に見せる(売れている教材の型)。数は speakup/data/flapt.json から数えた事実だけ。AI案(HARU 確認待ち) -->
-        <div><span class="ck">✓</span>Tの音が入った<wbr>たくさんの英文</div>
+        <div><span class="ck">✓</span><span>Tの音の英文、<wbr>全部で81文<br><small>練習の48文と、<wbr>朝のメールの33文</small></span></div>
         <div><span class="ck">✓</span>1文を、3つの速さで<wbr>聞く練習</div>
         <div><span class="ck">✓</span>聞こえたままを書く<wbr>聞き取りチェック</div>
         <div><span class="ck">✓</span>自分の声と、<wbr>お手本の聞き比べ</div>
-        <div><span class="ck">✓</span>5日目の復習と、<wbr>2週間の朝のメール</div>
+        <div><span class="ck">✓</span><span>5日目の復習と、<wbr>苦手な文の聞き直し</span></div>
         <div><span class="ck">✓</span>終わった後も、<wbr>何度でも聞き直せます</div>
         <div><span class="ck">✓</span>スマートフォンだけで<wbr>できます</div>
         <div><span class="ck">✓</span>音の聞こえ方の<wbr>説明つき</div>
@@ -1346,7 +1373,7 @@
       <!-- ★2026-12-19 AI案(HARU 確認待ち)。数は flapt.json の事実: 練習32文・Tの変わり方35通り・チェック16文(最初5・最後5・はじめての文6) -->
       <details class="faq-item">
         <summary>文の数は、足りますか？<span class="sign">+</span></summary>
-        <div class="a">はい、Tの音1つなら足ります。練習の文には、いろいろな単語でTの音が入っていて、1文を3回ずつ、女性と男性の声で聞けます。同じ音を、ちがう文と声で何度も聞くと、耳が「この音だ」と気づけるようになります。最後に、練習していない6つの文で、聞き取れるか確かめます。</div>
+        <div class="a">はい、Tの音1つなら足ります。練習の48文と、終わったあとの朝のメールの新しい33文で、全部で81文です。いろいろな単語でTの音が入っていて、練習の文は、1文を3回ずつ、女性と男性の声で聞けます。同じ音を、ちがう文と声で何度も聞くと、耳が「この音だ」と気づけるようになります。最後に、練習していない6つの文で、聞き取れるか確かめます。</div>
       </details>
       <details class="faq-item">
         <summary>これで聞き取れるようになりますか？<span class="sign">+</span></summary>
@@ -1592,7 +1619,7 @@
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var hasIO = 'IntersectionObserver' in window;
     if (!reduced && hasIO) {
-      var sel = 'section:not(.hero) .eyebrow, section:not(.hero) h2, section:not(.hero) .prose > p, .who-item, .voice, .haru-intro, .haru-voices-cap, .price-card, .faq-item, .screen-shot, section:not(.hero) > .container > .lede, .who-list + .lede';
+      var sel = 'section:not(.hero) .eyebrow, section:not(.hero) h2, section:not(.hero) .prose > p, .who-item, .voice, .haru-intro, .haru-voices-cap, .price-card, .faq-item, .screen-shot, section:not(.hero) > .container > .lede, .who-list + .lede, .t-tile, .plan-head, .plan-row, .plan-note';
       var els = Array.prototype.slice.call(document.querySelectorAll(sel)).filter(function (el) { return !el.closest('.hero') && !el.closest('.cta-band'); });
       if (els.length) {
         root.classList.add('js-sr');
