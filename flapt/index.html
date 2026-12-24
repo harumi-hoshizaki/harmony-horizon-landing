@@ -1162,10 +1162,11 @@
   .ear-tag { display: inline-block; background: var(--gold-bright); padding: 0 10px; font-weight: 900; font-size: 34px; transform: rotate(-2deg); }
   .ear-why { margin: 18px 0 0; font-size: var(--text-md); line-height: 1.8; word-break: keep-all; overflow-wrap: anywhere; }
   .ear-why small { font-size: 16px; color: var(--ink-soft); }
-  .price-free { max-width: 460px; margin: 40px auto 0; text-align: center; }
+  .price-free { max-width: 460px; margin: 40px auto 0; }
   .price-free p { margin: 0 0 16px; font-size: var(--text-md); line-height: 1.8; word-break: keep-all; }
   .price-free .btn { background: #FFFFFF; border: 1.5px solid var(--gold-bright); }
-  .price-free .btn:hover { background: #FBF3E3; color: var(--ink); }
+  .price-free .btn:hover { background: #FFFFFF; color: var(--ink); }
+  @media (hover: hover) { .price-free .btn:hover { background: #FBF3E3; } }
   .price-card .includes small { font-size: 16px; color: var(--ink-soft); }
   .flow-note { margin: 24px 0 0; max-width: 32em; font-size: 16px; line-height: 1.8; color: var(--ink-soft); }
 </style>
@@ -1370,7 +1371,7 @@
         <p class="ear-en" lang="en">Can we g<span class="ear-v">e</span><span class="mt-tt">t</span> <span class="ear-v">a</span><br>few more minutes?</p>
         <p class="mt-ja"><span class="nw">もう少し時間を</span><wbr><span class="nw">もらえますか？</span></p>
         <p class="ear-kana"><span lang="en">get a</span><span class="ear-arrow" aria-hidden="true">→</span><span class="ear-tag">げら</span></p>
-        <p class="ear-why">「ゲット ア」じゃなくて、<wbr>「げら」。<br>t が<wbr>母音に<wbr>はさまれて、<wbr>音が<wbr>変わるんです。<br><small>「げだ」と<wbr>聞こえる人もいます。</small></p>
+        <p class="ear-why">「ゲット ア」じゃなくて、<wbr>「げら」<br>t が<wbr>母音に<wbr>はさまれて、<wbr>音が<wbr>変わるんです。<br><small>「げだ」と<wbr>聞こえる人もいます。</small></p>
         <div class="mt-play">
           <button type="button" class="mt-btn" data-src="/assets/site/flapt/listen-minutes-slow.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>ゆっくり聞く</button>
           <button type="button" class="mt-btn" data-src="/assets/site/flapt/listen-minutes.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>もう一度、速い音で</button>
