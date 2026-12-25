@@ -224,6 +224,7 @@ function showResult() {
     // 診断は「文」単位。1つの文には理由が複数あり、どれが原因かは本人にしか分からないので、
     // 「特に多い理由」のような決めつけは書かない(事実だけ: 何問聞き取れなかったか)。
     body.appendChild(markedLead(`今回は{{${missed.length}つ}}の文が、\n聞き取れませんでした。`, 'body-text'));
+    body.appendChild(toNext());
     const rows = h('ul', { class: 'tip-listen-list' });
     missedQ.forEach(([q, i]) => {
       rows.appendChild(h('li', { class: 'tip-listen-item' }, [
@@ -267,10 +268,12 @@ function showResult() {
     });
     body.appendChild(h('div', { class: 'answer-group' }, [
       h('h3', { class: 'group-title', text: '苦手だった音は、\nどれですか？\n（いくつでも）' }),
+      h('p', { class: 'body-text', text: '選んだ音が、\n1通目のメールに入ります。' }),
       ul,
     ]));
   }
 
+  if (!missed.length) body.insertBefore(toNext(), body.children[1] || null);
   body.appendChild(newsletterBlock(score, qs));
   // 次の一歩(2026-10-07 監査:結果の画面から、どこへも行けなかった)。
   // 問題の音声は、このコースの中の物なので、そのコースへ。値段はコースのページで見せる。
@@ -287,11 +290,18 @@ function showResult() {
   }));
 }
 
+/* ★2026-12-25 HARU「もうちょっと8人ぐらいメールを受けたくなるようにしてください」: 登録の所を、Tの音のお試しの最後のページ(js/flapt.js tryMail)と同じ形に。
+   「コツ」ではなく、クイズの続き(3問)が届くこと、いつ・何通かを見せる。中身は今のメール4通のまま(harmony-horizon の quiz-result と quiz-tip1〜3。3・6・9日後)。
+   何と聞かれるかは書かない(場面だけ)。文は AI案(HARU 確認待ち)。 */
+const PLAN = [['すぐ', '苦手な音のふり返り'], ['3日後', '飲み物の注文で1問'], ['6日後', '注文の続きで1問'], ['9日後', 'お会計で1問']];
+const toNext = () => h('button', { class: 'btn-link', type: 'button', text: 'クイズの続きは、この下です ↓',
+  onClick: () => { const el = document.querySelector('.quiz-signup'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+
 function newsletterBlock(score, qs) {
   const nl = DATA.newsletter || {};
     const input = h('input', { class: 'text-input', type: 'email', id: 'quizEmail', name: 'email', autocomplete: 'email', inputmode: 'email', required: 'required' });
   const msg = h('p', { class: 'muted-text', hidden: true });
-  const submit = primaryButton('コツをメールで受け取る', onSubmit);
+  const submit = primaryButton('無料で受け取る', onSubmit);
   const form = h('div', { class: 'next-block' }, [
     h('label', { class: 'text-input-label', for: 'quizEmail', text: 'メールアドレス' }),
     input,
@@ -351,7 +361,7 @@ function newsletterBlock(score, qs) {
         // 2026-10-08 サイトから結果メールを送るようにしたので、元の文に戻した。
         // 送れたと分かる時だけ「送りました」。分からない時は届かない時の案内を出す。
         outcome === 'sent'
-          ? markedLead('{{メール}}を送りました。\n届いたメールを、ご確認ください。', 'body-text')
+          ? markedLead('{{1通目}}を送りました。\n届いたメールを、ご確認ください。\n\n次の1問は、3日後に届きます。', 'body-text')
           : markedLead('登録を受け付けました。\n{{メール}}が届かない時は、\n迷惑メールのフォルダも\nご確認ください。', 'body-text'),
       ]));
       playCelebrate({ text: null });
@@ -361,11 +371,16 @@ function newsletterBlock(score, qs) {
     }
   }
   return h('div', { class: 'answer-group quiz-signup' }, [
-    h('h3', { class: 'group-title', text: '聞き取りのコツを、メールで' }),
-    h('p', { class: 'body-text', text: '苦手な音のふり返りと、\n聞き取りのコツを、\nメールでお届けします。' }),
+    h('h3', { class: 'quiz-next-head', 'aria-label': 'クイズの続き、あと3問！' }, [
+      h('span', { 'aria-hidden': 'true', text: 'クイズの続き、' }), h('br'), h('span', { class: 'quiz-next-band', 'aria-hidden': 'true', text: 'あと3問！' }),
+    ]),
+    h('p', { class: 'body-text quiz-next-lead', text: 'お店で急に聞かれても、\nあわてないための3問です。' }),
+    h('p', { class: 'body-text quiz-next-lead', text: '無料で、メールに届きます。\n届くメールは、4通だけです。' }),
+    h('dl', { class: 'quiz-plan' }, (score < TOTAL ? PLAN : [['すぐ', 'クイズのお礼'], ...PLAN.slice(1)]).flatMap(([w, t]) => [h('dt', { text: w }), h('dd', { text: t })])),
+    h('p', { class: 'body-text quiz-next-lead', text: '音を聞いて、声に出して、\n答え合わせ。' }),
     form,
     h('p', { class: 'muted-text quiz-fine' }, [
-      'いつでも配信を止められます。送信すると、',
+      'いつでも配信を止められます。', h('br'), '送信すると、',
       h('a', { class: 'btn-link', href: '/legal/privacy/', text: 'プライバシーポリシー' }),
       'に同意したことになります。',
     ]),
