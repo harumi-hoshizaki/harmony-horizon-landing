@@ -61,7 +61,7 @@
 
 /* ★2026-12-25 HARU「もうちょっと8人ぐらいメールを受けたくなるように」: 登録の所。大きさ・傾き・帯・表は、Tの音のお試しの最後のページ
    (本体 css/flapt.css の .flapt-try-mail / .ft-head / .ft-band / .flapt-try-plan)と同じ値。新しい部品ではない。 */
-.quiz-signup { scroll-margin-top: 24px; margin-top: var(--space-7); }
+.quiz-signup { scroll-margin-top: 88px; margin-top: var(--space-7); }
 .quiz-next-head { margin: 0 0 var(--space-3); text-align: center; font-weight: 900; font-size: min(34px, 8.6vw); line-height: 1.5; color: var(--ink); transform: rotate(-3deg); }
 .quiz-next-band { display: inline-block; background: var(--accent-fill); color: var(--ink); padding: 0 9px 2px; margin: 4px 0; line-height: 1.4; box-shadow: 0 14px 20px -10px rgba(34, 29, 24, .45), 0 5px 10px -4px rgba(34, 29, 24, .18); }
 .quiz-signup .quiz-next-lead { font-size: 22px; line-height: 1.8; text-align: center; }
