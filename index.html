@@ -1198,53 +1198,76 @@
   .kw { word-break: keep-all; overflow-wrap: anywhere; }
   h2 .nw, .kw .nw { white-space: nowrap; }
 
-  .group-h { margin: 56px 0 0; font-size: var(--text-lg); font-weight: 700; color: var(--ink); line-height: 1.5; }
-  .group-p { margin: 8px 0 0; font-size: var(--text-sm); color: var(--ink-soft); line-height: 1.7; }
-  .shelf { display: flex; flex-direction: column; gap: 24px; margin: 24px 0 0; }
-  .shelf .price-card { max-width: 460px; width: 100%; margin: 0; text-align: left; display: flex; flex-direction: column; padding: 28px 22px; }
-  .shelf .price-card .label { margin-bottom: 8px; }
-  .shelf .price-card .product { font-size: var(--text-lg); font-weight: 700; line-height: 1.45; margin: 0 0 12px; }
-  .shelf .price-card .what { font-size: var(--text-md); line-height: 1.8; color: var(--ink-soft); margin: 0 0 24px; flex: 1; }
-  .shelf .price-card .money { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 16px; }
-  .shelf .price-card .amount { font-size: var(--text-2xl); }
-  .shelf .price-card .once { font-size: var(--text-sm); color: var(--ink-soft); }
-  .shelf .price-card .btn { width: 100%; justify-content: center; text-align: center; }
-  .noprice .shelf .money { display: none; }
-  .lie.ghost { display: none; }
-  @media (min-width: 900px) { .lie.ghost { display: block; visibility: hidden; } }
-  /* 寝そべる女神: ボタンの上に、ぴったり乗せる(浮かせない) */
-  .lie { display: block; width: 100%; height: auto; margin: -8px 0 -2px; position: relative; z-index: 1; pointer-events: none; }
-  .voice-slot { max-width: 740px; width: 100%; }
+  /* 明るい一番上: Speak Up の販売ページと同じ直し(女神と街を明るく)を、もう一段 */
+  section.hero .hero__media > picture:not(.hero-lit) img,
+  section.hero.is-anim.is-live .hero__media > picture:not(.hero-lit) img { filter: brightness(.98) saturate(1.1); }
+  section.hero .hero__media .hero-goddess { filter: brightness(1.2); }
+  section.hero .eyebrow { text-shadow: 0 1px 4px #000, 0 0 10px #000; }
+  @media (max-width: 899px) {
+    section.hero { --hero-band: clamp(196px, calc(100svh - 275px), 480px); }
+    section.hero .hero__media::after { background: linear-gradient(180deg, rgba(31,27,23,0) 0%, rgba(31,27,23,0) 58%, rgba(31,27,23,.45) 74%, rgba(31,27,23,.82) 87%, rgba(31,27,23,1) 100%); }
+    section.hero .eyebrow { display: none; }
+    section.hero h1 { margin-top: 0; }
+  }
+  @media (min-width: 900px) { section.hero .hero__media::after { background: linear-gradient(90deg, rgba(22,17,12,.88) 0%, rgba(22,17,12,.72) 26%, rgba(22,17,12,.30) 42%, rgba(22,17,12,0) 54%), linear-gradient(180deg, rgba(22,17,12,.12) 0%, rgba(22,17,12,0) 22%); } }
+
+  /* まずはこれ: 最後の帯と同じ夜の色 + 一番上と同じ電球の看板 */
+  .start { position: relative; background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%); color: var(--cream); padding: 40px 22px 28px; max-width: 740px; margin: 36px 0 0; box-shadow: var(--shadow-card); border-radius: 18px; }
+  .start .sign-bulb { position: relative; display: block; width: fit-content; margin: 0 0 36px 8px; transform: rotate(-4deg); background: #E2A33D; color: #221D18; font-size: 30px; font-weight: 900; line-height: 1; padding: 11px 18px 13px; box-shadow: 0 0 30px 2px rgba(255,190,80,.35); }
+  .start .sign-bulb::after { content: ''; position: absolute; inset: -14px; pointer-events: none;
+    --b: radial-gradient(circle at 50% 50%, #fff8dc 0 2.4px, rgba(255,205,110,.9) 3.2px, rgba(255,180,70,.3) 5.5px, rgba(255,180,70,0) 8px);
+    background: var(--b) 0 0 / 18px 16px space no-repeat, var(--b) 0 100% / 18px 16px space no-repeat, var(--b) 0 0 / 16px 18px no-repeat space, var(--b) 100% 0 / 16px 18px no-repeat space; }
+  .start h3 { color: #FFFFFF; font-size: var(--text-xl); line-height: 1.45; margin: 0 0 16px; }
+  .start .for { font-size: var(--text-md); font-weight: 700; color: #FFFFFF; margin: 0 0 4px; line-height: 1.7; }
+  .start .gain { font-size: var(--text-md); color: rgba(251,249,246,.86); margin: 0 0 28px; line-height: 1.7; }
+  .start .step { font-size: var(--text-md); font-weight: 700; color: var(--gold-pale); margin: 0 0 12px; line-height: 1.6; }
+  .start .step + .lie { margin-top: 0; }
+  .start .btn { width: 100%; justify-content: center; text-align: center; padding-left: 10px; padding-right: 10px; }
+  .start .second { border-top: 1px solid var(--line-light); margin-top: 28px; padding-top: 24px; }
+  .start .second .price { color: #FFFFFF; font-size: var(--text-2xl); font-weight: 700; margin-right: 10px; }
+  .start .second .once { font-size: var(--text-sm); color: rgba(251,249,246,.8); }
+  .start .second .btn { border: 1px solid rgba(251,249,246,.55); color: var(--cream); background: transparent; margin-top: 14px; }
+
+  .voice-slot { max-width: 740px; margin: 32px 0 0; }
   .voice-slot .voice { margin: 0; }
   .voice .voice-q { font-size: var(--text-sm); color: var(--ink-soft); margin: 20px 0 8px; line-height: 1.7; }
-  @media (min-width: 900px) {
-    .shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
-    .shelf .price-card { max-width: none; }
-    .voice-slot { order: 4; grid-column: 1 / -1; }
-    .shelf.two { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
-  .shelf.lesson-row { display: block; margin-top: 56px; }
-  .lesson-row .price-card { max-width: 740px; margin: 0; }
-  .soon { margin: 32px 0 0; font-size: var(--text-sm); color: var(--ink-soft); line-height: 1.8; }
+
+  .group-h { margin: 56px 0 0; font-size: var(--text-lg); font-weight: 700; color: var(--ink); line-height: 1.5; }
+  .others { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 20px 0 0; max-width: 740px; }
+  @media (min-width: 900px) { .others { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .item { background: #FFFFFF; border: 1px solid var(--line); border-radius: 14px; padding: 22px 20px 20px; display: flex; flex-direction: column; }
+  .item h4 { font-size: var(--text-md); line-height: 1.5; margin: 0 0 8px; }
+  .item .for { font-size: var(--text-sm); color: var(--ink-soft); line-height: 1.7; margin: 0; }
+  .item .gain { font-size: var(--text-sm); font-weight: 700; color: var(--ink); line-height: 1.7; margin: 4px 0 16px; flex: 1; }
+  .item .foot { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
+  .item .money b { font-size: var(--text-xl); margin-right: 8px; }
+  .item .money span { font-size: 16px; color: var(--ink-soft); }
+  .item .btn { font-size: var(--text-sm); padding: 12px 16px; justify-content: center; }
+  @media (max-width: 599px) { .item .btn { width: 100%; } }
+  .noprice .item .money, .noprice .start .second p { display: none; }
+  /* 寝そべる女神: ボタンの上に、ぴったり乗せる(浮かせない) */
+  .lie { display: block; width: 100%; max-width: 420px; height: auto; margin: -8px auto -2px; position: relative; z-index: 1; pointer-events: none; }
+  .soon { margin: 24px 0 0; font-size: var(--text-sm); color: var(--ink-soft); line-height: 1.8; }
   .soon a, .more a { text-decoration: underline; text-underline-offset: 4px; display: inline-block; padding: 8px 0; min-height: 44px; }
 
   /* のぞく女神: 切れている側を、画面の端にぴったり(右端なので左右を返す) */
-  #apps { position: relative; overflow-x: clip; }
-  .peek-r { position: absolute; right: 0; top: 40px; width: clamp(92px, 24vw, 160px); height: auto; transform: scaleX(-1); pointer-events: none; }
-  #apps .head { padding-right: clamp(88px, 23vw, 200px); }
+  #voices { position: relative; overflow-x: clip; }
+  .peek-r { position: absolute; right: 0; top: 40px; width: clamp(60px, 16vw, 130px); height: auto; transform: scaleX(-1); pointer-events: none; }
 
-  .about-grid { display: flex; flex-direction: column; gap: 32px; margin-top: 24px; }
-  .about-grid figure { margin: 0; max-width: 320px; }
-  .about-grid img { width: 100%; height: auto; border-radius: 18px; }
-  .about-grid figcaption { font-size: var(--text-xs); color: var(--stone-deep); margin-top: 8px; }
-  @media (min-width: 900px) { .about-grid { flex-direction: row; align-items: flex-start; gap: 56px; } .about-grid figure { flex: 0 0 320px; } }
-  .steps3 { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 16px; }
-  .steps3 li { background: #FFFFFF; border: 1px solid var(--line); border-left: 4px solid var(--gold-bright); border-radius: 14px; padding: 22px; }
-  .steps3 h3 { font-size: var(--text-md); line-height: 1.6; margin: 0 0 8px; }
-  .steps3 p { font-size: var(--text-sm); color: var(--ink-soft); line-height: 1.85; margin: 0; }
-  .steps3 .n { display: block; font-size: var(--text-xs); letter-spacing: .18em; color: var(--gold); margin-bottom: 6px; }
-  @media (min-width: 900px) { .steps3 { grid-template-columns: repeat(3, 1fr); } }
+  .bio { display: flex; gap: 16px; align-items: flex-start; margin-top: 20px; }
+  .bio figure { margin: 0; flex: 0 0 96px; }
+  .bio img { width: 96px; height: 120px; object-fit: cover; border-radius: 14px; }
+  .bio p { font-size: var(--text-sm); line-height: 1.85; margin: 0; }
+  @media (min-width: 600px) { .bio figure { flex-basis: 160px; } .bio img { width: 160px; height: 200px; } }
+  .how { list-style: none; padding: 0; margin: 24px 0 0; }
+  .how li { display: flex; gap: 14px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); font-size: var(--text-sm); font-weight: 700; line-height: 1.6; }
+  .how li span { flex: 0 0 76px; font-size: 14px; letter-spacing: .08em; color: var(--gold); }
   .faq-item summary { min-height: 44px; }
+  @media (min-width: 900px) {
+    .lead-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+    .lead-row .start, .lead-row .voice-slot { max-width: none; margin-top: 36px; }
+    #about .container > div, #voices .container > div, #questions .container > div { margin: 0 auto; }
+  }
   .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin: 20px 0 0; }
   .foot-links a, .foot-legal a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; }
   .foot-copy, .shelf .price-card .label, .voice figcaption span { font-size: 16px; }
@@ -1299,81 +1322,77 @@
     <div class="container reveal rd1">
       <span class="eyebrow">EAR TO VOICE</span>
       <h1>耳から、<br class="br-narrow"><em class="nw">声へ。</em></h1>
-      <p class="lede kw"><strong style="color:#FFFFFF;">聞き取れない。<wbr>声が出ない。</strong><br>その順番を、<wbr>逆から<wbr>変えていきます。</p>
-      <a href="/flapt/?src=home#try" class="btn btn-gold">無料で試してみる&nbsp;→</a>
+      <p class="lede kw"><strong style="color:#FFFFFF;">聞き取れない。<wbr>声が出ない。</strong></p>
+      <a href="/flapt/?src=home#try" class="btn btn-gold">無料の6つの文へ&nbsp;→</a>
       <p class="hero-note kw">6つの文、ぜんぶ無料。<br>登録もいりません。</p>
     </div>
   </div>
 </section>
 
 <section id="apps" class="sec-warm sec-pad">
-  <img class="peek-r" src="/assets/site/flapt/goddess-good-peek.webp" alt="" aria-hidden="true" width="364" height="900" loading="lazy" decoding="async">
   <div class="container">
     <div class="head">
       <span class="eyebrow">Courses</span>
       <h2><span class="nw">コースは、</span><wbr><span class="nw">ここから</span><wbr><span class="nw">選べます。</span></h2>
-      <p class="group-p kw">どれも<wbr>1回払いです。<wbr>サブスクリプション<wbr>ではありません。</p>
     </div>
-
-    <h3 class="group-h">いま始められます</h3>
-    <div class="shelf">
-      <div class="price-card">
-        <div class="label">つながる音シリーズ</div>
-        <h4 class="product kw">聞こえる耳トレ<wbr>【フラップT】</h4>
-        <p class="what kw"><span class="nw">water の t が、</span><wbr><span class="nw">「ら」のように</span><wbr>聞こえる音。<wbr>耳で、何度も<wbr>聞いて<wbr>練習します。</p>
-        <div class="money"><span class="amount">¥980</span><span class="once">1回払い</span></div>
-        <img class="lie" src="/assets/email/day9-goddess-recline.png" alt="" aria-hidden="true" width="720" height="207" decoding="async">
-        <a class="btn btn-gold" href="/flapt/?src=home">中身を見る&nbsp;→</a>
+    <div class="lead-row">
+    <div class="start">
+      <p class="sign-bulb">まずはこれ</p>
+      <h3 class="kw">聞こえる耳トレ<wbr>【フラップT】</h3>
+      <p class="for kw">知っている<wbr>単語なのに、<wbr>聞き取れない方へ。</p>
+      <p class="gain kw">water の t が<wbr>「ら」のように<wbr>聞こえる<wbr><span class="nw">「フラップT」を、</span><wbr>聞こえる耳と、<wbr>言える口に<wbr>するコースです。</p>
+      <p class="step kw">① まず、<wbr>無料で試す。<wbr>登録もいりません。</p>
+      <img class="lie" src="/assets/email/day9-goddess-recline.png" alt="" aria-hidden="true" width="720" height="207" decoding="async">
+      <a class="btn btn-gold" href="/flapt/?src=home#try">無料の6つの文へ&nbsp;→</a>
+      <div class="second">
+        <p class="step kw">② 気に入ったら、<wbr>コースへ。</p>
+        <p style="margin:0;"><span class="price">¥980</span><span class="once">1回払い</span></p>
+        <a class="btn" href="/flapt/?src=home">コースの中身を見る&nbsp;→</a>
       </div>
-      <div class="price-card">
-        <div class="label">Speak Up ・ 20日間</div>
-        <h4 class="product kw">自分から<wbr>話しかけられる<wbr>自分に、<wbr>変わるコース</h4>
-        <p class="what kw">駅で、道で、<wbr>観光地で。<wbr>よくある場面を<wbr>練習しておきます。</p>
-        <div class="money"><span class="amount">¥3,980</span><span class="once">1回払い</span></div>
-        <img class="lie ghost" src="/assets/email/day9-goddess-recline.png" alt="" aria-hidden="true" width="720" height="207">
-        <a class="btn btn-gold" href="/speakup/">中身を見る&nbsp;→</a>
-      </div>
+    </div>
       <div class="voice-slot">
         <p class="haru-voices-cap kw" style="margin:8px 0 16px;">Speak Up（20日間のコース）を<wbr>受けた方の声</p>
         <figure class="voice"><span class="voice-mark" aria-hidden="true">“</span><blockquote class="kw">まさか<strong>こんなにも<wbr>音が<wbr>変化しているなんて。</strong><br>これは<wbr>習いませんでしたね。</blockquote>
           <p class="voice-q kw">「どんな方が、<wbr>このコースやった方が<wbr>いいと<wbr>思いますか？」<wbr>と聞くと</p><blockquote class="kw"><strong>特にリスニングが<wbr>苦手な人ですかね。</strong></blockquote><figcaption>やまけん<span>Speak Up 20日間を終えて</span></figcaption></figure>
       </div>
-      <div class="price-card">
-        <div class="label">Ear to Voice</div>
-        <h4 class="product kw">飲食店英会話<wbr>コース</h4>
-        <p class="what kw">入店の<wbr>あいさつから、<wbr>注文、支払い、<wbr>受け取りまで。<wbr>店で起きる順に<wbr>練習します。<br><strong>最後の3日は、<wbr>AIの店員さんと<wbr>本番！</strong></p>
-        <div class="money"><span class="amount">¥3,980</span><span class="once">1回払い</span></div>
-        <img class="lie ghost" src="/assets/email/day9-goddess-recline.png" alt="" aria-hidden="true" width="720" height="207">
-        <a class="btn btn-gold" href="/eatout/">中身を見る&nbsp;→</a>
+    </div>
+    <h3 class="group-h">ほかのコース</h3>
+    <div class="others">
+      <div class="item">
+        <h4 class="kw">Speak Up<wbr>（20日間）</h4>
+        <p class="for kw">話しかけたいのに、<wbr>何て言えば<wbr>いいか<wbr>分からない方へ。</p>
+        <p class="gain kw">自分から、<wbr>声をかけられる<wbr>自分に。</p>
+        <div class="foot"><span class="money"><b>¥3,980</b><span>1回払い</span></span><a class="btn btn-outline" href="/speakup/">中身を見る&nbsp;→</a></div>
+      </div>
+      <div class="item">
+        <h4 class="kw">飲食店英会話コース</h4>
+        <p class="for kw">店員さんの<wbr>英語が、<wbr>速くて<wbr>聞き取れない方へ。</p>
+        <p class="gain kw">「え？今なんて？」を<wbr>減らします。</p>
+        <div class="foot"><span class="money"><b>¥3,980</b><span>1回払い</span></span><a class="btn btn-outline" href="/eatout/">中身を見る&nbsp;→</a></div>
       </div>
     </div>
-
     <h3 class="group-h">予約販売</h3>
-    <p class="group-p kw">お支払いは<wbr>予約の時。<wbr>お届けは<wbr>下の日です。</p>
-    <div class="shelf two">
-      <div class="price-card">
-        <div class="label">つながる音シリーズ 第2弾</div>
-        <h4 class="product kw">聞こえる耳トレ<wbr>【消えるT】</h4>
-        <p class="what kw">It was の t が、<wbr>消えて<wbr>聞こえる音。<br><strong>1月10日にお届け</strong></p>
-        <div class="money"><span class="amount">¥980</span><span class="once">1回払い</span></div>
-        <a class="btn btn-outline" href="/kieru/">予約のページへ&nbsp;→</a>
+    <div class="others">
+      <div class="item">
+        <h4 class="kw">【消えるT】<wbr><span class="nw">1月10日お届け</span></h4>
+        <p class="for kw">It was の t が<wbr>聞こえない方へ。</p>
+        <p class="gain kw">消えるTを、<wbr>聞こえる耳と<wbr>言える口に。</p>
+        <div class="foot"><span class="money"><b>¥980</b><span>1回払い</span></span><a class="btn btn-outline" href="/kieru/">予約のページへ&nbsp;→</a></div>
       </div>
-      <div class="price-card">
-        <div class="label">つながる音シリーズ 第3弾</div>
-        <h4 class="product kw">聞こえる耳トレ<wbr>【母音ドッキング】</h4>
-        <p class="what kw">made it が、<wbr>1つの単語に<wbr>聞こえる音。<br><strong>1月20日にお届け</strong></p>
-        <div class="money"><span class="amount">¥1,980</span><span class="once">1回払い</span></div>
-        <a class="btn btn-outline" href="/vowel/">予約のページへ&nbsp;→</a>
+      <div class="item">
+        <h4 class="kw">【母音ドッキング】<wbr><span class="nw">1月20日お届け</span></h4>
+        <p class="for kw">made it が、<wbr>1つの単語に<wbr>聞こえて<wbr>分からない方へ。</p>
+        <p class="gain kw">母音ドッキングを、<wbr>聞こえる耳と<wbr>言える口に。</p>
+        <div class="foot"><span class="money"><b>¥1,980</b><span>1回払い</span></span><a class="btn btn-outline" href="/vowel/">予約のページへ&nbsp;→</a></div>
       </div>
     </div>
-
-    <div class="shelf lesson-row">
-      <div class="price-card">
-        <div class="label">マンツーマン・オンライン</div>
-        <h4 class="product kw">あなただけの<wbr>英語レッスン</h4>
-        <p class="what kw">個別カウンセリングから<wbr>始まる、<wbr>オーダーメイド設計。<wbr>最初のご連絡は、<wbr>申し込みでは<wbr>ありません。</p>
-        <a class="btn btn-outline" href="/contact.html">相談する&nbsp;→</a>
-        <p class="more" style="margin:12px 0 0;font-size:16px;"><a href="/programs.html">レッスンの中身を見る</a></p>
+    <h3 class="group-h">1対1で学びたい方</h3>
+    <div class="others">
+      <div class="item">
+        <h4 class="kw">マンツーマン・<wbr>オンラインレッスン</h4>
+        <p class="for kw">文法は分かるのに、<wbr>話せない、<wbr>聞き取れない方へ。</p>
+        <p class="gain kw">聞き取れて、<wbr>話せるようになる<wbr>ことを目指します。</p>
+        <div class="foot"><a class="btn btn-outline" href="/contact.html">相談する&nbsp;→</a></div>
       </div>
     </div>
     <p class="soon kw">入国審査の<wbr>コースは、<wbr>準備中です。<br><a href="/immigration/">入国審査のページ</a></p>
@@ -1382,38 +1401,29 @@
 
 <section id="about" class="sec-pad">
   <div class="container">
+    <div style="max-width:740px;">
     <span class="eyebrow">HARU について</span>
     <h2><span class="nw">フランスに1年、</span><wbr><span class="nw">カナダに25年以上。</span></h2>
-    <div class="about-grid">
+    <div class="bio">
       <figure>
         <picture>
           <source srcset="/assets/site/haru.webp" type="image/webp">
           <img src="/assets/site/haru.jpg" alt="HARU" width="560" height="700" loading="lazy" decoding="async">
         </picture>
-        <figcaption>HARU</figcaption>
       </figure>
-      <div style="max-width:560px;">
-        <p class="lede">その悩みを、誰よりも理解しています。フランス語、英語、スペイン語。海外で暮らしながら、自分自身がいくつもの言語を学んできたから。</p>
-        <p class="lede">教わる側として、つまずく場所も、そこを抜けたときの感じも、知っています。</p>
-        <p class="lede"><strong>「知っている英語」を「使える英語」に変える</strong>ための、マンツーマンレッスンです。</p>
-      </div>
+      <p class="kw">教わる側として、<wbr>つまずく場所も、<wbr>そこを抜けた<wbr>ときの感じも、<wbr>知っています。</p>
+    </div>
+    <ul class="how">
+      <li><span>Listen</span><b class="kw">本物の音を、<wbr>聞き取る耳をつくる</b></li>
+      <li><span>Speak</span><b class="kw">発音とリズムを、<wbr>身体で覚える</b></li>
+      <li><span>Connect</span><b class="kw">小さな成功が、<wbr>自信になる</b></li>
+    </ul>
     </div>
   </div>
 </section>
 
-<section id="method" class="sec-warm sec-pad">
-  <div class="container">
-    <span class="eyebrow">教え方</span>
-    <h2><span class="nw">聞く、話す、</span><wbr><span class="nw">つながる。</span></h2>
-    <ol class="steps3">
-      <li><span class="n">Listen</span><h3 class="kw">本物の音を、<wbr>聞き取る耳をつくる</h3><p>教科書の英語ではなく、実際にネイティブが話す速さ、つながる音、リズムを丁寧に聞き分ける力を育てます。</p></li>
-      <li><span class="n">Speak</span><h3 class="kw">発音とリズムを、<wbr>身体で覚える</h3><p>正しい口の形、音のつながり、イントネーション。頭で理解するだけでなく、実際に声に出して練習します。</p></li>
-      <li><span class="n">Connect</span><h3 class="kw">小さな成功が、<wbr>自信になる</h3><p>完璧を目指すのではなく、「伝わった」という小さな成功を積み重ねます。そうして自信が育っていきます。</p></li>
-    </ol>
-  </div>
-</section>
-
-<section id="voices" class="sec-pad">
+<section id="voices" class="sec-warm sec-pad">
+  <img class="peek-r" src="/assets/site/flapt/goddess-good-peek.webp" alt="" aria-hidden="true" width="364" height="900" loading="lazy" decoding="async">
   <div class="container">
     <div style="max-width:740px;">
       <span class="eyebrow">受講者の声</span>
@@ -1428,7 +1438,7 @@
   </div>
 </section>
 
-<section id="questions" class="sec-warm sec-pad">
+<section id="questions" class="sec-pad">
   <div class="container">
     <div style="max-width:740px;">
       <span class="eyebrow">よくある質問</span>
@@ -1448,7 +1458,7 @@
   <div class="container">
     <span class="eyebrow">One Step Forward</span>
     <h2>「できない」を「できる」に<br>一歩を踏み出そう。</h2>
-    <a href="/flapt/?src=home#try" class="btn btn-gold">無料で試してみる&nbsp;→</a>
+    <a href="/flapt/?src=home#try" class="btn btn-gold">無料の6つの文へ&nbsp;→</a>
   </div>
 </section>
 </main>
