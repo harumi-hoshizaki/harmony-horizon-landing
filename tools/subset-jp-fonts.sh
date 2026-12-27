@@ -59,6 +59,7 @@ def strip_code_comments(text, suffix):
 for f in (sorted(glob.glob('content/pages/*.html')) + sorted(glob.glob('content/legal/*.html'))
           + sorted(glob.glob('eatout/*.html')) + sorted(glob.glob('immigration/*.html'))
           + sorted(glob.glob('speakup/*.html')) + sorted(glob.glob('flapt/*.html')) + sorted(glob.glob('eatout/lesson/*.html'))
+          + sorted(glob.glob('kieru/*.html')) + sorted(glob.glob('vowel/*.html'))
           + ['tools/build-site.py', 'assets/site/site.js']):
     h = strip_code_comments(open(f, encoding='utf-8').read(), pathlib.Path(f).suffix)
     t = re.sub(r'<script.*?</script>|<style.*?</style>', '', h, flags=re.S)
