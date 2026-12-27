@@ -1212,24 +1212,24 @@
   @media (min-width: 900px) { section.hero .hero__media::after { background: linear-gradient(90deg, rgba(22,17,12,.88) 0%, rgba(22,17,12,.72) 26%, rgba(22,17,12,.30) 42%, rgba(22,17,12,0) 54%), linear-gradient(180deg, rgba(22,17,12,.12) 0%, rgba(22,17,12,0) 22%); } }
 
   /* まずはこれ: 最後の帯と同じ夜の色 + 一番上と同じ電球の看板 */
-  .start { position: relative; background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%); color: var(--cream); padding: 40px 22px 28px; max-width: 740px; margin: 36px 0 0; box-shadow: var(--shadow-card); border-radius: 18px; }
-  .start .sign-bulb { position: relative; display: block; width: fit-content; margin: 0 0 36px 8px; transform: rotate(-4deg); background: #E2A33D; color: #221D18; font-size: 30px; font-weight: 900; line-height: 1; padding: 11px 18px 13px; box-shadow: 0 0 30px 2px rgba(255,190,80,.35); }
+  .start { position: relative; background: #FFFFFF; color: var(--ink); border: 3px solid #E2A33D; border-radius: 18px; padding: 40px 20px 26px; max-width: 740px; margin: 36px 0 0; box-shadow: var(--shadow-card); }
+  .start .sign-bulb { position: relative; display: block; width: fit-content; margin: 0 0 36px 8px; transform: rotate(-4deg); background: #E2A33D; color: #221D18; font-size: 30px; font-weight: 900; line-height: 1; padding: 11px 18px 13px; box-shadow: 0 8px 16px -8px rgba(34,29,24,.35); }
   .start .sign-bulb::after { content: ''; position: absolute; inset: -14px; pointer-events: none;
-    --b: radial-gradient(circle at 50% 50%, #fff8dc 0 2.4px, rgba(255,205,110,.9) 3.2px, rgba(255,180,70,.3) 5.5px, rgba(255,180,70,0) 8px);
+    --b: radial-gradient(circle at 50% 50%, #ffd873 0 2.6px, #E2A33D 3.6px, rgba(226,163,61,.3) 5.5px, rgba(226,163,61,0) 8px);
     background: var(--b) 0 0 / 18px 16px space no-repeat, var(--b) 0 100% / 18px 16px space no-repeat, var(--b) 0 0 / 16px 18px no-repeat space, var(--b) 100% 0 / 16px 18px no-repeat space; }
-  .start h3 { color: #FFFFFF; font-size: var(--text-xl); line-height: 1.45; margin: 0 0 16px; }
-  .start .for { font-size: var(--text-md); font-weight: 700; color: #FFFFFF; margin: 0 0 4px; line-height: 1.7; }
-  .start .gain { font-size: var(--text-md); color: rgba(251,249,246,.86); margin: 0 0 28px; line-height: 1.7; }
-  .start .step { font-size: var(--text-md); font-weight: 700; color: var(--gold-pale); margin: 0 0 12px; line-height: 1.6; }
-  .start .step + .lie { margin-top: 0; }
+  .start h3 { color: var(--ink); font-size: var(--text-xl); line-height: 1.45; margin: 0 0 16px; }
+  .start .for { font-size: var(--text-md); font-weight: 700; margin: 0 0 4px; line-height: 1.7; }
+  .start .gain { font-size: var(--text-md); color: var(--ink-soft); margin: 0 0 24px; line-height: 1.7; }
   .start .btn { width: 100%; justify-content: center; text-align: center; padding-left: 10px; padding-right: 10px; }
-  .start .second { border-top: 1px solid var(--line-light); margin-top: 28px; padding-top: 24px; }
-  .start .second .price { color: #FFFFFF; font-size: var(--text-2xl); font-weight: 700; margin-right: 10px; }
-  .start .second .once { font-size: var(--text-sm); color: rgba(251,249,246,.8); }
-  .start .second .btn { border: 1px solid rgba(251,249,246,.55); color: var(--cream); background: transparent; margin-top: 14px; }
+  .start .second { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 8px; }
+  .start .second .price { font-size: var(--text-2xl); font-weight: 700; margin-right: 10px; }
+  .start .second .once { font-size: var(--text-sm); color: var(--ink-soft); }
+  .start .second .btn { border: 2px solid var(--ink); color: var(--ink); background: transparent; margin-top: 14px; }
+  #closing { background: var(--cream-soft); }
+  @media (max-width: 359px) { .start { padding-left: 14px; padding-right: 14px; } .start .gain, .start .for { font-size: var(--text-sm); } .voice-slot .voice { padding-left: 14px; padding-right: 12px; } .voice-slot .voice blockquote { font-size: var(--text-sm); } }
 
   .voice-slot { max-width: 740px; margin: 32px 0 0; }
-  .voice-slot .voice { margin: 0; }
+  .voice-slot .voice { margin: 0 0 16px; }
   .voice .voice-q { font-size: var(--text-sm); color: var(--ink-soft); margin: 20px 0 8px; line-height: 1.7; }
 
   .group-h { margin: 56px 0 0; font-size: var(--text-lg); font-weight: 700; color: var(--ink); line-height: 1.5; }
@@ -1239,7 +1239,9 @@
   .others.one { grid-template-columns: minmax(0, 1fr); max-width: 740px; }
   .flow { list-style: none; padding: 0; margin: 16px 0 20px; }
   .flow li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: var(--text-md); line-height: 1.6; }
-  .flow li span { flex: 0 0 32px; height: 32px; border-radius: 50%; background: #E2A33D; color: #221D18; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+  .flow li span, .num span { flex: 0 0 32px; height: 32px; border-radius: 50%; background: #E2A33D; color: #000000; font-weight: 700; font-size: 20px; line-height: 1; display: flex; align-items: center; justify-content: center; }
+  .num { display: flex; align-items: flex-start; gap: 12px; margin: 20px 0 12px; font-size: var(--text-md); line-height: 1.6; }
+  .num b { padding-top: 1px; }
   .item.lesson .btn { width: 100%; font-size: var(--text-md); padding: 14px 16px; }
   .nocommit { margin: 12px 0 0; font-size: 16px; color: var(--ink-soft); line-height: 1.7; }
   .item h4 { font-size: var(--text-md); line-height: 1.5; margin: 0 0 8px; }
@@ -1347,11 +1349,11 @@
       <h3 class="kw">聞こえる耳トレ<wbr>【フラップT】</h3>
       <p class="for kw">知っている<wbr>単語なのに、<wbr>聞き取れない方へ。</p>
       <p class="gain kw">water の t が<wbr>「ら」のように<wbr>聞こえる<wbr><span class="nw">「フラップT」を、</span><wbr>聞こえる耳と、<wbr>言える口に<wbr>するコースです。</p>
-      <p class="step kw">① まず、<wbr>無料で試す。<wbr>登録もいりません。</p>
+      <p class="num"><span>1</span><b class="kw">まず、<wbr>無料で試す。<wbr>登録もいりません。</b></p>
       <img class="lie" src="/assets/email/day9-goddess-recline.png" alt="" aria-hidden="true" width="720" height="207" decoding="async">
       <a class="btn btn-gold" href="/flapt/?src=home#try">無料の6つの文へ&nbsp;→</a>
       <div class="second">
-        <p class="step kw">② 気に入ったら、<wbr>コースへ。</p>
+        <p class="num"><span>2</span><b class="kw">気に入ったら、<wbr>コースへ。</b></p>
         <p style="margin:0;"><span class="price">¥980</span><span class="once">1回払い</span></p>
         <a class="btn" href="/flapt/?src=home">コースの中身を見る&nbsp;→</a>
       </div>
@@ -1360,6 +1362,8 @@
         <p class="haru-voices-cap kw" style="margin:8px 0 16px;">Speak Up（20日間のコース）を<wbr>受けた方の声</p>
         <figure class="voice"><span class="voice-mark" aria-hidden="true">“</span><blockquote class="kw">まさか<strong>こんなにも<wbr>音が<wbr>変化しているなんて。</strong><br>これは<wbr>習いませんでしたね。</blockquote>
           <p class="voice-q kw">「どんな方が、<wbr>このコースやった方が<wbr>いいと<wbr>思いますか？」<wbr>と聞くと</p><blockquote class="kw"><strong>特にリスニングが<wbr>苦手な人ですかね。</strong></blockquote><figcaption>やまけん<span>Speak Up 20日間を終えて</span></figcaption></figure>
+        <figure class="voice"><span class="voice-mark" aria-hidden="true">“</span><blockquote>発音はなかなか独学で取得する事が難しいと感じています。<span class="voice-cut">（中略）</span><strong>音のルールを文字に起こして、こう言ってるんだよって示してくれているのが、目からウロコでした</strong><span class="voice-cut">（中略）</span>自分勝手な思い込みの音がどんどん訂正されて、聞き取れるが増えていく実感たくさんありました</blockquote><figcaption>やまちゃん<span>Speak Up 20日間を終えて</span></figcaption></figure>
+        <figure class="voice"><span class="voice-mark" aria-hidden="true">“</span><blockquote style="word-break:keep-all;overflow-wrap:anywhere;">いつものジムでのこと。<br>受付で、<wbr>外国人の方と<wbr>スタッフの方が、<wbr>言葉が通じずに<wbr>困っていました。<br>周りには<wbr>知り合いもいて、<wbr>普段なら<wbr>絶対に<wbr>声をかけない<wbr>場面です。<br>でもその時、<wbr>耳元で<wbr>ハル先生の声が<wbr>聞こえて、<wbr>思い切って<wbr>英語で<wbr>声をかけました。<br><strong><span class="nw">最初の一言が出た！</span><br>それが<wbr>一番<wbr>嬉しかった<wbr>事です。</strong></blockquote><figcaption>E.I.さん<span>ご本人のコメントを、短くまとめました。</span></figcaption></figure>
       </div>
     </div>
     <h3 class="group-h">ほかのコース</h3>
@@ -1463,7 +1467,7 @@
   </div>
 </section>
 
-<section class="cta-band on-dark has-goddess">
+<section id="closing" class="cta-band has-goddess">
   <img class="cta-goddess" src="/assets/site/flapt/goddess-headphones.webp" alt="" width="584" height="700" loading="lazy" decoding="async">
   <div class="container">
     <span class="eyebrow">One Step Forward</span>
