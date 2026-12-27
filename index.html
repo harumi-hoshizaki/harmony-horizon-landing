@@ -890,12 +890,12 @@
   }
   section.hero .eyebrow { margin-bottom: 26px; }
   /* 2026-12-07 HARU「なぜ LIGHTS が『聞き取れない』から消えたの？」→ 黄色の帯のまわりに電球の列(Speak Up の看板の電球 .d9d-bulb と同じ色)。
-     光ったまま止まっている(点滅させない)。角の電球が重なるよう、上下と左右の列は同じ間隔で、はしからはしまで並べる(repeat: space)。 */
+     光ったまま止まっている(点滅させない)。角の電球が重なるよう、上下と左右の列は同じ間隔で、はしからはしまで並べる(repeat: round。space は iPhone で電球の間に白い線が出た = 2026-12-27 HARU)。 */
   section.hero h1 em { position: relative; margin-top: 24px; box-shadow: 0 0 30px 2px rgba(255,190,80,.30), 0 18px 26px -10px rgba(5,4,3,.7); }
   section.hero h1 em::after {
     content: ''; position: absolute; inset: -15px; pointer-events: none;
     --b: radial-gradient(circle at 50% 50%, #fff8dc 0 2.4px, rgba(255,205,110,.9) 3.2px, rgba(255,180,70,.3) 5.5px, rgba(255,180,70,0) 8px);
-    background: var(--b) 0 0 / 18px 16px space no-repeat, var(--b) 0 100% / 18px 16px space no-repeat, var(--b) 0 0 / 16px 18px no-repeat space, var(--b) 100% 0 / 16px 18px no-repeat space;
+    background: var(--b) 0 0 / 18px 16px round no-repeat, var(--b) 0 100% / 18px 16px round no-repeat, var(--b) 0 0 / 16px 18px no-repeat round, var(--b) 100% 0 / 16px 18px no-repeat round;
   }
   @media (max-width: 359px) { section.hero h1 { font-size: 25px; } section.hero h1 em { font-size: 31px; padding-left: 16px; } }
   @media (max-width: 899px) { section.hero { --hero-band: clamp(190px, calc(100svh - 428px), 460px); } }
@@ -932,7 +932,7 @@
      動きを減らす設定の時は、全部止まった絵(今までどおり、電球は光ったまま)。 */
   section.hero h1 em::before { content: ''; position: absolute; inset: -15px; pointer-events: none; opacity: .38;
     --b: radial-gradient(circle at 50% 50%, #fff8dc 0 2.4px, rgba(255,205,110,.9) 3.2px, rgba(255,180,70,.3) 5.5px, rgba(255,180,70,0) 8px);
-    background: var(--b) 0 0 / 18px 16px space no-repeat, var(--b) 0 100% / 18px 16px space no-repeat, var(--b) 0 0 / 16px 18px no-repeat space, var(--b) 100% 0 / 16px 18px no-repeat space; }
+    background: var(--b) 0 0 / 18px 16px round no-repeat, var(--b) 0 100% / 18px 16px round no-repeat, var(--b) 0 0 / 16px 18px no-repeat round, var(--b) 100% 0 / 16px 18px no-repeat round; }
   @media (prefers-reduced-motion: no-preference) {
     section.hero h1 em {
       background-image: linear-gradient(105deg, rgba(255,255,255,0) 42%, rgba(255,250,225,.85) 50%, rgba(255,255,255,0) 58%);
@@ -1216,7 +1216,7 @@
   .start .sign-bulb { position: relative; display: block; width: fit-content; margin: 0 0 36px 8px; transform: rotate(-4deg); background: #E2A33D; color: #221D18; font-size: 30px; font-weight: 900; line-height: 1; padding: 11px 18px 13px; box-shadow: 0 8px 16px -8px rgba(34,29,24,.35); }
   .start .sign-bulb::after { content: ''; position: absolute; inset: -14px; pointer-events: none;
     --b: radial-gradient(circle at 50% 50%, #ffd873 0 2.6px, #E2A33D 3.6px, rgba(226,163,61,.3) 5.5px, rgba(226,163,61,0) 8px);
-    background: var(--b) 0 0 / 18px 16px space no-repeat, var(--b) 0 100% / 18px 16px space no-repeat, var(--b) 0 0 / 16px 18px no-repeat space, var(--b) 100% 0 / 16px 18px no-repeat space; }
+    background: var(--b) 0 0 / 18px 16px round no-repeat, var(--b) 0 100% / 18px 16px round no-repeat, var(--b) 0 0 / 16px 18px no-repeat round, var(--b) 100% 0 / 16px 18px no-repeat round; }
   .start h3 { color: var(--ink); font-size: var(--text-xl); line-height: 1.45; margin: 0 0 16px; }
   .start .for { font-size: var(--text-md); font-weight: 700; margin: 0 0 4px; line-height: 1.7; }
   .start .gain { font-size: var(--text-md); color: var(--ink-soft); margin: 0 0 24px; line-height: 1.7; }
