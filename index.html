@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Harmony Horizon — 「耳から、声へ」の英会話</title>
-<meta name="description" content="完璧な英語は必要ありません。聞く力を起点に、話せるようになるまでを一続きにする、HARU のマンツーマン英語レッスン。モントリオールからオンラインで。">
+<meta name="description" content="完璧な英語は必要ありません。聞く力を起点に、話せるようになるまでを一続きにする、HARU の英語コース。モントリオールからオンラインで。">
 <link rel="canonical" href="https://www.harmonyhorizon.space/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Harmony Horizon — 「耳から、声へ」の英会話">
-<meta property="og:description" content="完璧な英語は必要ありません。聞く力を起点に、話せるようになるまでを一続きにする、HARU のマンツーマン英語レッスン。モントリオールからオンラインで。">
+<meta property="og:description" content="完璧な英語は必要ありません。聞く力を起点に、話せるようになるまでを一続きにする、HARU の英語コース。モントリオールからオンラインで。">
 <meta property="og:url" content="https://www.harmonyhorizon.space/">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
@@ -1225,25 +1225,36 @@
   .start .second .price { font-size: var(--text-2xl); font-weight: 700; margin-right: 10px; }
   .start .second .once { font-size: var(--text-sm); color: var(--ink-soft); }
   .start .second .btn { border: 2px solid var(--ink); color: var(--ink); background: transparent; margin-top: 14px; }
-  #closing { background: var(--cream-soft); }
+  /* フッターは元の濃い色(HARU 2026-12-27)。女神の帯と下のリンクをひと続きに。上の明るいページへは、ぼかしてつなぐ */
+  #closing.cta-band { padding-top: 160px; }
+  #closing.cta-band::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 120px; pointer-events: none;
+    background: linear-gradient(180deg, var(--cream-soft) 0%, rgba(214,180,128,.62) 38%, rgba(122,88,48,.30) 68%, rgba(31,27,23,0) 100%); }
+  footer { background: var(--navy-deep); border-top: 0; color: #FAF6EC; }
+  footer .foot-tag { color: var(--gold-bright); }
+  footer .foot-copy, footer a, footer .foot-copy a, footer .foot-legal a, footer .foot-links a { color: #FAF6EC; opacity: 1; }
+  footer .foot-legal a { border-color: rgba(250,246,236,.35); }
   @media (max-width: 359px) { .start { padding-left: 14px; padding-right: 14px; } .start .gain, .start .for { font-size: var(--text-sm); } .voice-slot .voice { padding-left: 14px; padding-right: 12px; } .voice-slot .voice blockquote { font-size: var(--text-sm); } }
 
   .voice-slot { max-width: 740px; margin: 32px 0 0; }
   .voice-slot .voice { margin: 0 0 16px; }
+  .voice .full summary { list-style: none; cursor: pointer; display: block; }
+  .voice .full summary::-webkit-details-marker { display: none; }
+  .voice .key { display: block; font-size: var(--text-md); line-height: 1.9; word-break: auto-phrase; }
+  .voice .open-l, .voice .close-l { display: flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  .voice .close-l, .voice .full[open] .key, .voice .full[open] .open-l { display: none; }
+  .voice .full[open] .close-l { display: flex; }
+  .voice figcaption span { word-break: auto-phrase; text-wrap: balance; }
+  #questions .peek-r { top: 16px; width: clamp(50px, 13vw, 66px); }
+  @media (min-width: 1100px) { #questions .peek-r { width: 130px; } }
   .voice .voice-q { font-size: var(--text-sm); color: var(--ink-soft); margin: 20px 0 8px; line-height: 1.7; }
 
   .group-h { margin: 56px 0 0; font-size: var(--text-lg); font-weight: 700; color: var(--ink); line-height: 1.5; }
   .others { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 20px 0 0; max-width: 740px; }
   @media (min-width: 900px) { .others { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .item { background: #FFFFFF; border: 1px solid var(--line); border-radius: 14px; padding: 22px 20px 20px; display: flex; flex-direction: column; }
-  .others.one { grid-template-columns: minmax(0, 1fr); max-width: 740px; }
-  .flow { list-style: none; padding: 0; margin: 16px 0 20px; }
-  .flow li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: var(--text-md); line-height: 1.6; }
-  .flow li span, .num span { flex: 0 0 32px; height: 32px; border-radius: 50%; background: #E2A33D; color: #000000; font-weight: 700; font-size: 20px; line-height: 1; display: flex; align-items: center; justify-content: center; }
+  .num span { flex: 0 0 32px; height: 32px; border-radius: 50%; background: #E2A33D; color: #000000; font-weight: 700; font-size: 20px; line-height: 1; display: flex; align-items: center; justify-content: center; }
   .num { display: flex; align-items: flex-start; gap: 12px; margin: 20px 0 12px; font-size: var(--text-md); line-height: 1.6; }
   .num b { padding-top: 1px; }
-  .item.lesson .btn { width: 100%; font-size: var(--text-md); padding: 14px 16px; }
-  .nocommit { margin: 12px 0 0; font-size: 16px; color: var(--ink-soft); line-height: 1.7; }
   .item h4 { font-size: var(--text-md); line-height: 1.5; margin: 0 0 8px; }
   .item .for { font-size: var(--text-sm); color: var(--ink-soft); line-height: 1.7; margin: 0; }
   .item .gain { font-size: var(--text-sm); font-weight: 700; color: var(--ink); line-height: 1.7; margin: 4px 0 16px; flex: 1; }
@@ -1259,7 +1270,7 @@
   .soon a, .more a { text-decoration: underline; text-underline-offset: 4px; display: inline-block; padding: 8px 0; min-height: 44px; }
 
   /* のぞく女神: 切れている側を、画面の端にぴったり(右端なので左右を返す) */
-  #voices { position: relative; overflow-x: clip; }
+  #questions { position: relative; overflow-x: clip; }
   .peek-r { position: absolute; right: 0; top: 40px; width: clamp(60px, 16vw, 130px); height: auto; transform: scaleX(-1); pointer-events: none; }
 
   .bio { display: flex; gap: 16px; align-items: flex-start; margin-top: 20px; }
@@ -1272,17 +1283,19 @@
   .how li span { flex: 0 0 76px; font-size: 14px; letter-spacing: .08em; color: var(--gold); }
   .faq-item summary { min-height: 44px; }
   @media (min-width: 900px) {
-    .lead-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+    .lead-row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 9fr); gap: 32px; align-items: stretch; }
+    .lead-row .start { display: flex; flex-direction: column; justify-content: space-between; }
     .lead-row .start, .lead-row .voice-slot { max-width: none; margin-top: 36px; }
-    #about .container > div, #voices .container > div, #questions .container > div { margin: 0 auto; }
+    #about .container > div, #questions .container > div { margin: 0 auto; }
   }
+  @media (min-width: 900px) { .lead-row:has(.full[open]) { align-items: start; } }
   .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin: 20px 0 0; }
   .foot-links a, .foot-legal a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; }
   .foot-copy, .shelf .price-card .label, .voice figcaption span { font-size: 16px; }
   .foot-copy a { display: inline-flex; align-items: center; min-height: 44px; }
   .shelf .price-card .label { letter-spacing: .06em; }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.harmonyhorizon.space/#website","url":"https://www.harmonyhorizon.space/","name":"Harmony Horizon","inLanguage":"ja","publisher":{"@id":"https://www.harmonyhorizon.space/#org"}},{"@type":"Organization","@id":"https://www.harmonyhorizon.space/#org","name":"Harmony Horizon","url":"https://www.harmonyhorizon.space/","email":"haru@harmonyhorizon.space","founder":{"@id":"https://www.harmonyhorizon.space/#haru"},"sameAs":["https://www.instagram.com/harmony_horizon_by_hh/","https://www.youtube.com/@HaruHoshizaki"]},{"@type":"Person","@id":"https://www.harmonyhorizon.space/#haru","name":"HARU","jobTitle":"英語コーチ","worksFor":{"@id":"https://www.harmonyhorizon.space/#org"},"homeLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Montréal","addressRegion":"QC","addressCountry":"CA"}},"knowsLanguage":["ja","en","fr"]},{"@type":"Service","@id":"https://www.harmonyhorizon.space/#lesson","name":"マンツーマン英語レッスン（オンライン）","serviceType":"英語レッスン","description":"聞く力を起点に、話せるようになるまでを一続きにする、HARU のマンツーマン英語レッスン。モントリオールからオンラインで。","provider":{"@id":"https://www.harmonyhorizon.space/#org"},"areaServed":"Worldwide","availableLanguage":["ja","en"],"url":"https://www.harmonyhorizon.space/programs.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.harmonyhorizon.space/#website","url":"https://www.harmonyhorizon.space/","name":"Harmony Horizon","inLanguage":"ja","publisher":{"@id":"https://www.harmonyhorizon.space/#org"}},{"@type":"Organization","@id":"https://www.harmonyhorizon.space/#org","name":"Harmony Horizon","url":"https://www.harmonyhorizon.space/","email":"haru@harmonyhorizon.space","founder":{"@id":"https://www.harmonyhorizon.space/#haru"},"sameAs":["https://www.instagram.com/harmony_horizon_by_hh/","https://www.youtube.com/@HaruHoshizaki"]},{"@type":"Person","@id":"https://www.harmonyhorizon.space/#haru","name":"HARU","jobTitle":"英語コーチ","worksFor":{"@id":"https://www.harmonyhorizon.space/#org"},"homeLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Montréal","addressRegion":"QC","addressCountry":"CA"}},"knowsLanguage":["ja","en","fr"]}]}</script>
 </head>
 <body>
 
@@ -1302,12 +1315,12 @@
       </div>
     </a>
     <div class="hdr-r">
-      <nav class="hdr-nav" aria-label="主要ナビゲーション"><a href="#apps">コース</a><a href="/programs.html">レッスン</a><a href="/student-voices.html">受講者の声</a><a href="#about">HARUについて</a><a href="/contact.html">お問い合わせ</a></nav>
+      <nav class="hdr-nav" aria-label="主要ナビゲーション"><a href="#apps">コース</a><a href="#about">HARUについて</a><a href="/contact.html">お問い合わせ</a></nav>
       <a href="#apps" class="btn btn-gold btn-small">コースを見る</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="メニュー"><i></i><i></i><i></i></button>
     </div>
   </div>
-  <nav class="drawer" id="drawer" aria-label="メニュー"><a href="#apps">コース</a><a href="/programs.html">レッスン</a><a href="/student-voices.html">受講者の声</a><a href="#about">HARUについて</a><a href="/contact.html">お問い合わせ</a></nav>
+  <nav class="drawer" id="drawer" aria-label="メニュー"><a href="#apps">コース</a><a href="#about">HARUについて</a><a href="/contact.html">お問い合わせ</a></nav>
 </header>
 
 <main>
@@ -1350,8 +1363,10 @@
       <p class="for kw">知っている<wbr>単語なのに、<wbr>聞き取れない方へ。</p>
       <p class="gain kw">water の t が<wbr>「ら」のように<wbr>聞こえる<wbr><span class="nw">「フラップT」を、</span><wbr>聞こえる耳と、<wbr>言える口に<wbr>するコースです。</p>
       <p class="num"><span>1</span><b class="kw">まず、<wbr>無料で試す。<wbr>登録もいりません。</b></p>
+      <div class="lie-btn">
       <img class="lie" src="/assets/email/day9-goddess-recline.png" alt="" aria-hidden="true" width="720" height="207" decoding="async">
       <a class="btn btn-gold" href="/flapt/?src=home#try">無料の6つの文へ&nbsp;→</a>
+      </div>
       <div class="second">
         <p class="num"><span>2</span><b class="kw">気に入ったら、<wbr>コースへ。</b></p>
         <p style="margin:0;"><span class="price">¥980</span><span class="once">1回払い</span></p>
@@ -1362,8 +1377,8 @@
         <p class="haru-voices-cap kw" style="margin:8px 0 16px;">Speak Up（20日間のコース）を<wbr>受けた方の声</p>
         <figure class="voice"><span class="voice-mark" aria-hidden="true">“</span><blockquote class="kw">まさか<strong>こんなにも<wbr>音が<wbr>変化しているなんて。</strong><br>これは<wbr>習いませんでしたね。</blockquote>
           <p class="voice-q kw">「どんな方が、<wbr>このコースやった方が<wbr>いいと<wbr>思いますか？」<wbr>と聞くと</p><blockquote class="kw"><strong>特にリスニングが<wbr>苦手な人ですかね。</strong></blockquote><figcaption>やまけん<span>Speak Up 20日間を終えて</span></figcaption></figure>
-        <figure class="voice"><span class="voice-mark" aria-hidden="true">“</span><blockquote>発音はなかなか独学で取得する事が難しいと感じています。<span class="voice-cut">（中略）</span><strong>音のルールを文字に起こして、こう言ってるんだよって示してくれているのが、目からウロコでした</strong><span class="voice-cut">（中略）</span>自分勝手な思い込みの音がどんどん訂正されて、聞き取れるが増えていく実感たくさんありました</blockquote><figcaption>やまちゃん<span>Speak Up 20日間を終えて</span></figcaption></figure>
-        <figure class="voice"><span class="voice-mark" aria-hidden="true">“</span><blockquote style="word-break:keep-all;overflow-wrap:anywhere;">いつものジムでのこと。<br>受付で、<wbr>外国人の方と<wbr>スタッフの方が、<wbr>言葉が通じずに<wbr>困っていました。<br>周りには<wbr>知り合いもいて、<wbr>普段なら<wbr>絶対に<wbr>声をかけない<wbr>場面です。<br>でもその時、<wbr>耳元で<wbr>ハル先生の声が<wbr>聞こえて、<wbr>思い切って<wbr>英語で<wbr>声をかけました。<br><strong><span class="nw">最初の一言が出た！</span><br>それが<wbr>一番<wbr>嬉しかった<wbr>事です。</strong></blockquote><figcaption>E.I.さん<span>ご本人のコメントを、短くまとめました。</span></figcaption></figure>
+        <figure class="voice"><span class="voice-mark" aria-hidden="true">“</span><details class="full"><summary><span class="key"><strong>音のルールを文字に起こして、こう言ってるんだよって示してくれているのが、目からウロコでした</strong></span><span class="open-l">全文を読む</span><span class="close-l">閉じる</span></summary><blockquote>発音はなかなか独学で取得する事が難しいと感じています。<span class="voice-cut">（中略）</span><strong>音のルールを文字に起こして、こう言ってるんだよって示してくれているのが、目からウロコでした</strong><span class="voice-cut">（中略）</span>自分勝手な思い込みの音がどんどん訂正されて、聞き取れるが増えていく実感たくさんありました</blockquote></details><figcaption>やまちゃん<span>Speak Up 20日間を終えて</span></figcaption></figure>
+        <figure class="voice"><span class="voice-mark" aria-hidden="true">“</span><details class="full"><summary><span class="key"><strong><span class="nw">最初の一言が出た！</span><br>それが<wbr>一番<wbr>嬉しかった<wbr>事です。</strong></span><span class="open-l">全文を読む</span><span class="close-l">閉じる</span></summary><blockquote style="word-break:keep-all;overflow-wrap:anywhere;">いつものジムでのこと。<br>受付で、<wbr>外国人の方と<wbr>スタッフの方が、<wbr>言葉が通じずに<wbr>困っていました。<br>周りには<wbr>知り合いもいて、<wbr>普段なら<wbr>絶対に<wbr>声をかけない<wbr>場面です。<br>でもその時、<wbr>耳元で<wbr>ハル先生の声が<wbr>聞こえて、<wbr>思い切って<wbr>英語で<wbr>声をかけました。<br><strong><span class="nw">最初の一言が出た！</span><br>それが<wbr>一番<wbr>嬉しかった<wbr>事です。</strong></blockquote></details><figcaption>E.I.さん<span>ご本人のコメントを、短くまとめました。</span></figcaption></figure>
       </div>
     </div>
     <h3 class="group-h">ほかのコース</h3>
@@ -1396,20 +1411,6 @@
         <div class="foot"><span class="money"><b>¥1,980</b><span>1回払い</span></span><a class="btn btn-outline" href="/vowel/">予約のページへ&nbsp;→</a></div>
       </div>
     </div>
-    <h3 class="group-h">1対1で学びたい方</h3>
-    <div class="others one">
-      <div class="item lesson">
-        <h4 class="kw">マンツーマン・<wbr>オンラインレッスン</h4>
-        <p class="for kw">文法は分かるのに、<wbr>話せない、<wbr>聞き取れない方へ。</p>
-        <ol class="flow">
-          <li><span aria-hidden="true">1</span><b class="kw">今の悩みを<wbr>送る</b></li>
-          <li><span aria-hidden="true">2</span><b class="kw">個別<wbr>カウンセリング</b></li>
-          <li><span aria-hidden="true">3</span><b class="kw">あなた専用の<wbr>内容を決める</b></li>
-        </ol>
-        <a class="btn btn-gold" href="/contact.html">まず相談する&nbsp;→</a>
-        <p class="nocommit kw">初回のご連絡は、<wbr>レッスンの<wbr>申し込みでは<wbr>ありません。</p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -1436,38 +1437,21 @@
   </div>
 </section>
 
-<section id="voices" class="sec-warm sec-pad">
+<section id="questions" class="sec-warm sec-pad">
   <img class="peek-r" src="/assets/site/flapt/goddess-good-peek.webp" alt="" aria-hidden="true" width="364" height="900" loading="lazy" decoding="async">
-  <div class="container">
-    <div style="max-width:740px;">
-      <span class="eyebrow">受講者の声</span>
-      <h2><span class="nw">小さな一歩が、</span><wbr><span class="nw">大きな変化に。</span></h2>
-      <p class="haru-voices-cap">マンツーマンレッスンを受けた方の声</p>
-      <div class="voice-list">
-        <figure class="voice"><span class="voice-mark" aria-hidden="true">“</span><blockquote>最初は何を練習すればいいのか分からず、ずっと不安でした。今は、話すことが少しずつ楽しくなっています。</blockquote><figcaption>K.A.</figcaption></figure>
-        <figure class="voice"><span class="voice-mark" aria-hidden="true">“</span><blockquote>「正しく話さなきゃ」というプレッシャーがなくなり、英語が楽しいものに変わりました。</blockquote><figcaption>Y.K.</figcaption></figure>
-      </div>
-      <p class="more" style="margin-top:16px;font-size:16px;"><a href="/student-voices.html">すべての声を読む</a></p>
-    </div>
-  </div>
-</section>
-
-<section id="questions" class="sec-pad">
   <div class="container">
     <div style="max-width:740px;">
       <span class="eyebrow">よくある質問</span>
       <h2>始める前に。</h2>
       <div class="faq-list">
-      <details class="faq-item"><summary><span class="kw">レッスンは<wbr>どこで<wbr>受けられますか。</span><span class="sign" aria-hidden="true">+</span></summary><div class="a">カナダ・モントリオールから、<strong>オンラインで</strong>行っています。日本にお住まいの方も、そのまま受けていただけます。</div></details>
-      <details class="faq-item"><summary><span class="kw">英語に<wbr>自信がなくても<wbr>大丈夫ですか。</span><span class="sign" aria-hidden="true">+</span></summary><div class="a">完璧な英語は必要ありません。むしろ「文法は分かるのに話せない」「聞き取れない」という段階からが、このレッスンの出発点です。</div></details>
-      <details class="faq-item"><summary><span class="kw">問い合わせは<wbr>日本語でも<wbr>いいですか。</span><span class="sign" aria-hidden="true">+</span></summary><div class="a">英語でも日本語でも、どちらでも構いません。レッスン中も、必要に応じて日本語で補足します。</div></details>
-      <details class="faq-item"><summary><span class="kw">最初に<wbr>連絡したら、<wbr>申し込みに<wbr>なりますか。</span><span class="sign" aria-hidden="true">+</span></summary><div class="a">なりません。<strong>初回のご連絡は、レッスンの申し込みではありません。</strong>まずは今の悩みや目標をお聞かせください。そのうえで、合いそうかどうかを一緒に考えます。</div></details>
+      <details class="faq-item"><summary><span class="kw">英語に<wbr>自信がなくても<wbr>大丈夫ですか。</span><span class="sign" aria-hidden="true">+</span></summary><div class="a">完璧な英語は必要ありません。</div></details>
+      <details class="faq-item"><summary><span class="kw">問い合わせは<wbr>日本語でも<wbr>いいですか。</span><span class="sign" aria-hidden="true">+</span></summary><div class="a">英語でも日本語でも、どちらでも構いません。</div></details>
       </div>
     </div>
   </div>
 </section>
 
-<section id="closing" class="cta-band has-goddess">
+<section id="closing" class="cta-band on-dark has-goddess">
   <img class="cta-goddess" src="/assets/site/flapt/goddess-headphones.webp" alt="" width="584" height="700" loading="lazy" decoding="async">
   <div class="container">
     <span class="eyebrow">One Step Forward</span>
@@ -1482,8 +1466,6 @@
     <div class="foot-tag">Train your ears. Find your voice.</div>
     <div class="foot-copy">© 2026 Harmony Horizon ・ <a href="mailto:haru@harmonyhorizon.space">haru@harmonyhorizon.space</a></div>
     <div class="foot-links">
-      <a href="/programs.html">レッスン</a>
-      <a href="/student-voices.html">受講者の声</a>
       <a href="/contact.html">お問い合わせ</a>
       <a href="/eatout/">飲食店英会話コース</a>
       <a href="https://www.google.com/preferences/source?q=harmonyhorizon.space" target="_blank" rel="noopener">Google の優先ソースに追加</a>
