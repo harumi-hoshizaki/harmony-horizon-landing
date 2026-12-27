@@ -1236,6 +1236,12 @@
   .others { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 20px 0 0; max-width: 740px; }
   @media (min-width: 900px) { .others { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .item { background: #FFFFFF; border: 1px solid var(--line); border-radius: 14px; padding: 22px 20px 20px; display: flex; flex-direction: column; }
+  .others.one { grid-template-columns: minmax(0, 1fr); max-width: 740px; }
+  .flow { list-style: none; padding: 0; margin: 16px 0 20px; }
+  .flow li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: var(--text-md); line-height: 1.6; }
+  .flow li span { flex: 0 0 32px; height: 32px; border-radius: 50%; background: #E2A33D; color: #221D18; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+  .item.lesson .btn { width: 100%; font-size: var(--text-md); padding: 14px 16px; }
+  .nocommit { margin: 12px 0 0; font-size: 16px; color: var(--ink-soft); line-height: 1.7; }
   .item h4 { font-size: var(--text-md); line-height: 1.5; margin: 0 0 8px; }
   .item .for { font-size: var(--text-sm); color: var(--ink-soft); line-height: 1.7; margin: 0; }
   .item .gain { font-size: var(--text-sm); font-weight: 700; color: var(--ink); line-height: 1.7; margin: 4px 0 16px; flex: 1; }
@@ -1387,15 +1393,19 @@
       </div>
     </div>
     <h3 class="group-h">1対1で学びたい方</h3>
-    <div class="others">
-      <div class="item">
+    <div class="others one">
+      <div class="item lesson">
         <h4 class="kw">マンツーマン・<wbr>オンラインレッスン</h4>
         <p class="for kw">文法は分かるのに、<wbr>話せない、<wbr>聞き取れない方へ。</p>
-        <p class="gain kw">聞き取れて、<wbr>話せるようになる<wbr>ことを目指します。</p>
-        <div class="foot"><a class="btn btn-outline" href="/contact.html">相談する&nbsp;→</a></div>
+        <ol class="flow">
+          <li><span aria-hidden="true">1</span><b class="kw">今の悩みを<wbr>送る</b></li>
+          <li><span aria-hidden="true">2</span><b class="kw">個別<wbr>カウンセリング</b></li>
+          <li><span aria-hidden="true">3</span><b class="kw">あなた専用の<wbr>内容を決める</b></li>
+        </ol>
+        <a class="btn btn-gold" href="/contact.html">まず相談する&nbsp;→</a>
+        <p class="nocommit kw">初回のご連絡は、<wbr>レッスンの<wbr>申し込みでは<wbr>ありません。</p>
       </div>
     </div>
-    <p class="soon kw">入国審査の<wbr>コースは、<wbr>準備中です。<br><a href="/immigration/">入国審査のページ</a></p>
   </div>
 </section>
 
@@ -1472,7 +1482,6 @@
       <a href="/student-voices.html">受講者の声</a>
       <a href="/contact.html">お問い合わせ</a>
       <a href="/eatout/">飲食店英会話コース</a>
-      <a href="/immigration/">入国審査</a>
       <a href="https://www.google.com/preferences/source?q=harmonyhorizon.space" target="_blank" rel="noopener">Google の優先ソースに追加</a>
     </div>
     <div class="foot-legal">
