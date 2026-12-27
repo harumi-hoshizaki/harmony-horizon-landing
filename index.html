@@ -1330,8 +1330,8 @@
   /* 2026-12-27 HARU「美女と野獣の Transformation みたいに、もっと Magical に」(演出は自作): 金の粒が下から舞い上がり、女神が光になった瞬間に入れ替わる */
   .hero-magic { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   section.hero.is-magic .hero__media .hero-goddess { animation: magicLight 4.4s ease-in-out 1 both; }
-  @keyframes magicLight { 0% { filter: brightness(1.2); } 34% { filter: brightness(1.35) drop-shadow(0 0 14px rgba(255,205,110,.7)); }
-    50%, 57% { filter: brightness(1.8) sepia(.4) drop-shadow(0 0 34px rgba(255,214,125,.95)); } 76% { filter: brightness(1.4) drop-shadow(0 0 12px rgba(255,205,110,.5)); } 100% { filter: brightness(1.2); } }
+  @keyframes magicLight { 0% { filter: brightness(1.2); } 34% { filter: brightness(1.35) drop-shadow(0 0 14px rgba(255,230,175,.7)); }
+    50%, 57% { filter: brightness(1.85) sepia(.15) drop-shadow(0 0 34px rgba(255,232,180,.95)); } 76% { filter: brightness(1.4) drop-shadow(0 0 12px rgba(255,230,175,.5)); } 100% { filter: brightness(1.2); } }
   section.hero.is-voice h1 em { animation: voiceOn 1.6s ease-out 1.2s 1; }
   @keyframes voiceOn { 0% { filter: none; } 35% { filter: brightness(1.3) drop-shadow(0 0 18px rgba(255,214,130,.95)); } 100% { filter: none; } }
   .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin: 20px 0 0; }
@@ -1572,7 +1572,7 @@
       };
       var TW = null, setT = function () { try { TW = tower(); if (lit) { lit.style.setProperty('--tx', TW.x + 'px'); lit.style.setProperty('--ty', ((TW.top + TW.bot) / 2) + 'px'); lit.style.setProperty('--tw', (TW.w * 2.6) + 'px'); lit.style.setProperty('--th', ((TW.bot - TW.top) * 0.72) + 'px'); } } catch (_) { TW = null; } };
       setT(); window.addEventListener('resize', setT);
-      var TS = T0 + 700, S = [], SN = 84; /* 塔へ流れる粒 */
+      var TS = T0 + 700, S = [], SN = 46; /* 塔へ流れる粒 */
       var mkS = function (now, first) { var lf = 10500 + rn() * 4500; return { t0: now + (first ? (rn() < 0.5 ? -rn() * lf * 0.5 : rn() * 3000) : rn() * 2500), life: lf, tn: 1.5 + rn() * 1.0, lift: 0.25 + rn() * 0.5, ty: rn(), s: 1.0 + Math.pow(rn(), 2) * 2.0, a: 0.7 + rn() * 0.4, ph: rn() * 6.283, first: first }; };
       for (var k2 = 0; k2 < SN; k2++) S.push(mkS(TS, true));
       var M = 30, Q = [];
@@ -1581,66 +1581,39 @@
       for (var k = 0; k < M; k++) { Q.push(mk(T0)); Q[k].t0 = T0 - rn() * Q[k].life * 0.7; }
       /* 変身の粒 */
       var mb = hero.querySelector('.hero-magic'), xb = mb.getContext('2d');
-      var s3 = document.createElement('canvas'); s3.width = s3.height = 32; var q3 = s3.getContext('2d'), g3 = q3.createRadialGradient(16, 16, 0, 16, 16, 16);
-      g3.addColorStop(0, 'rgba(255,253,236,1)'); g3.addColorStop(0.22, 'rgba(255,218,100,1)'); g3.addColorStop(0.5, 'rgba(236,152,28,.5)'); g3.addColorStop(1, 'rgba(226,140,30,0)'); q3.fillStyle = g3; q3.fillRect(0, 0, 32, 32);
-      var HN = 260, HX = [], BN = 210, BX = [];
-      for (var h1 = 0; h1 < HN; h1++) HX.push({ d: h1 / HN * 900 + rn() * 60, len: 1750 + rn() * 100, a0: (h1 % 3) * 2.094 + (rn() - 0.5) * 0.3, sp: 2.1 + rn() * 0.08, r: 0.55 + (rn() - 0.5) * 0.09, hi: 0.4 + rn() * 0.2, s: 2.3 + Math.pow(rn(), 2) * 4.6, a: 0.85 + rn() * 0.15, ph: rn() * 6.283 }); /* 3本の金の帯 */
-      for (var b1 = 0; b1 < BN; b1++) BX.push({ ang: rn() * 6.283, v: 0.3 + Math.pow(rn(), 0.7) * 0.85, life: 1500 + rn() * 1900, s: 3 + Math.pow(rn(), 2) * 6, a: 0.8 + rn() * 0.2, ph: rn() * 6.283 });
-      var spr = function (c, x, y, r, a) { c.globalAlpha = a; c.drawImage(s3, x * d2 - r, y * d2 - r, r * 2, r * 2); };
-      var star = function (c, x, y, len, a) { var X = x * d2, Y = y * d2, L = len * d2, n = L * 0.14; c.globalAlpha = a; c.fillStyle = '#fff3c4'; c.beginPath(); c.moveTo(X, Y - L); c.quadraticCurveTo(X + n, Y - n, X + L, Y); c.quadraticCurveTo(X + n, Y + n, X, Y + L); c.quadraticCurveTo(X - n, Y + n, X - L, Y); c.quadraticCurveTo(X - n, Y - n, X, Y - L); c.fill(); }; /* 先のとがった星のきらめき */
+      var HN = 660, HX = [], BN = 300, BX = [];
+      for (var h1 = 0; h1 < HN; h1++) HX.push({ d: rn() * 900, len: 1550 + rn() * 400, a0: (h1 % 3) * 2.094 + (rn() - 0.5) * 1.0, sp: 1.4 + rn() * 0.2, r: 0.44 + rn() * 0.18, hi: rn(), s: 0.7 + Math.pow(rn(), 2) * 1.9, a: 0.55 + rn() * 0.45, ph: rn() * 6.283 });
+      for (var b1 = 0; b1 < BN; b1++) BX.push({ ang: rn() * 6.283, v: 0.3 + Math.pow(rn(), 0.7) * 0.85, life: 1500 + rn() * 1900, s: 0.7 + Math.pow(rn(), 2) * 1.9, a: 0.55 + rn() * 0.45, ph: rn() * 6.283 });
+      var spr = function (c, x, y, r, a) { var hs = r * 2.6; c.globalAlpha = a * 0.4; c.drawImage(s2, x * d2 - hs, y * d2 - hs, hs * 2, hs * 2); c.globalAlpha = a; c.drawImage(s2, x * d2 - r, y * d2 - r, r * 2, r * 2); c.drawImage(s2, x * d2 - r * 0.6, y * d2 - r * 0.6, r * 1.2, r * 1.2); }; /* 本番の粒と同じ描き方 */
       var glow = function (c, x, y, R, stops, a) { var g = c.createRadialGradient(x * d2, y * d2, 0, x * d2, y * d2, R * d2); for (var i = 0; i < stops.length; i++) g.addColorStop(stops[i][0], stops[i][1]); c.globalAlpha = a; c.fillStyle = g; c.fillRect((x - R) * d2, (y - R) * d2, R * 2 * d2, R * 2 * d2); };
-      var ribbon = function (m, W, H, ox, oy, zm) { /* 下から上へ巻きつく3本の光の帯。後ろを回る所は女神の後ろに描く */
-        var pos = function (k, v) { var e = v * 0.8 + sm(0, 1, v) * 0.2, th = k * 2.094 + e * 2.1 * 6.283, R = 0.57 * (1 - 0.3 * e), dp = Math.sin(th); return [ox + W * (0.5 + Math.cos(th) * R), oy + H * (1.08 - 0.92 * e + dp * R * 0.24), dp]; };
-        for (var k = 0; k < 3; k++) {
-          var head = (m - k * 110) / 1900; if (head <= 0 || head >= 1.4) continue;
-          var SEG = 36, prev = null;
-          for (var i = 0; i <= SEG; i++) {
-            var v = head - 0.42 * (1 - i / SEG); if (v < 0 || v > 1) { prev = null; continue; }
-            var q = pos(k, v), f = i / SEG;
-            if (prev) {
-              var c = q[2] < 0 ? xb : x2, al = f * (1 - sm(0.88, 1, v)) * (q[2] < 0 ? 0.6 : 1) * (q[2] >= 0 && Math.abs((q[0] - ox) / W - 0.5) < 0.17 && (q[1] - oy) / H > 0.2 && (q[1] - oy) / H < 0.5 ? 0.3 : 1);
-              c.lineCap = 'round';
-              [[11, 'rgba(255,170,40,1)', 0.28], [4.5, 'rgba(255,205,80,1)', 0.75], [1.6, 'rgba(255,252,230,1)', 1]].forEach(function (L) { c.globalAlpha = al * L[2]; c.strokeStyle = L[1]; c.lineWidth = L[0] * (0.35 + 0.65 * f) * zm * d2; c.beginPath(); c.moveTo(prev[0] * d2, prev[1] * d2); c.lineTo(q[0] * d2, q[1] * d2); c.stroke(); });
-            }
-            prev = q;
-          }
-          if (head < 1) { var h = pos(k, head); if (h[2] >= 0) { spr(x2, h[0], h[1], 11 * zm * d2, 1); star(x2, h[0], h[1], 15 * zm, 0.9); } }
-        }
-      };
       var magic = function (m, W, H, ox, oy, zm) {
         var cx = ox + W * 0.5, cy = oy + H * 0.46;
         var D = sm(0, 700, m) * (1 - sm(1700, 2300, m)); /* 舞台の明かりを少し落として、金を引き立てる */
-        if (D > 0.01) { xb.globalCompositeOperation = 'source-over'; glow(xb, cx, cy, W * 1.25, [[0, 'rgba(24,14,6,.8)'], [0.55, 'rgba(24,14,6,.55)'], [1, 'rgba(24,14,6,0)']], D * 0.8); }
+        if (D > 0.01) { xb.globalCompositeOperation = 'source-over'; glow(xb, cx, cy, W * 1.25, [[0, 'rgba(14,12,18,.8)'], [0.55, 'rgba(14,12,18,.55)'], [1, 'rgba(14,12,18,0)']], D * 0.55); }
         var L = sm(1500, 2300, m) * (1 - sm(2500, 3900, m)); /* はじける光 */
         if (L > 0.01) {
-          glow(xb, cx, cy, W * 1.05, [[0, 'rgba(255,247,215,1)'], [0.4, 'rgba(255,214,125,.6)'], [1, 'rgba(255,190,90,0)']], L * 0.95);
+          glow(xb, cx, cy, W * 1.05, [[0, 'rgba(255,247,215,1)'], [0.4, 'rgba(255,236,190,.55)'], [1, 'rgba(255,225,170,0)']], L * 0.95);
           x2.globalCompositeOperation = 'source-over';
           glow(x2, cx, cy, W * 0.62, [[0, 'rgba(255,250,228,.85)'], [0.55, 'rgba(255,228,160,.45)'], [1, 'rgba(255,205,110,0)']], L * 0.7);
         }
-        x2.globalCompositeOperation = 'source-over';
-        ribbon(m, W, H, ox, oy, zm);
-        /* 下から舞い上がって女神を包む金の帯 (後ろを回る粒は女神の後ろの絵に描く) */
+        x2.globalCompositeOperation = 'lighter'; xb.globalCompositeOperation = 'lighter';
+        /* いつもの粒が下から舞い上がって女神を包む (後ろを回る粒は女神の後ろの絵に描く) */
         for (var i = 0; i < HN; i++) {
           var p = HX[i], u = (m - p.d) / p.len; if (u <= 0 || u >= 1.08) continue;
-          for (var j = 0; j < 5; j++) {
-            var uj = u - j * 0.022; if (uj <= 0 || uj >= 1) continue;
-            var e = uj * 0.8 + sm(0, 1, uj) * 0.2, g = sm(0.84, 1, uj), th = p.a0 + e * p.sp * 6.283, R = p.r * (1 - 0.28 * e), depth = Math.sin(th);
-            var x = 0.5 + Math.cos(th) * R, y = 1.08 - (0.86 + 0.12 * p.hi) * e + depth * R * 0.24;
-            x += (0.5 - x) * g * 0.5; y += (0.6 - y) * g * 0.4; /* 胸の前に集まる (顔と耳には寄せない) */
-            var al = p.a * sm(0, 0.1, uj) * (1 - sm(0.9, 1, uj)) * (1 - j * 0.17) * (depth < 0 ? 0.6 : (Math.abs(x - 0.5) < 0.17 && y > 0.2 && y < 0.5 ? 0.3 : 1)) * (0.75 + 0.25 * Math.sin(m / 90 + p.ph));
-            spr(depth < 0 ? xb : x2, ox + W * x, oy + H * y, p.s * zm * (1 - j * 0.13) * (depth < 0 ? 0.75 : 1.15) * d2, al);
-          }
-          if (i % 17 === 0 && u < 0.9) { var e0s = u * 0.8 + sm(0, 1, u) * 0.2, th0 = p.a0 + e0s * p.sp * 6.283; if (Math.sin(th0) >= 0) star(x2, ox + W * (0.5 + Math.cos(th0) * p.r * (1 - 0.28 * e0s)), oy + H * (1.08 - (0.86 + 0.12 * p.hi) * e0s + Math.sin(th0) * p.r * 0.24), p.s * zm * 2.4, p.a * sm(0, 0.2, u) * (1 - sm(0.6, 0.9, u))); }
+          var e = u * 0.8 + sm(0, 1, u) * 0.2, g = sm(0.84, 1, u), th = p.a0 + e * p.sp * 6.283, R = p.r * (1 - 0.28 * e), depth = Math.sin(th);
+          if (u >= 1) continue;
+          var x = 0.5 + Math.cos(th) * R + Math.sin(u * 9 + p.ph) * 0.025, y = 1.08 - (0.72 + 0.32 * p.hi) * e + depth * R * 0.24;
+          x += (0.5 - x) * g * 0.5; y += (0.6 - y) * g * 0.4; /* 胸の前に集まる (顔と耳には寄せない) */
+          var al = p.a * sm(0, 0.18, u) * (1 - sm(0.86, 1, u)) * (0.6 + 0.4 * Math.sin(u * 40 + p.ph)) * (depth < 0 ? 0.7 : (Math.abs(x - 0.5) < 0.17 && y > 0.2 && y < 0.5 ? 0.3 : 1));
+          spr(depth < 0 ? xb : x2, ox + W * x, oy + H * y, p.s * zm * d2, al);
         }
         /* 光がはじけて、粒が広がりながらゆっくり落ちて消える */
         var bm = m - 2350;
         if (bm > 0) for (var k = 0; k < BN; k++) {
           var b = BX[k], t = bm / b.life; if (t >= 1) continue;
           var ea = 1 - Math.pow(1 - t, 3), dist = W * b.v * ea, x = cx + Math.cos(b.ang) * dist, y = cy + Math.sin(b.ang) * dist * 1.1 + W * 0.22 * t * t;
-          var al = b.a * Math.pow(1 - t, 1.2) * (0.6 + 0.4 * Math.sin(bm / 70 + b.ph));
-          spr(x2, x, y, b.s * zm * (1 - 0.4 * t) * d2, al);
-          spr(x2, cx + Math.cos(b.ang) * dist * 0.93, cy + Math.sin(b.ang) * dist * 1.02 + W * 0.2 * t * t, b.s * zm * 0.6 * (1 - 0.4 * t) * d2, al * 0.6);
-          if (k % 7 === 0) star(x2, x, y, b.s * zm * 2.6, al);
+          var al = b.a * (1 - sm(0.45, 1, t)) * (0.6 + 0.4 * Math.sin(t * 40 + b.ph));
+          spr(x2, x, y, b.s * zm * (1 - 0.45 * t) * d2, al);
         }
         x2.globalCompositeOperation = 'lighter';
       };
@@ -1692,17 +1665,13 @@
             var tt = v; xx += Math.sin(v * 21 + q.ph * 3) * TW.w * 0.5; yy += Math.cos(v * 17 + q.ph * 2) * TW.w * 0.35;
             var aa = fade2 * on * dep * q.a * sm(0, 0.08, v) * (1 - sm(0.9, 1, v)) * (0.55 + 0.45 * Math.sin(v * 60 + q.ph));
             if (aa < 0.02) continue;
-            var c2 = q.s * (w > 900 ? 2.4 : 1.7) * (1 - 0.3 * tt) * d2;
-            /* 塔を上る粒は、明るい空でも見えるように金色で描き、下に短い尾を引かせる (HARU 12/27「そのまま上に行かせて」) */
-            x2.globalCompositeOperation = 'source-over';
-            spr(x2, xx, yy, c2 * 2.1, Math.min(1, aa * 1.5));
-            if (v >= F) for (var jj = 1; jj <= 4; jj++) { var rj = (v - F) / (1 - F) - jj * 0.009; if (rj <= 0) break; var thj = q.ph + rj * 6.283 * q.tn, rrj = TW.w * (2.3 - 1.6 * Math.min(1, rj * 1.2)), vj = F + rj * (1 - F);
-              spr(x2, bx + Math.sin(thj) * rrj + Math.sin(vj * 21 + q.ph * 3) * TW.w * 0.5, by - rj * (TH + TW.top * 0.98) + Math.cos(vj * 17 + q.ph * 2) * TW.w * 0.35, c2 * (2 - jj * 0.34), Math.min(1, aa * 1.3) * (1 - jj * 0.2)); }
-            x2.globalCompositeOperation = 'lighter';
+            var c2 = q.s * (w > 900 ? 1.9 : 1) * (1 - 0.35 * tt) * d2, h2 = c2 * 2.6;
+            x2.globalCompositeOperation = 'lighter'; x2.globalAlpha = aa * 0.4; x2.drawImage(s2, xx * d2 - h2, yy * d2 - h2, h2 * 2, h2 * 2);
+            x2.globalAlpha = aa; x2.drawImage(s2, xx * d2 - c2, yy * d2 - c2, c2 * 2, c2 * 2); x2.drawImage(s2, xx * d2 - c2 * 0.6, yy * d2 - c2 * 0.6, c2 * 1.2, c2 * 1.2);
           }
           }
         }
-        if (tm && now - tm < 6000) magic(now - tm, W, gr2.height, ox, oy, w > 900 ? 1.7 : 1);
+        if (tm && now - tm < 6000) magic(now - tm, W, gr2.height, ox, oy, w > 900 ? 1.8 : 1);
         x2.globalAlpha = 1; xb.globalAlpha = 1;
         requestAnimationFrame(tick);
       };
