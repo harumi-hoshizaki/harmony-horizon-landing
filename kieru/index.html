@@ -1171,12 +1171,22 @@
   .flow-note { margin: 24px 0 0; max-width: 32em; font-size: 16px; line-height: 1.8; color: var(--ink-soft); }
   .voice .voice-q { margin: 18px 0 6px; padding-top: 16px; border-top: 1px solid var(--line); font-size: var(--text-sm); line-height: 1.7; color: var(--ink-soft); }
 </style>
+<style>
+  /* 2026-12-27 HARU「販売ページからホームに戻れない」: ロゴを押すとホーム + 見える「← ホーム」 + 一番下に「ほかのコースも見る」 */
+  .site-header .home-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 11px; margin: 0 auto 0 10px; border: 2px solid #E2A33D; color: #221D18; font-size: 16px; font-weight: 700; line-height: 1; white-space: nowrap; text-decoration: none; }
+  .more-courses { margin: 0; padding: 30px 20px 34px; text-align: center; background: #FBF9F6; }
+  .more-courses a { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border: 2px solid #E2A33D; background: #FFFFFF; color: #221D18; font-size: 18px; font-weight: 700; text-decoration: none; }
+  .site-header .btn-small { white-space: nowrap; flex-shrink: 0; }
+  @media (max-width: 429px) { .site-header .btn-small { padding: 10px 10px; min-height: 44px; font-size: 15px; } .site-header .brand-word { white-space: nowrap; font-size: 12px; } .site-header span.btn-small { font-size: 13px; } }
+  @media (max-width: 429px) { .site-header .brand { gap: 8px; } .site-header .brand-tag { display: none; } .site-header .home-link { margin-left: 8px; padding: 0 9px; } }
+  @media (max-width: 374px) { .site-header .brand-word { display: none; } }
+</style>
 </head>
 <body>
 
 <header class="site-header">
   <div class="container">
-    <a href="#" class="brand">
+    <a href="/" class="brand" aria-label="Harmony Horizon のホームへ">
       <svg class="brand-mark" viewBox="0 0 200 200" role="img" aria-label="Ear to Voice">
         
         <circle cx="100" cy="100" r="96" fill="#221D18"/>
@@ -1189,6 +1199,7 @@
         <div class="brand-tag">耳から、声へ</div>
       </div>
     </a>
+    <a href="/" class="home-link">←&nbsp;ホーム</a>
     <a href="#price" class="btn btn-gold btn-small">予約する</a>
   </div>
 </header>
@@ -1436,6 +1447,7 @@
   </div>
 </section>
 
+<p class="more-courses"><a href="/#apps">ほかのコースも見る&nbsp;→</a></p>
 <footer>
   <div class="container">
     <div class="foot-tag">Train your ears. Find your voice.</div>

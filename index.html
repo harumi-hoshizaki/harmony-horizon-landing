@@ -911,8 +911,8 @@
      携帯は女神を左(右の塔と向かい合う。真ん中だと塔に重なり、どちらも弱くなる)、パソコンは右寄り。script が動かない時・動きを減らす設定の時は、最初から出来上がった絵。 */
   section.hero .hero__media { isolation: isolate; overflow: hidden; }
   section.hero .hero__media > picture:not(.hero-lit) img { filter: brightness(.32) saturate(.8); }
-  section.hero .hero__media .hero-goddess { position: absolute; left: 27%; bottom: -6%; height: 96%; width: auto; object-fit: contain; object-position: 50% 100%; transform: translateX(-50%); pointer-events: none; }
-  @media (min-width: 900px) { section.hero .hero__media .hero-goddess { left: 72%; bottom: 0; height: 88%; } }
+  section.hero .hero__media .hero-goddess { position: absolute; left: 27%; bottom: -6%; height: 83%; width: auto; object-fit: contain; object-position: 50% 100%; transform: translateX(-50%); pointer-events: none; }
+  @media (min-width: 900px) { section.hero .hero__media .hero-goddess { left: 72%; bottom: 0; height: 77%; } }
   .hero-dust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   /* 2026-12-07 HARU「Fairy Dust が塔を Light up させる」: ヘッドホンから出た粒が塔へ流れ、届くと塔だけが明るくなる(聞こえると、景色が明るくなる)。
      塔の場所は script が写真の切り出しから計算して --tx / --ty に入れる。script が動かない時・動きを減らす設定では、塔は暗いまま(女神だけ)。 */
@@ -1322,12 +1322,12 @@
   }
   /* 女神: ヘッドホン → マイク。顔の位置を合わせて重ね、ゆっくり入れ替える */
   section.hero .hero__media .hero-goddess { aspect-ratio: 584 / 700; }
-  .hero-goddess img { position: absolute; display: block; max-width: none; transition: opacity 2.4s ease-in-out; }
-  .hero-goddess .g-hear { left: 0; top: 0; width: 100%; height: 100%; }
-  .hero-goddess .g-mic { left: -2.3%; top: 1.3%; width: 103.9%; height: 110%; opacity: 0; }
-  section.hero.is-voice .g-hear { opacity: 0; transition-delay: .5s; }
+  .hero-goddess img { position: absolute; display: block; max-width: none; }
+  .hero-goddess .g-hear { left: 0; top: 0; width: 100%; height: 100%; transition: opacity 1.5s ease-in-out 2.1s; }
+  .hero-goddess .g-mic { left: -2.3%; top: 1.3%; width: 103.9%; height: 110%; opacity: 0; transition: opacity 1.6s cubic-bezier(.45,0,.25,1) .9s; }
+  section.hero.is-voice .g-hear { opacity: 0; }
   section.hero.is-voice .g-mic { opacity: 1; }
-  section.hero.is-voice h1 em { animation: voiceOn 1.6s ease-out 1.2s 1; }
+  section.hero.is-voice h1 em { animation: voiceOn 1.6s ease-out 1.7s 1; }
   @keyframes voiceOn { 0% { filter: none; } 35% { filter: brightness(1.3) drop-shadow(0 0 18px rgba(255,214,130,.95)); } 100% { filter: none; } }
   .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin: 20px 0 0; }
   .foot-links a, .foot-legal a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; }
@@ -1386,7 +1386,7 @@
     <div class="container reveal rd1">
       <span class="eyebrow">EAR TO VOICE</span>
       <h1>耳から、<br class="br-narrow"><em class="nw">声へ。</em></h1>
-      <p class="lede kw"><strong style="color:#FFFFFF;">聞き取れない。<wbr>声が出ない。</strong></p>
+      <p class="lede kw"><strong style="color:#FFFFFF;">聞き取れない。<wbr>口から<wbr>出てこない。</strong></p>
       <a href="/flapt/?src=home#try" class="btn btn-gold">無料の6つの文へ&nbsp;→</a>
       <p class="hero-note kw">6つの文、ぜんぶ無料。<br>登録もいりません。</p>
     </div>
@@ -1542,9 +1542,12 @@
       if (!hero || !hg || reduced) return;
       hero.classList.add('is-anim'); void hero.offsetWidth;
       requestAnimationFrame(function () { requestAnimationFrame(function () { hero.classList.add('is-live'); }); });
-      var MIC = [{ x: 0.262, y: 0.383, dir: Math.PI + 0.1 }, { x: 0.262, y: 0.383, dir: Math.PI + 0.85 }], voiced = false;
-      var toVoice = function () { hero.classList.add('is-voice'); };
-      setTimeout(toVoice, 6000);
+      /* 2026-12-27 HARU「Fairy dust の消え方が雑。Continuity を感じさせる一流の Transition を」:
+         粒を一度に入れ替えない。耳へ入る粒は吸いこまれて消え、同じ耳から出た光の帯が、あごの下を通ってマイクへ変化を運ぶ。
+         マイクから声の粒が少しずつ生まれ、塔へ流れる粒は出発点がなめらかに移る。最後は新しい粒を止めて、ゆっくり消える。 */
+      var MIC = { x: 0.262, y: 0.383 }, tv = 0;
+      var toVoice = function () { tv = performance.now(); hero.classList.add('is-voice'); };
+      setTimeout(toVoice, 6200);
       if (!hc) return;
       var x2 = hc.getContext('2d'), s2 = document.createElement('canvas'); s2.width = s2.height = 32;
       var q2 = s2.getContext('2d'), g2 = q2.createRadialGradient(16, 16, 0, 16, 16, 16);
@@ -1568,54 +1571,92 @@
       var TS = T0 + 700, S = [], SN = 46; /* 塔へ流れる粒 */
       var mkS = function (now, first) { var lf = 10500 + rn() * 4500; return { t0: now + (first ? (rn() < 0.5 ? -rn() * lf * 0.5 : rn() * 3000) : rn() * 2500), life: lf, tn: 1.5 + rn() * 1.0, lift: 0.25 + rn() * 0.5, ty: rn(), s: 1.0 + Math.pow(rn(), 2) * 2.0, a: 0.7 + rn() * 0.4, ph: rn() * 6.283, first: first }; };
       for (var k2 = 0; k2 < SN; k2++) S.push(mkS(TS, true));
-      var M = 30, Q = [];
+      var M = 30, Q = [], done = false;
       var mk = function (now) { return { t0: now, life: 5200 + rn() * 3600, e: rn() < 0.5 ? 0 : 1, th: (rn() - 0.5) * 1.5, far: 0.34 + rn() * 0.3, wav: 0.012 + rn() * 0.03, fq: 1 + rn() * 1.2, ph: rn() * 6.283, s: 0.7 + Math.pow(rn(), 2) * 1.9, a: 0.55 + rn() * 0.45 }; };
       var sm = function (a, b, v) { var t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
       for (var k = 0; k < M; k++) { Q.push(mk(T0)); Q[k].t0 = T0 - rn() * Q[k].life * 0.7; }
+      var CN = 110, C = [];
+      for (var c = 0; c < CN; c++) C.push({ e: c % 2, d: rn() * 1100, dur: 1200 + rn() * 500, jx: rn() - 0.5, jy: rn() - 0.5, s: 0.8 + Math.pow(rn(), 2) * 2.2, a: 0.6 + rn() * 0.4, ph: rn() * 6.283 });
+      var VN = 46, V = [];
+      var mkV = function (t0) { return { t0: t0, life: 2600 + rn() * 1800, th: 3.55 + rn() * 1.3, far: 0.42 + rn() * 0.36, wav: 0.012 + rn() * 0.025, fq: 1 + rn(), ph: rn() * 6.283, s: 0.7 + Math.pow(rn(), 2) * 1.9, a: 0.55 + rn() * 0.45 }; };
+      var dot = function (x, y, r, a) { var hs = r * 2.6; x2.globalAlpha = a * 0.4; x2.drawImage(s2, x * d2 - hs, y * d2 - hs, hs * 2, hs * 2); x2.globalAlpha = a; x2.drawImage(s2, x * d2 - r, y * d2 - r, r * 2, r * 2); x2.drawImage(s2, x * d2 - r * 0.6, y * d2 - r * 0.6, r * 1.2, r * 1.2); };
+      var bz = function (a, b, c2, d, t) { var u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c2 + t * t * t * d; };
       var tick = function (now) {
-        if (!live) return;
+        if (!live || done) return;
         var w = hc.clientWidth, h = hc.clientHeight;
         if (hc.width !== Math.round(w * d2) || hc.height !== Math.round(h * d2)) { hc.width = Math.round(w * d2); hc.height = Math.round(h * d2); }
         x2.clearRect(0, 0, hc.width, hc.height);
-        var mr = hc.getBoundingClientRect(), gr2 = hg.getBoundingClientRect(), W = gr2.width, ox = gr2.left - mr.left, oy = gr2.top - mr.top;
+        var mr = hc.getBoundingClientRect(), gr2 = hg.getBoundingClientRect(), W = gr2.width, H = gr2.height, ox = gr2.left - mr.left, oy = gr2.top - mr.top;
         var on = sm(0, 900, now - T0); if (on <= 0) { requestAnimationFrame(tick); return; }
-        if (!voiced && hero.classList.contains('is-voice')) { voiced = true; for (var j = 0; j < M; j++) { Q[j] = mk(now); Q[j].t0 = now + 700 + rn() * 2600; } for (var j2 = 0; j2 < SN; j2++) { S[j2] = mkS(now + 900, true); S[j2].t0 = now + 900 + rn() * 3500; } }
-        for (var k = 0; k < M; k++) {
-          var p = Q[k], u2 = (now - p.t0) / p.life;
-          if (u2 >= 1) { p = Q[k] = mk(now); u2 = 0; }
-          if (u2 < 0) continue;
-          var E = voiced ? MIC[p.e] : EAR[p.e], ang = E.dir + p.th * (voiced ? 0.6 : 1), t = sm(0, 1, u2), dist = voiced ? W * (0.06 * (1 - t) + p.far * t) : W * (p.far * (1 - t) + 0.035 * t);
-          var wob = Math.sin(u2 * 6.283 * p.fq + p.ph) * W * p.wav * (voiced ? t : 1 - t);
-          var x = ox + W * E.x + Math.cos(ang) * dist - Math.sin(ang) * wob, y = oy + gr2.height * E.y + Math.sin(ang) * dist * 0.85 + Math.cos(ang) * wob;
-          var a = on * p.a * sm(0, 0.18, u2) * (1 - sm(0.86, 1, u2)) * (0.6 + 0.4 * Math.sin(u2 * 40 + p.ph));
-          if (a < 0.02) continue;
-          var sc = p.s * (w > 900 ? 1.8 : 1) * (1 - 0.45 * t) * d2, hs = sc * 2.6;
-          x2.globalCompositeOperation = 'lighter'; x2.globalAlpha = a * 0.4; x2.drawImage(s2, x * d2 - hs, y * d2 - hs, hs * 2, hs * 2);
-          x2.globalAlpha = a; x2.drawImage(s2, x * d2 - sc, y * d2 - sc, sc * 2, sc * 2); x2.drawImage(s2, x * d2 - sc * 0.6, y * d2 - sc * 0.6, sc * 1.2, sc * 1.2);
+        var dt = tv ? now - tv : -1, zm = w > 900 ? 1.8 : 1;
+        if (dt > 11500) { done = true; return; }
+        x2.globalCompositeOperation = 'lighter';
+        /* 1. 耳へ入る粒。変わる時は急いで耳に吸いこまれて消える */
+        var rush = sm(0, 1400, dt);
+        if (rush < 1) for (var k = 0; k < M; k++) {
+          var p = Q[k], u = (now - p.t0) / p.life;
+          if (u >= 1) { if (tv) continue; p = Q[k] = mk(now); u = 0; }
+          if (u < 0) continue;
+          var uu = u + (1 - u) * rush * 0.85, E = EAR[p.e], ang = E.dir + p.th, t = sm(0, 1, uu), dist = W * (p.far * (1 - t) + 0.035 * t), wob = Math.sin(uu * 6.283 * p.fq + p.ph) * W * p.wav * (1 - t);
+          var al = on * p.a * sm(0, 0.18, u) * (1 - sm(0.86, 1, uu)) * (0.6 + 0.4 * Math.sin(u * 40 + p.ph)) * (1 - sm(500, 1400, dt));
+          if (al < 0.02) continue;
+          dot(ox + W * E.x + Math.cos(ang) * dist - Math.sin(ang) * wob, oy + H * E.y + Math.sin(ang) * dist * 0.85 + Math.cos(ang) * wob, p.s * zm * (1 - 0.45 * t) * d2, al);
         }
+        /* 2. 耳 → あごの下 → マイク。尾を引く光の帯が、変化を運ぶ */
+        if (tv && dt < 3000) for (var c = 0; c < CN; c++) {
+          var q0 = C[c], cu = (dt - q0.d) / q0.dur;
+          if (cu <= 0 || cu >= 1) continue;
+          var Ec = EAR[q0.e], ex = q0.e ? 0.90 : 0.10, mx2 = q0.e ? 0.50 : 0.56, my2 = q0.e ? 0.92 : 0.84;
+          for (var j = 0; j < 5; j++) {
+            var tt = sm(0, 1, cu) - j * 0.028; if (tt < 0) break;
+            var spread = Math.sin(Math.PI * tt) * W * 0.075;
+            dot(ox + W * bz(Ec.x, ex, mx2, MIC.x, tt) + q0.jx * spread, oy + H * bz(Ec.y, 0.68, my2, MIC.y, tt) + q0.jy * spread,
+              q0.s * zm * (1 - j * 0.13) * d2, q0.a * sm(0, 0.12, cu) * (1 - sm(0.84, 1, cu)) * (1 - j * 0.19));
+          }
+        }
+        /* 3. マイクに届いた所で、舞台の明かりのようにやわらかく光る */
+        var gl = sm(800, 1750, dt) * (1 - sm(1900, 4000, dt));
+        if (gl > 0.01) {
+          var gx = (ox + W * MIC.x) * d2, gy = (oy + H * MIC.y) * d2, R = W * 0.4 * d2, lg = x2.createRadialGradient(gx, gy, 0, gx, gy, R);
+          lg.addColorStop(0, 'rgba(255,236,190,.85)'); lg.addColorStop(0.35, 'rgba(255,206,120,.34)'); lg.addColorStop(1, 'rgba(255,190,90,0)');
+          x2.globalAlpha = gl * 0.7; x2.fillStyle = lg; x2.fillRect(gx - R, gy - R, R * 2, R * 2);
+        }
+        /* 4. マイクから声の粒。少しずつ生まれて、少しずつ終わる */
+        x2.globalCompositeOperation = 'source-over'; /* 明るい空の上でも声の粒が見えるように */
+        if (tv) for (var i = 0; i < VN; i++) {
+          if (!V[i]) V[i] = mkV(tv + 1500 + i * 62 + rn() * 200);
+          var vp = V[i], vu = (now - vp.t0) / vp.life;
+          if (vu >= 1) { if (dt > 5400) continue; vp = V[i] = mkV(now + rn() * 300); continue; }
+          if (vu < 0) continue;
+          var et = 1 - (1 - vu) * (1 - vu), vd = W * (0.04 * (1 - et) + vp.far * et), vw = Math.sin(vu * 6.283 * vp.fq + vp.ph) * W * vp.wav * et;
+          var va = vp.a * sm(0, 0.12, vu) * (1 - sm(0.6, 1, vu)) * (0.65 + 0.35 * Math.sin(vu * 30 + vp.ph)) * (1 - sm(5600, 9500, dt));
+          if (va < 0.02) continue;
+          dot(ox + W * MIC.x + Math.cos(vp.th) * vd - Math.sin(vp.th) * vw, oy + H * MIC.y + Math.sin(vp.th) * vd * 0.85 + Math.cos(vp.th) * vw, (1.2 + vp.s * 1.3) * zm * (1 - 0.3 * et) * d2, Math.min(1, va * 1.25));
+        }
+        x2.globalCompositeOperation = 'lighter';
+        /* 5. 塔へ流れる粒。出発点は耳からマイクへ、なめらかに移る */
         if (TW && now > TS) {
-          /* 塔に近い方の耳当てから、弧を描いて塔へ。届いた粒は塔の上で小さく光って消える */
-          var e0 = Math.abs(ox + W * EAR[0].x - TW.x) < Math.abs(ox + W * EAR[1].x - TW.x) ? 0 : 1;
-          var sx = ox + W * (voiced ? MIC[0] : EAR[e0]).x, sy = oy + gr2.height * (voiced ? MIC[0] : EAR[e0]).y;
+          var e0 = Math.abs(ox + W * EAR[0].x - TW.x) < Math.abs(ox + W * EAR[1].x - TW.x) ? 0 : 1, m = sm(200, 2600, dt);
+          var sx = ox + W * (EAR[e0].x * (1 - m) + MIC.x * m), sy = oy + H * (EAR[e0].y * (1 - m) + MIC.y * m);
+          var fadeS = 1 - sm(6500, 11200, dt);
           for (var k3 = 0; k3 < SN; k3++) {
             var q = S[k3], v = (now - q.t0) / q.life;
-            if (v >= 1) { q = S[k3] = mkS(now, false); v = -1; }
+            if (v >= 1) { if (dt > 6000) continue; q = S[k3] = mkS(now, false); v = -1; }
             if (v < 0) continue;
-            /* HARU 12/7: 塔は光らせない。粒だけが、耳から塔の足もとへ流れ、塔のまわりを回りながら昇り、空へ消える */
+            /* HARU 12/7: 塔は光らせない。粒だけが、塔の足もとへ流れ、塔のまわりを回りながら昇り、空へ消える */
             var TH = TW.bot - TW.top, bx = TW.x, by = TW.bot - TH * 0.08, xx, yy, dep = 1, F = 0.3;
             if (v < F) {
-              var tt = sm(0, 1, v / F), mx = (sx + bx) / 2, my = voiced && bx > ox + W * 0.45 ? Math.max(sy, by) + gr2.height * (0.22 + 0.3 * q.lift) : Math.min(sy, by) - Math.abs(bx - sx) * 0.22 * q.lift;
-              xx = (1 - tt) * (1 - tt) * sx + 2 * (1 - tt) * tt * mx + tt * tt * (bx + TW.w * 1.5 * Math.sin(q.ph)); yy = (1 - tt) * (1 - tt) * sy + 2 * (1 - tt) * tt * my + tt * tt * by;
+              var ft = sm(0, 1, v / F), mx = (sx + bx) / 2, up = Math.min(sy, by) - Math.abs(bx - sx) * 0.22 * q.lift, down = Math.max(sy, by) + H * (0.22 + 0.3 * q.lift);
+              var my = bx > ox + W * 0.45 ? up * (1 - m) + down * m : up;
+              xx = (1 - ft) * (1 - ft) * sx + 2 * (1 - ft) * ft * mx + ft * ft * (bx + TW.w * 1.5 * Math.sin(q.ph)); yy = (1 - ft) * (1 - ft) * sy + 2 * (1 - ft) * ft * my + ft * ft * by;
             } else {
               var r2 = (v - F) / (1 - F), th2 = q.ph + r2 * 6.283 * q.tn, rr = TW.w * (2.3 - 1.6 * Math.min(1, r2 * 1.2)) + (r2 > 0.8 ? TW.w * (r2 - 0.8) * 14 * (q.ty - 0.5) : 0);
               xx = bx + Math.sin(th2) * rr; yy = by - r2 * (TH * 1.12 + TW.top * 0.6); dep = Math.cos(th2) < 0 ? 0.35 : 1;
             }
-            var tt = v; xx += Math.sin(v * 21 + q.ph * 3) * TW.w * 0.5; yy += Math.cos(v * 17 + q.ph * 2) * TW.w * 0.35;
-            var aa = on * dep * q.a * sm(0, 0.08, v) * (1 - sm(0.82, 1, v)) * (0.55 + 0.45 * Math.sin(v * 60 + q.ph));
+            xx += Math.sin(v * 21 + q.ph * 3) * TW.w * 0.5; yy += Math.cos(v * 17 + q.ph * 2) * TW.w * 0.35;
+            var aa = on * dep * q.a * sm(0, 0.08, v) * (1 - sm(0.82, 1, v)) * (0.55 + 0.45 * Math.sin(v * 60 + q.ph)) * fadeS;
             if (aa < 0.02) continue;
-            var c2 = q.s * (w > 900 ? 1.9 : 1) * (1 - 0.35 * tt) * d2, h2 = c2 * 2.6;
-            x2.globalCompositeOperation = 'lighter'; x2.globalAlpha = aa * 0.4; x2.drawImage(s2, xx * d2 - h2, yy * d2 - h2, h2 * 2, h2 * 2);
-            x2.globalAlpha = aa; x2.drawImage(s2, xx * d2 - c2, yy * d2 - c2, c2 * 2, c2 * 2); x2.drawImage(s2, xx * d2 - c2 * 0.6, yy * d2 - c2 * 0.6, c2 * 1.2, c2 * 1.2);
+            dot(xx, yy, q.s * (w > 900 ? 1.9 : 1) * (1 - 0.35 * v) * d2, aa);
           }
         }
         x2.globalAlpha = 1;
