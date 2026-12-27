@@ -1171,12 +1171,22 @@
   .flow-note { margin: 24px 0 0; max-width: 32em; font-size: 16px; line-height: 1.8; color: var(--ink-soft); }
   .voice .voice-q { margin: 18px 0 6px; padding-top: 16px; border-top: 1px solid var(--line); font-size: var(--text-sm); line-height: 1.7; color: var(--ink-soft); }
 </style>
+<style>
+  /* 2026-12-27 HARU「販売ページからホームに戻れない」: ロゴを押すとホーム + 見える「← ホーム」 + 一番下に「ほかのコースも見る」 */
+  .site-header .home-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 11px; margin: 0 auto 0 10px; border: 2px solid #E2A33D; color: #221D18; font-size: 16px; font-weight: 700; line-height: 1; white-space: nowrap; text-decoration: none; }
+  .more-courses { margin: 0; padding: 30px 20px 34px; text-align: center; background: #FBF9F6; }
+  .more-courses a { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border: 2px solid #E2A33D; background: #FFFFFF; color: #221D18; font-size: 18px; font-weight: 700; text-decoration: none; }
+  .site-header .btn-small { white-space: nowrap; flex-shrink: 0; }
+  @media (max-width: 429px) { .site-header .btn-small { padding: 10px 10px; min-height: 44px; font-size: 15px; } .site-header .brand-word { white-space: nowrap; font-size: 12px; } .site-header span.btn-small { font-size: 13px; } }
+  @media (max-width: 429px) { .site-header .brand { gap: 8px; } .site-header .brand-tag { display: none; } .site-header .home-link { margin-left: 8px; padding: 0 9px; } }
+  @media (max-width: 374px) { .site-header .brand-word { display: none; } }
+</style>
 </head>
 <body>
 
 <header class="site-header">
   <div class="container">
-    <a href="#" class="brand">
+    <a href="/" class="brand" aria-label="Harmony Horizon のホームへ">
       <svg class="brand-mark" viewBox="0 0 200 200" role="img" aria-label="Ear to Voice">
         
         <circle cx="100" cy="100" r="96" fill="#221D18"/>
@@ -1189,6 +1199,7 @@
         <div class="brand-tag">耳から、声へ</div>
       </div>
     </a>
+    <a href="/" class="home-link">←&nbsp;ホーム</a>
     <a href="#price" class="btn btn-gold btn-small">予約する</a>
   </div>
 </header>
@@ -1436,6 +1447,7 @@
   </div>
 </section>
 
+<p class="more-courses"><a href="/#apps">ほかのコースも見る&nbsp;→</a></p>
 <footer>
   <div class="container">
     <div class="foot-tag">Train your ears. Find your voice.</div>
@@ -1508,7 +1520,7 @@
           var p = Q[k], u2 = (now - p.t0) / p.life;
           if (u2 >= 1) { p = Q[k] = mk(now); u2 = 0; }
           if (u2 < 0) continue;
-          var E = EAR[p.e], ang = E.dir + p.th, t = sm(0, 1, u2), dist = W * (p.far * (1 - t) + 0.035 * t);
+          var E = EAR[p.e], ang = E.dir + p.th, t = sm(0, 1, u2), dist = W * (p.far * (1 - t) + 0.11 * t) /* ヘッドホンのすぐ外で消える */;
           var wob = Math.sin(u2 * 6.283 * p.fq + p.ph) * W * p.wav * (1 - t);
           var x = ox + W * E.x + Math.cos(ang) * dist - Math.sin(ang) * wob, y = oy + gr2.height * E.y + Math.sin(ang) * dist * 0.85 + Math.cos(ang) * wob;
           var a = on * p.a * sm(0, 0.18, u2) * (1 - sm(0.86, 1, u2)) * (0.6 + 0.4 * Math.sin(u2 * 40 + p.ph));
@@ -1520,7 +1532,7 @@
         if (TW && now > TS) {
           /* 塔に近い方の耳当てから、弧を描いて塔へ。届いた粒は塔の上で小さく光って消える */
           var e0 = Math.abs(ox + W * EAR[0].x - TW.x) < Math.abs(ox + W * EAR[1].x - TW.x) ? 0 : 1;
-          var sx = ox + W * EAR[e0].x, sy = oy + gr2.height * EAR[e0].y;
+          var sx = ox + W * (EAR[e0].x + (e0 ? 0.11 : -0.11)), sy = oy + gr2.height * EAR[e0].y;
           for (var k3 = 0; k3 < SN; k3++) {
             var q = S[k3], v = (now - q.t0) / q.life;
             if (v >= 1) { q = S[k3] = mkS(now, false); v = -1; }
@@ -1575,7 +1587,7 @@
         if (u >= 1) { q = P[k] = born(now, false); u = 0; }
         var ang = q.ang + q.spin * u * 3.2;
         var ox = cx + Math.cos(ang) * r.width * q.rx, oy = cy + Math.sin(ang) * r.height * q.ry; /* ボタンのまわり */
-        var ex = gg.left - br.left + gg.width * EARS[q.ear][0], ey = gg.top - br.top + gg.height * EARS[q.ear][1]; /* 耳当て */
+        var ex = gg.left - br.left + gg.width * (EARS[q.ear][0] + (q.ear ? 0.11 : -0.11)) /* 耳の穴ではなく、ヘッドホンのすぐ外まで */, ey = gg.top - br.top + gg.height * EARS[q.ear][1]; /* 耳当て */
         var t = smooth(0.42, 0.97, u), mx = (ox + ex) / 2, my = Math.min(oy, ey) - Math.abs(ex - ox) * q.bend * 0.45;
         var x = (1 - t) * (1 - t) * ox + 2 * (1 - t) * t * mx + t * t * ex, y = (1 - t) * (1 - t) * oy + 2 * (1 - t) * t * my + t * t * ey;
         var a = q.a * smooth(0, 0.1, u) * (1 - smooth(0.93, 1, u)) * (0.5 + 0.5 * Math.sin(u * 26 + q.ph + now / 1000 * 3));
