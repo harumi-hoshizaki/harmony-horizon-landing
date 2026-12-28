@@ -68,4 +68,8 @@
 .quiz-plan { display: grid; grid-template-columns: max-content max-content; justify-content: center; column-gap: var(--space-4); row-gap: var(--space-3); margin: var(--space-3) 0; font-size: 22px; line-height: 1.5; text-align: left; color: var(--ink); }
 .quiz-plan dt { font-weight: 900; } .quiz-plan dd { margin: 0; }
 .quiz-signup .btn-primary { width: 100%; }
+/* ★2026-12-27 週1回のお便りの欄。押せる所は56以上、字は上の説明と同じ22 */
+.quiz-news { justify-content: center; min-height: 56px; border-bottom: none; }
+.quiz-news .select-row-ja { flex: 0 1 auto; font-size: 22px; line-height: 1.6; }
+.quiz-news .option-checkbox { width: 26px; height: 26px; margin-top: 0; font-size: 18px; font-weight: 900; line-height: 1; }
 @media (max-width: 359px) { .quiz-signup .quiz-next-lead, .quiz-plan { font-size: 20px; } }

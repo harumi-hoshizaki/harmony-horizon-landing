@@ -301,10 +301,16 @@ function newsletterBlock(score, qs) {
   const nl = DATA.newsletter || {};
     const input = h('input', { class: 'text-input', type: 'email', id: 'quizEmail', name: 'email', autocomplete: 'email', inputmode: 'email', required: 'required' });
   const msg = h('p', { class: 'muted-text', hidden: true });
+  // ★2026-12-27 HARU「はい」: 週1回のお便りの欄。最初は空。チェックした人だけ news=1 を送る(部品は Speak Up の .select-row と .option-checkbox)。
+  const newsRow = h('button', { class: 'select-row quiz-news', type: 'button', 'aria-pressed': 'false', onClick: () => newsRow.setAttribute('aria-pressed', newsRow.getAttribute('aria-pressed') === 'true' ? 'false' : 'true') }, [
+    h('span', { class: 'option-checkbox', 'aria-hidden': 'true', text: '✓' }),
+    h('span', { class: 'select-row-ja', text: '週1回のお便りも受け取る' }),
+  ]);
   const submit = primaryButton('無料で受け取る', onSubmit);
   const form = h('div', { class: 'next-block' }, [
     h('label', { class: 'text-input-label', for: 'quizEmail', text: 'メールアドレス' }),
     input,
+    h('div', {}, [newsRow]),
     submit,
     msg,
   ]);
@@ -332,6 +338,7 @@ function newsletterBlock(score, qs) {
       // 2026-10-08 MailerLite のアカウント終了のため、登録先をサイト(app の /api/quiz-signup/)に替えた。
       // サイトの受け口はフォーム形式(urlencoded)を読むので、FormData をその形に直して送る。
       const payload = new URLSearchParams(fd);
+      if (newsRow.getAttribute('aria-pressed') === 'true') payload.append('news', '1');
       // 登録の結果を、正直に出す(2026-10-07 監査:前は mode:'no-cors' で返事を読めず、
       // 失敗しても必ず「送りました」と出ていた)。受け口の返事 { success } を読む。
       // 返事が読めない(ブラウザが中身を見せない)時だけ、もう一度 no-cors で送り、
@@ -375,7 +382,7 @@ function newsletterBlock(score, qs) {
       h('span', { 'aria-hidden': 'true', text: 'クイズの続き、' }), h('br'), h('span', { class: 'quiz-next-band', 'aria-hidden': 'true', text: 'あと3問！' }),
     ]),
     h('p', { class: 'body-text quiz-next-lead', text: 'お店で急に聞かれても、\nあわてないための3問です。' }),
-    h('p', { class: 'body-text quiz-next-lead', text: '無料で、メールに届きます。\n届くメールは、4通だけです。' }),
+    h('p', { class: 'body-text quiz-next-lead', text: '無料で、メールに届きます。\nクイズのメールは、4通です。' }),
     h('dl', { class: 'quiz-plan' }, (score < TOTAL ? PLAN : [['すぐ', 'クイズのお礼'], ...PLAN.slice(1)]).flatMap(([w, t]) => [h('dt', { text: w }), h('dd', { text: t })])),
     h('p', { class: 'body-text quiz-next-lead', text: '音を聞いて、声に出して、\n答え合わせ。' }),
     form,
