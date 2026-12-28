@@ -1180,6 +1180,29 @@
   @media (max-width: 429px) { .site-header .brand { gap: 8px; } .site-header .brand-tag { display: none; } .site-header .home-link { margin-left: 8px; padding: 0 9px; } }
   @media (max-width: 374px) { .site-header .brand-word { display: none; } }
 </style>
+<style>
+  /* 2026-12-28 HARU「フラップ T のリンクをクリックすると、フラップ T とは書いてないんです、一回も」:
+     一番上に名前。お試しの幕の前の札(app の speakup/flapt/try/、切り込みのある生成り色の札)と同じ形。 */
+  section.hero .eyebrow { margin-bottom: 30px; }
+  section.hero .hero-name {
+    display: flex; align-items: baseline; width: fit-content; max-width: 100%;
+    margin: 0 0 14px; padding: 6px 18px 8px; box-sizing: border-box; transform: rotate(-5deg); transform-origin: left center;
+    background: radial-gradient(circle 7px at 0 50%, transparent 98%, #F3E4C6 100%) left / 51% 100% no-repeat,
+                radial-gradient(circle 7px at 100% 50%, transparent 98%, #F3E4C6 100%) right / 51% 100% no-repeat;
+    color: #221D18; font-weight: 900; line-height: 1.2; white-space: nowrap; filter: drop-shadow(0 10px 10px rgba(5,4,3,.55));
+  }
+  section.hero .hero-name span { font-size: clamp(13px, 3.9vw, 17px); }
+  section.hero .hero-name strong { font-size: clamp(21px, 6.3vw, 28px); font-weight: 900; }
+  @media (max-width: 899px) { section.hero h1 { margin-bottom: 30px; } }
+  @media (min-width: 900px) {
+    .hero__in { padding-block: 40px; min-height: max(78vh, calc(100svh - 76px)); }
+    section.hero .eyebrow { margin-bottom: 46px; }
+    section.hero h1 { margin-bottom: 38px; }
+    section.hero .hero-name { margin-bottom: 20px; padding: 8px 26px 11px; }
+    section.hero .hero-name span { font-size: 22px; }
+    section.hero .hero-name strong { font-size: 36px; }
+  }
+</style>
 </head>
 <body>
 
@@ -1229,6 +1252,7 @@
   <div class="hero__in">
     <div class="container reveal rd1">
       <span class="eyebrow">つながる音シリーズ</span>
+      <p class="hero-name"><span>聞こえる耳トレ</span><strong>「フラップT」</strong></p>
       <h1>知っている単語なのに、<br class="br-narrow"><em class="nw">聞き取れない。</em></h1>
       <p class="lede" style="word-break:keep-all;"><strong style="color:#FFFFFF;">まずは<wbr>目の前の<wbr>1つの音だけ。</strong><br>耳で、何度も聞いて<wbr>練習します。</p>
       <a href="#try" class="btn btn-gold">中身を見る&nbsp;↓</a>
