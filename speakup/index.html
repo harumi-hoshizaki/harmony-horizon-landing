@@ -1133,6 +1133,11 @@
   @media (max-width: 429px) { .site-header .btn-small { padding: 10px 10px; min-height: 44px; font-size: 15px; } .site-header .brand-word { white-space: nowrap; font-size: 12px; } .site-header span.btn-small { font-size: 13px; } }
   @media (max-width: 429px) { .site-header .brand { gap: 8px; } .site-header .brand-tag { display: none; } .site-header .home-link { margin-left: 8px; padding: 0 9px; } }
   @media (max-width: 374px) { .site-header .brand-word { display: none; } }
+
+  /* 2026-12-28 レッスンの場面の写真。枠は .step-shot と同じ形 */
+  .scene-shot { display: block; width: 100%; max-width: 640px; margin: 24px 0; }
+  .scene-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-soft); }
+  .plan-row .scene-shot, .card-list .item .scene-shot { margin: 16px 0 4px; }
 </style>
 </head>
 <body>
@@ -1199,6 +1204,7 @@
   <div class="container">
     <span class="eyebrow">Try It</span>
     <h2>まずは、<wbr>無料の<wbr>聞き取りチェックを<wbr>やってみてください。</h2>
+    <span class="scene-shot"><picture><source srcset="/assets/site/scenes/station-lost.webp" type="image/webp"><img src="/assets/site/scenes/station-lost.jpg" alt="駅前で携帯を手に、困った顔で周りを見る旅行者。後ろには旗を持った自由の女神" width="960" height="540" loading="lazy" decoding="async"></picture></span>
     <p class="lede" style="word-break:auto-phrase;text-wrap:pretty;">実際のコースと同じ練習を、無料でやってみてください。<br>まず、自分なら英語で何て言うか、声に出してみる。<br>次に、ネイティブ並みに自然なAI音声を聞いて、聞こえたまま真似してみる。<br>最後に答えを見ると、「あー！だからそう聞こえたんだ！」って分かります。</p>
     <p class="lede" style="word-break:auto-phrase;text-wrap:pretty;">最初はうまく言えなくても大丈夫。</p>
     <p class="try-guide-note" style="color:var(--ink);"><span class="try-mark">「声に出して」って出たら、<br class="br-phone">本当に声に出してね。</span><br>口に覚えさせるための練習です。<br class="br-phone">言えなくても大丈夫。</p>
@@ -1325,10 +1331,10 @@
     <h2>どんな会話を練習するのか、<wbr>少し紹介しますね。</h2>
     <div class="card-list">
       <div class="item"><span class="dot"></span><p style="word-break:keep-all;"><strong style="color:var(--ink);word-break:keep-all;">困っている人に<wbr>声をかける</strong><br>駅、<wbr>券売機、<wbr>道案内。</p></div>
-      <div class="item"><span class="dot"></span><p style="word-break:keep-all;"><strong style="color:var(--ink);word-break:keep-all;">街で<wbr>外国人に<wbr>話しかける</strong><br>神社、<wbr>観光地、<wbr>記念写真。</p></div>
+      <div class="item"><span class="dot"></span><p style="word-break:keep-all;"><strong style="color:var(--ink);word-break:keep-all;">街で<wbr>外国人に<wbr>話しかける</strong><br>神社、<wbr>観光地、<wbr>記念写真。<span class="scene-shot"><picture><source srcset="/assets/site/scenes/street-pufferfish.webp" type="image/webp"><img src="/assets/site/scenes/street-pufferfish.jpg" alt="にぎやかな通りで、店先の大きなふぐの提灯を見上げる二人" width="960" height="540" loading="lazy" decoding="async"></picture></span></p></div>
       <div class="item"><span class="dot"></span><p style="word-break:auto-phrase;text-wrap:pretty;"><strong style="color:var(--ink);word-break:keep-all;">出身や<wbr>旅行の話</strong><br>どこから来たの？ 日本には何日いるの？</p></div>
       <div class="item"><span class="dot"></span><p style="word-break:keep-all;"><strong style="color:var(--ink);word-break:keep-all;">食べものの話</strong><br>定食屋、<wbr>ラーメン屋。</p></div>
-      <div class="item"><span class="dot"></span><p style="word-break:keep-all;"><strong style="color:var(--ink);word-break:keep-all;">日本と<wbr>アニメの話</strong><br>日本で驚いたこと、<wbr>アニメ。</p></div>
+      <div class="item"><span class="dot"></span><p style="word-break:keep-all;"><strong style="color:var(--ink);word-break:keep-all;">日本と<wbr>アニメの話</strong><br>日本で驚いたこと、<wbr>アニメ。<span class="scene-shot"><picture><source srcset="/assets/site/scenes/anime-shop.webp" type="image/webp"><img src="/assets/site/scenes/anime-shop.jpg" alt="フィギュアの店で、人形を手にうれしそうに話す人" width="1280" height="720" loading="lazy" decoding="async"></picture></span></p></div>
     </div>
     <p class="lede" style="word-break:auto-phrase;text-wrap:pretty;">ひと言話しかけて、終わりじゃありません。<br>相手の返事を聞いて、どう返すか。<br>そこまで練習します。</p>
     </div>
