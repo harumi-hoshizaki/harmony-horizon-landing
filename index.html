@@ -922,7 +922,7 @@
   section.hero .hero__media .hero-lit img { filter: brightness(1.18) saturate(1.15); }
   section.hero.is-lit .hero__media .hero-lit { opacity: 1; }
   section.hero.is-anim .hero__media > picture:not(.hero-lit) img { filter: none; transition: filter 2.6s cubic-bezier(.4,0,.2,1) 1.4s; }
-  section.hero.is-anim .hero-goddess { opacity: 0; transition: opacity 2.2s ease-out 2.6s; }
+  section.hero.is-anim .hero-goddess { opacity: 0; transition: opacity 1s ease-out .2s; } /* 2026-12-31 HARU「女神が出るまでの待ち時間が長い」: 2.2秒かけて2.6秒後 → 1秒かけて0.2秒後 */
   section.hero.is-anim.is-live .hero__media > picture:not(.hero-lit) img { filter: brightness(.32) saturate(.8); }
   section.hero.is-anim.is-live .hero-goddess { opacity: 1; }
 
@@ -1211,6 +1211,56 @@
   }
   @media (min-width: 900px) { section.hero .hero__media::after { background: linear-gradient(90deg, rgba(22,17,12,.88) 0%, rgba(22,17,12,.72) 26%, rgba(22,17,12,.30) 42%, rgba(22,17,12,0) 54%), linear-gradient(180deg, rgba(22,17,12,.12) 0%, rgba(22,17,12,0) 22%); } }
 
+  /* 2026-12-31 3つの札(コースが鍛える力: 聞く・発音・話す)。どのコースも同じ順。新しいコースもこの部品を使う。 */
+  .skills { display: inline-flex; align-items: flex-end; gap: 4px; white-space: nowrap; }
+  .skills i { font-style: normal; font-size: 16px; line-height: 1; font-weight: 700; padding: 5px 4px; border: 1px solid rgba(255,255,255,.28); border-radius: 4px; color: rgba(255,255,255,.45); }
+  .skills i.o { background: #E2A33D; border-color: #E2A33D; color: #000000; }
+  .skills i.m { background: #E2A33D; border-color: #E2A33D; color: #000000; font-size: 23px; font-weight: 900; padding: 6px 5px; }
+  .skills.on-paper i:not(.o):not(.m) { border-color: rgba(34,29,24,.2); color: rgba(34,29,24,.38); }
+  .others .item > .skills, .start > .skills { margin-bottom: 12px; }
+  /* 2026-12-31 一番上の無料クイズ3つ: 同じ形の3枚。 */
+  section.hero .free3 { max-width: 440px; }
+  section.hero .free3-head { margin: 0; color: #FFFFFF; font-size: 24px; font-weight: 900; line-height: 1.3; }
+  section.hero .free3-head b { font-size: 34px; color: #F2BC5B; margin-left: 2px; }
+  section.hero .free3-head span { margin-left: 10px; font-size: 16px; font-weight: 700; color: rgba(255,255,255,.85); }
+  section.hero .quiz-card { position: relative; display: block; margin-top: 8px; padding: 9px 9px 10px; border: 1px solid rgba(226,163,61,.65); border-radius: 10px; background: rgba(31,27,23,.86); color: #FFFFFF; text-decoration: none; }
+  section.hero .quiz-card.is-first { border: 3px solid #E2A33D; padding: 10px 7px 9px; }
+  section.hero .qc-first { position: absolute; right: 8px; top: -13px; transform: rotate(-4deg); background: #FBF9F6; color: #221D18; font-size: 14px; font-weight: 900; line-height: 1; padding: 5px 8px; border-radius: 3px; }
+  section.hero .qc-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  section.hero .qc-name { font-size: 17px; font-weight: 900; white-space: nowrap; }
+  section.hero .qc-who { display: block; margin-top: 7px; font-size: 16px; font-weight: 700; line-height: 1.35; }
+  @media (max-width: 899px) {
+    section.hero { --hero-band: clamp(200px, calc(100svh - 448px), 440px); }
+    /* 2026-12-31 HARU「耳からを声の手前に。タワーが隠れない」: 1行にして、写真の下の端(塔より下)に置く */
+    section.hero .hero__in { padding-top: calc(var(--hero-band) - 62px); padding-bottom: 28px; }
+    section.hero h1 { display: flex; justify-content: center; align-items: center; gap: 18px; white-space: nowrap; width: fit-content; max-width: none; margin: 0 auto 8px; font-size: 30px; }
+    section.hero h1 em { display: block; font-size: 34px; margin: 0; padding: 6px 12px 8px; }
+    section.hero .lede { display: none; }
+    section.hero .free3 { margin: 0 auto; }
+  }
+  @media (min-width: 900px) {
+    section.hero h1 { margin-bottom: 20px; }
+    section.hero h1 { display: flex; align-items: center; gap: 24px; white-space: nowrap; width: fit-content; max-width: none; margin: 14px 0 20px 8px; }
+    section.hero h1 em { display: block; margin: 0; }
+    section.hero .lede { margin-bottom: 16px; }
+    section.hero .hero__in { padding-top: 48px; padding-bottom: 32px; }
+    section.hero .eyebrow { display: none; }
+    section.hero h1 { font-size: 36px; }
+    section.hero h1 em { font-size: 44px; }
+  }
+  @media (max-width: 359px) { section.hero h1 { font-size: 26px; gap: 16px; } section.hero h1 em { font-size: 30px; } section.hero { --hero-band: 176px; } section.hero .quiz-card { margin-top: 6px; } section.hero .free3-key { margin-bottom: 12px; } section.hero .free3-head { font-size: 21px; } section.hero .free3-head b { font-size: 30px; } section.hero .skills { gap: 2px; } section.hero .skills i { font-size: 14px; padding: 4px 2px; } section.hero .skills i.m { font-size: 19px; padding: 5px 2px; } section.hero .qc-name { font-size: 14px; } section.hero .qc-who { font-size: 14px; } }
+  @media (max-width: 899px) { section.hero { --hero-band: clamp(200px, calc(100svh - 416px), 440px); } }
+  @media (max-width: 359px) { section.hero { --hero-band: 184px; } }
+  @media (min-width: 900px) { section.hero .hero__in { padding-top: 72px; } section.hero .free3 { margin-top: 8px; } }
+  section.hero .qc-first { z-index: 2; }
+  section.hero .free3-head { margin-bottom: 10px; }
+  /* 2026-12-31 HARU「声へのボックスの右側に無駄な余白」: 全角の「。」の右の空きを詰めて、左右を同じに */
+  section.hero h1 em .maru { display: inline-block; width: .42em; white-space: nowrap; }
+  section.hero h1 em { padding-left: .42em; padding-right: .42em; }
+  /* 2026-12-31 HARU「耳から声へをもっと小さく」: 携帯で約13%小さく */
+  @media (max-width: 899px) { section.hero h1 { font-size: 26px; gap: 16px; } section.hero h1 em { font-size: 30px; padding-top: 5px; padding-bottom: 7px; } section.hero .hero__in { padding-top: calc(var(--hero-band) - 54px); } }
+  @media (max-width: 359px) { section.hero h1 { font-size: 23px; gap: 14px; } section.hero h1 em { font-size: 26px; } }
+
   /* まずはこれ: 最後の帯と同じ夜の色 + 一番上と同じ電球の看板 */
   .start { position: relative; background: #FFFFFF; color: var(--ink); border: 3px solid #E2A33D; border-radius: 18px; padding: 40px 20px 26px; max-width: 740px; margin: 36px 0 0; box-shadow: var(--shadow-card); }
   .start .sign-bulb { position: relative; display: block; width: fit-content; margin: 0 0 36px 8px; transform: rotate(-4deg); background: #E2A33D; color: #221D18; font-size: 30px; font-weight: 900; line-height: 1; padding: 11px 18px 13px; box-shadow: 0 8px 16px -8px rgba(34,29,24,.35); }
@@ -1339,6 +1389,62 @@
   .foot-copy, .shelf .price-card .label, .voice figcaption span { font-size: 16px; }
   .foot-copy a { display: inline-flex; align-items: center; min-height: 44px; }
   .shelf .price-card .label { letter-spacing: .06em; }
+  /* 2026-12-31 HARU「名刺のように簡潔に」 */
+  .card-courses { background: var(--navy-deep); padding: 28px 0 32px; }
+  .card-courses h2 { margin: 0 0 4px; color: #FAF6EC; font-size: 24px; }
+  .card-courses h2 small { margin-left: 10px; font-size: 16px; font-weight: 700; color: rgba(255,255,255,.8); }
+  .card-courses .clist { max-width: 620px; display: flex; flex-direction: column; gap: 8px; }
+  .card-courses .crow { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; padding: 8px 14px; border: 1px solid rgba(226,163,61,.65); border-radius: 10px; color: #FFFFFF; text-decoration: none; font-size: 16px; }
+  .card-courses .crow b { font-weight: 800; line-height: 1.35; }
+  .card-courses .crow small { display: block; font-size: 14px; font-weight: 500; color: rgba(255,255,255,.8); }
+  .card-courses .crow span { font-weight: 700; white-space: nowrap; }
+  .card-courses .crow.is-gold { background: #E2A33D; border-color: #E2A33D; color: #000000; border-radius: 0 0 10px 10px; }
+  .card-courses .lie-row .lie { display: block; max-width: 200px; margin: 0 auto -2px; }
+  .card-about { position: relative; overflow: hidden; background: var(--cream-soft); padding: 32px 0 36px; }
+  .card-about .card-col { max-width: 620px; }
+  .card-about .haru-voices-cap { margin: 0 0 12px; font-weight: 700; }
+  .card-about .voice { margin: 0 0 32px; }
+  .card-about h2 { font-size: 22px; margin: 0; }
+  .card-about .bio { margin: 16px 0 20px; }
+  .card-about .peek-wrap { position: relative; }
+  .card-about .peek-wrap .peek-r { right: calc(50% - 50vw); top: -70px; width: 44px; }
+  @media (min-width: 900px) { .card-about .peek-wrap .peek-r { width: 90px; top: -120px; } }
+  .faq-fold > summary { display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid rgba(34,29,24,.25); background: #FFFFFF; font-size: 16px; font-weight: 700; cursor: pointer; list-style: none; }
+  .faq-fold > summary::-webkit-details-marker { display: none; }
+  .faq-fold[open] > summary { margin-bottom: 12px; }
+  @media (min-width: 900px) { .card-courses .container, .card-about .container { display: flex; flex-direction: column; align-items: center; } .card-courses h2, .card-courses .clist, .card-about .card-col { width: 100%; max-width: 620px; } }
+
+  /* 2026-12-31 HARU「どれを選びたいか分かりやすいですか？」「見出しもどれが苦手ですか？」: 悩みの一文を先に大きく、札と講座名は下。 */
+  section.hero .free3-head { font-size: 26px; margin-bottom: 8px; }
+  section.hero .free3-head .free3-sub { display: block; margin: 2px 0 6px; font-size: 14px; font-weight: 700; color: rgba(255,255,255,.85); }
+  section.hero .quiz-card { padding-top: 8px; padding-bottom: 8px; }
+  section.hero .qc-who { margin: 0 0 6px; font-size: 18px; font-weight: 900; line-height: 1.35; word-break: keep-all; }
+  section.hero .qc-top .skills i { font-size: 14px; padding: 4px 3px; }
+  section.hero .qc-top .skills i.m { font-size: 17px; padding: 4px 4px; }
+  section.hero .qc-name { font-size: 16px; }
+  section.hero .qc-first { top: -16px; }
+  @media (max-width: 359px) { section.hero .free3-head { font-size: 23px; } section.hero .qc-who { font-size: 16px; } section.hero .qc-top .skills i { font-size: 13px; padding: 3px 2px; } section.hero .qc-top .skills i.m { font-size: 16px; padding: 3px 2px; } section.hero .qc-name { font-size: 14px; } }
+  .card-courses .crow { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; row-gap: 6px; padding: 12px 14px; }
+  .card-courses .crow .cprice { align-self: start; }
+  .card-courses .crow .cdesc { grid-column: 1 / -1; font-weight: 600; white-space: normal; line-height: 1.45; word-break: keep-all; }
+  .card-courses .crow .skills { grid-column: 1 / -1; justify-self: start; white-space: nowrap; }
+  .card-courses .crow .skills i { font-size: 13px; padding: 4px 4px; font-weight: 700; }
+  .card-courses .crow.is-gold .skills i { border-color: rgba(0,0,0,.35); color: rgba(0,0,0,.5); }
+  .card-courses .crow.is-gold .skills i.o, .card-courses .crow.is-gold .skills i.m { background: #1F1B17; border-color: #1F1B17; color: #F6C66E; }
+  section.hero .free3-head .nw { margin: 0; font-size: inherit; font-weight: inherit; color: inherit; }
+  @media (max-width: 359px) { section.hero .quiz-card.is-first { margin-top: 16px; } }
+  .card-about .bio { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+  .card-about .bio figure { width: 132px; margin: 0; }
+  .card-about .bio p { margin: 0; max-width: 22em; line-height: 1.9; }
+  section.hero .lede { display: none; } /* 「どれが苦手ですか？」と3枚の一文が同じことを言うので、重ねない */
+  .card-about .bio img { width: 132px; height: 165px; }
+  .card-courses .crow { padding: 10px 14px; row-gap: 4px; }
+  .card-about .bio { gap: 10px; }
+  .card-about .bio figure { width: 112px; }
+  .card-about .bio img { width: 112px; height: 112px; border-radius: 50%; object-position: 50% 25%; }
+  /* 2026-12-31 HARU「迷ったらこれから、が下の文字を隠していますか？」: 札と一文の間をあける */
+  section.hero .quiz-card.is-first { padding-top: 21px; }
+  @media (max-width: 359px) { section.hero .quiz-card.is-first { margin-top: 22px; } section.hero { --hero-band: 168px; } }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.harmonyhorizon.space/#website","url":"https://www.harmonyhorizon.space/","name":"Harmony Horizon","inLanguage":"ja","publisher":{"@id":"https://www.harmonyhorizon.space/#org"}},{"@type":"Organization","@id":"https://www.harmonyhorizon.space/#org","name":"Harmony Horizon","url":"https://www.harmonyhorizon.space/","email":"haru@harmonyhorizon.space","founder":{"@id":"https://www.harmonyhorizon.space/#haru"},"sameAs":["https://www.instagram.com/harmony_horizon_by_hh/","https://www.youtube.com/@HaruHoshizaki"]},{"@type":"Person","@id":"https://www.harmonyhorizon.space/#haru","name":"HARU","jobTitle":"英語コーチ","worksFor":{"@id":"https://www.harmonyhorizon.space/#org"},"homeLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Montréal","addressRegion":"QC","addressCountry":"CA"}},"knowsLanguage":["ja","en","fr"]}]}</script>
 </head>
@@ -1361,7 +1467,7 @@
     </a>
     <div class="hdr-r">
       <nav class="hdr-nav" aria-label="主要ナビゲーション"><a href="#apps">コース</a><a href="#about">HARUについて</a><a href="/contact.html">お問い合わせ</a></nav>
-      <a href="#apps" class="btn btn-gold btn-small">コースを見る</a>
+      <a href="#apps" class="btn btn-outline btn-small">コースを見る</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="メニュー"><i></i><i></i><i></i></button>
     </div>
   </div>
@@ -1383,7 +1489,7 @@
     </picture>
     <canvas class="hero-magic" aria-hidden="true"></canvas>
     <div class="hero-goddess" aria-hidden="true">
-      <img class="g-hear" src="/assets/site/flapt/goddess-headphones.webp" alt="" width="584" height="700" decoding="async">
+      <img class="g-hear" src="/assets/site/flapt/goddess-headphones.webp" alt="" width="584" height="700" fetchpriority="high" decoding="async">
       <img class="g-mic" src="/assets/site/speakup/goddess-mic.webp" alt="" width="530" height="673" decoding="async">
     </div>
     <canvas class="hero-dust" aria-hidden="true"></canvas>
@@ -1391,85 +1497,55 @@
   <div class="hero__in">
     <div class="container reveal rd1">
       <span class="eyebrow">EAR TO VOICE</span>
-      <h1>耳から、<br class="br-narrow"><em class="nw">声へ。</em></h1>
+      <h1>耳から、<br class="br-narrow"><em class="nw">声へ<span class="maru">。</span></em></h1>
       <p class="lede kw"><strong style="color:#FFFFFF;">聞き取れない。<wbr>口から<wbr>出てこない。</strong></p>
-      <a href="/flapt/?src=home#try" class="btn btn-gold">無料の6つの文へ&nbsp;→</a>
-      <p class="hero-note kw">6つの文、ぜんぶ無料。<br>登録もいりません。</p>
-    </div>
-  </div>
-</section>
-
-<section id="apps" class="sec-warm apps-night">
-  <div class="container">
-    <div class="lead-row">
-    <div class="night-bg" aria-hidden="true"></div>
-    <div class="head">
-      <span class="eyebrow">Courses</span>
-      <h2><span class="nw">コースは、</span><wbr><span class="nw">ここから</span><wbr><span class="nw">選べます。</span></h2>
-    </div>
-    <div class="start">
-      <p class="sign-bulb">まずはこれ</p>
-      <h3 class="kw">聞こえる耳トレ<wbr>【フラップT】</h3>
-      <p class="for kw">知っている<wbr>単語なのに、<wbr>聞き取れない方へ。</p>
-      <p class="gain kw">water の t が<wbr>「ら」のように<wbr>聞こえる<wbr><span class="nw">「フラップT」を、</span><wbr>聞こえる耳と、<wbr>言える口に<wbr>するコースです。</p>
-      <p class="num"><span>1</span><b class="kw">まず、<wbr>無料で試す。<wbr>登録もいりません。</b></p>
-      <div class="lie-btn">
-      <img class="lie" src="/assets/email/day9-goddess-recline.png" alt="" aria-hidden="true" width="720" height="207" decoding="async">
-      <a class="btn btn-gold" href="/flapt/?src=home#try">無料の6つの文へ&nbsp;→</a>
-      </div>
-      <div class="second">
-        <p class="num"><span>2</span><b class="kw">気に入ったら、<wbr>コースへ。</b></p>
-        <p style="margin:0;"><span class="price">¥980</span><span class="once">1回払い</span></p>
-        <a class="btn" href="/flapt/?src=home">コースの中身を見る&nbsp;→</a>
-      </div>
-    </div>
-    <div class="dusk-bg" aria-hidden="true"></div>
-      <div class="voice-slot">
-        <p class="haru-voices-cap kw" style="margin:8px 0 16px;">Speak Up（20日間のコース）を<wbr>受けた方の声</p>
-        <figure class="voice"><span class="voice-mark" aria-hidden="true">“</span><blockquote class="kw">まさか<strong>こんなにも<wbr>音が<wbr>変化しているなんて。</strong><br>これは<wbr>習いませんでしたね。</blockquote>
-          <p class="voice-q kw">「どんな方が、<wbr>このコースやった方が<wbr>いいと<wbr>思いますか？」<wbr>と聞くと</p><blockquote class="kw"><strong>特にリスニングが<wbr>苦手な人ですかね。</strong></blockquote><figcaption>やまけん<span>Speak Up 20日間を終えて</span></figcaption></figure>
-        <figure class="voice"><span class="voice-mark" aria-hidden="true">“</span><details class="full"><summary><span class="key"><strong>音のルールを文字に起こして、こう言ってるんだよって示してくれているのが、目からウロコでした</strong></span><span class="open-l">全文を読む</span><span class="close-l">閉じる</span></summary><blockquote>発音はなかなか独学で取得する事が難しいと感じています。<span class="voice-cut">（中略）</span><strong>音のルールを文字に起こして、こう言ってるんだよって示してくれているのが、目からウロコでした</strong><span class="voice-cut">（中略）</span>自分勝手な思い込みの音がどんどん訂正されて、聞き取れるが増えていく実感たくさんありました</blockquote></details><figcaption>やまちゃん<span>Speak Up 20日間を終えて</span></figcaption></figure>
-        <figure class="voice"><span class="voice-mark" aria-hidden="true">“</span><details class="full"><summary><span class="key"><strong><span class="nw">最初の一言が出た！</span><br>それが<wbr>一番<wbr>嬉しかった<wbr>事です。</strong></span><span class="open-l">全文を読む</span><span class="close-l">閉じる</span></summary><blockquote style="word-break:keep-all;overflow-wrap:anywhere;">いつものジムでのこと。<br>受付で、<wbr>外国人の方と<wbr>スタッフの方が、<wbr>言葉が通じずに<wbr>困っていました。<br>周りには<wbr>知り合いもいて、<wbr>普段なら<wbr>絶対に<wbr>声をかけない<wbr>場面です。<br>でもその時、<wbr>耳元で<wbr>ハル先生の声が<wbr>聞こえて、<wbr>思い切って<wbr>英語で<wbr>声をかけました。<br><strong><span class="nw">最初の一言が出た！</span><br>それが<wbr>一番<wbr>嬉しかった<wbr>事です。</strong></blockquote></details><figcaption>E.I.さん<span>ご本人のコメントを、短くまとめました。</span></figcaption></figure>
-      </div>
-    </div>
-    <h3 class="group-h">ほかのコース</h3>
-    <div class="others">
-      <div class="item">
-        <h4 class="kw">Speak Up<wbr>（20日間）</h4>
-        <p class="for kw">話しかけたいのに、<wbr>何て言えば<wbr>いいか<wbr>分からない方へ。</p>
-        <p class="gain kw">自分から、<wbr>声をかけられる<wbr>自分に。</p>
-        <div class="foot"><span class="money"><b>¥3,980</b><span>1回払い</span></span><a class="btn btn-outline" href="/speakup/">中身を見る&nbsp;→</a></div>
-      </div>
-      <div class="item">
-        <h4 class="kw">飲食店英会話コース</h4>
-        <p class="for kw">店員さんの<wbr>英語が、<wbr>速くて<wbr>聞き取れない方へ。</p>
-        <p class="gain kw">「え？今なんて？」を<wbr>減らします。</p>
-        <div class="foot"><span class="money"><b>¥3,980</b><span>1回払い</span></span><a class="btn btn-outline" href="/eatout/">中身を見る&nbsp;→</a></div>
-      </div>
-    </div>
-    <h3 class="group-h">予約販売</h3>
-    <div class="others">
-      <div class="item">
-        <h4 class="kw">【消えるT】<wbr><span class="nw">1月25日お届け</span></h4>
-        <p class="for kw">It was の t が<wbr>聞こえない方へ。</p>
-        <p class="gain kw">消えるTを、<wbr>聞こえる耳と<wbr>言える口に。</p>
-        <div class="foot"><span class="money"><b>¥980</b><span>1回払い</span></span><a class="btn btn-outline" href="/kieru/">予約のページへ&nbsp;→</a></div>
-      </div>
-      <div class="item">
-        <h4 class="kw">【母音ドッキング】<wbr><span class="nw">2月5日お届け</span></h4>
-        <p class="for kw">made it が、<wbr>1つの単語に<wbr>聞こえて<wbr>分からない方へ。</p>
-        <p class="gain kw">母音ドッキングを、<wbr>聞こえる耳と<wbr>言える口に。</p>
-        <div class="foot"><span class="money"><b>¥1,980</b><span>1回払い</span></span><a class="btn btn-outline" href="/vowel/">予約のページへ&nbsp;→</a></div>
+      <!-- 2026-12-31 HARU「クイズが3つあるって見えない」「何を重点的に訓練しているのかわからない」: 同じ形の3枚。札はいつも同じ順(聞く・発音・話す)で、鍛える力が黄色、重点は大きい。 -->
+      <div class="free3">
+        <p class="free3-head">どれが<span class="nw">苦手ですか？</span><span class="free3-sub">無料クイズ3つ・登録なし</span></p>
+        <a class="quiz-card is-first" href="https://app.harmonyhorizon.space/speakup/flapt/try/?src=home">
+          <span class="qc-first">迷ったらこれから</span>
+          <span class="qc-who">知っている単語なのに、<wbr>聞き取れない</span>
+          <span class="qc-top"><span class="skills" role="img" aria-label="重点は聞く。ほかに鍛える力は発音。"><i class="m">聞く</i><i class="o">発音</i><i>話す</i></span><b class="qc-name">フラップT&nbsp;→</b></span>
+        </a>
+        <a class="quiz-card" href="https://app.harmonyhorizon.space/speakup/day9/?src=home">
+          <span class="qc-who">話しかけたいのに、<wbr>言葉が出ない</span>
+          <span class="qc-top"><span class="skills" role="img" aria-label="重点は話す。ほかに鍛える力は聞く・発音。"><i class="o">聞く</i><i class="o">発音</i><i class="m">話す</i></span><b class="qc-name">Speak Up&nbsp;→</b></span>
+        </a>
+        <a class="quiz-card" href="https://app.harmonyhorizon.space/eatout-course/try/?src=home">
+          <span class="qc-who">お店で聞かれて、<wbr>固まってしまう</span>
+          <span class="qc-top"><span class="skills" role="img" aria-label="重点は聞く・発音・話す。"><i class="m">聞く</i><i class="m">発音</i><i class="m">話す</i></span><b class="qc-name">飲食店&nbsp;→</b></span>
+        </a>
       </div>
     </div>
   </div>
 </section>
 
-<section id="about" class="sec-pad">
+<!-- 2026-12-31 HARU「ホームページは名刺。長いと誰も寄らない。簡潔に」: コースは1行ずつ(くわしくは各販売ページ)、声は1人、HARU は短く、質問はたたむ。 -->
+<section id="apps" class="card-courses">
   <div class="container">
-    <div style="max-width:740px;">
-    <span class="eyebrow">HARU について</span>
-    <h2><span class="nw">フランスに1年、</span><wbr><span class="nw">カナダに25年以上。</span></h2>
+    <h2>コース<small>どれも1回払い</small></h2>
+    <div class="clist">
+      <div class="lie-row">
+        <img class="lie" src="/assets/email/day9-goddess-recline.png" alt="" aria-hidden="true" width="720" height="207" decoding="async">
+        <a class="crow is-gold" href="/flapt/?src=home"><b>聞こえる耳トレ<wbr><span class="nw">【フラップT】</span></b><span class="cprice">¥980&nbsp;→</span><span class="cdesc">water の t が「ら」に<wbr>聞こえる音</span><span class="skills" role="img" aria-label="重点は聞く。ほかに鍛える力は発音。"><i class="m">聞く</i><i class="o">発音</i><i>話す</i></span></a>
+      </div>
+      <a class="crow" href="/speakup/"><b>Speak Up（20日間）</b><span class="cprice">¥3,980&nbsp;→</span><span class="cdesc">自分から<wbr>声をかける練習</span><span class="skills" role="img" aria-label="重点は話す。ほかに鍛える力は聞く・発音。"><i class="o">聞く</i><i class="o">発音</i><i class="m">話す</i></span></a>
+      <a class="crow" href="/eatout/"><b>飲食店英会話コース</b><span class="cprice">¥3,980&nbsp;→</span><span class="cdesc">注文から会計まで、<wbr>聞いて答える</span><span class="skills" role="img" aria-label="重点は聞く・発音・話す。"><i class="m">聞く</i><i class="m">発音</i><i class="m">話す</i></span></a>
+      <a class="crow" href="/kieru/"><b>【消えるT】<small>予約・1月25日お届け</small></b><span class="cprice">¥980&nbsp;→</span><span class="cdesc">It was の t が<wbr>聞こえにくくなる音</span><span class="skills" role="img" aria-label="重点は聞く。ほかに鍛える力は発音。"><i class="m">聞く</i><i class="o">発音</i><i>話す</i></span></a>
+      <a class="crow" href="/vowel/"><b>【母音ドッキング】<small>予約・2月5日お届け</small></b><span class="cprice">¥1,980&nbsp;→</span><span class="cdesc">made it が<wbr>1語に聞こえる音</span><span class="skills" role="img" aria-label="重点は聞く。ほかに鍛える力は発音。"><i class="m">聞く</i><i class="o">発音</i><i>話す</i></span></a>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="card-about">
+  <div class="container">
+    <div class="card-col">
+    <p class="haru-voices-cap kw">Speak Up を<wbr>受けた方の声</p>
+    <figure class="voice"><span class="voice-mark" aria-hidden="true">“</span><details class="full"><summary><span class="key"><strong><span class="nw">最初の一言が出た！</span><br>それが<wbr>一番<wbr>嬉しかった<wbr>事です。</strong></span><span class="open-l">全文を読む</span><span class="close-l">閉じる</span></summary><blockquote style="word-break:keep-all;overflow-wrap:anywhere;">いつものジムでのこと。<br>受付で、<wbr>外国人の方と<wbr>スタッフの方が、<wbr>言葉が通じずに<wbr>困っていました。<br>周りには<wbr>知り合いもいて、<wbr>普段なら<wbr>絶対に<wbr>声をかけない<wbr>場面です。<br>でもその時、<wbr>耳元で<wbr>ハル先生の声が<wbr>聞こえて、<wbr>思い切って<wbr>英語で<wbr>声をかけました。<br><strong><span class="nw">最初の一言が出た！</span><br>それが<wbr>一番<wbr>嬉しかった<wbr>事です。</strong></blockquote></details><figcaption>E.I.さん<span>ご本人のコメントを、短くまとめました。</span></figcaption></figure>
+    <div class="peek-wrap">
+      <img class="peek-r" src="/assets/site/flapt/goddess-good-peek.webp" alt="" aria-hidden="true" width="364" height="900" loading="lazy" decoding="async">
+      <h2><span class="nw">フランスに1年、</span><wbr><span class="nw">カナダに25年以上。</span></h2>
+    </div>
     <div class="bio">
       <figure>
         <picture>
@@ -1477,37 +1553,15 @@
           <img src="/assets/site/haru.jpg" alt="HARU" width="560" height="700" loading="lazy" decoding="async">
         </picture>
       </figure>
-      <p class="kw">聞き取れるように<wbr>なりたいし、<wbr>話せるように<wbr>なりたい。<wbr>そうなれる。<wbr>私はそう<wbr>思っています。</p>
+      <p><span class="nw">聞き取れるようになりたいし、</span><br><span class="nw">話せるようになりたい。</span><br><span class="nw">そうなれる。</span><span class="nw">私はそう思っています。</span></p>
     </div>
-    <ul class="how">
-      <li><span>Listen</span><b class="kw">本物の音を、<wbr>聞き取る耳をつくる</b></li>
-      <li><span>Speak</span><b class="kw">発音とリズムを、<wbr>身体で覚える</b></li>
-      <li><span>Connect</span><b class="kw">小さな成功が、<wbr>自信になる</b></li>
-    </ul>
-    </div>
-  </div>
-</section>
-
-<section id="questions" class="sec-warm sec-pad">
-  <img class="peek-r" src="/assets/site/flapt/goddess-good-peek.webp" alt="" aria-hidden="true" width="364" height="900" loading="lazy" decoding="async">
-  <div class="container">
-    <div style="max-width:740px;">
-      <span class="eyebrow">よくある質問</span>
-      <h2>始める前に。</h2>
+    <details class="faq-fold" id="questions"><summary>よくある質問</summary>
       <div class="faq-list">
       <details class="faq-item"><summary><span class="kw">英語に<wbr>自信がなくても<wbr>大丈夫ですか。</span><span class="sign" aria-hidden="true">+</span></summary><div class="a">完璧な英語は必要ありません。</div></details>
       <details class="faq-item"><summary><span class="kw">問い合わせは<wbr>日本語でも<wbr>いいですか。</span><span class="sign" aria-hidden="true">+</span></summary><div class="a">英語でも日本語でも、どちらでも構いません。</div></details>
       </div>
+    </details>
     </div>
-  </div>
-</section>
-
-<section id="closing" class="cta-band on-dark has-goddess">
-  <img class="cta-goddess" src="/assets/site/flapt/goddess-headphones.webp" alt="" width="584" height="700" loading="lazy" decoding="async">
-  <div class="container">
-    <span class="eyebrow">One Step Forward</span>
-    <h2>「できない」を「できる」に<br>一歩を踏み出そう。</h2>
-    <a href="/flapt/?src=home#try" class="btn btn-gold">無料の6つの文へ&nbsp;→</a>
   </div>
 </section>
 </main>
@@ -1551,14 +1605,14 @@
       var MIC = [{ x: 0.262, y: 0.383, dir: Math.PI + 0.1 }, { x: 0.262, y: 0.383, dir: Math.PI + 0.85 }], voiced = false;
       var tm = 0; /* 変身が始まった時刻。2.3秒後、光がいちばん強い時に入れ替える */
       var toVoice = function () { tm = performance.now(); hero.classList.add('is-magic'); setTimeout(function () { hero.classList.add('is-voice'); }, 2300); };
-      setTimeout(toVoice, 5400);
+      setTimeout(toVoice, 3000);
       if (!hc) return;
       var x2 = hc.getContext('2d'), s2 = document.createElement('canvas'); s2.width = s2.height = 32;
       var q2 = s2.getContext('2d'), g2 = q2.createRadialGradient(16, 16, 0, 16, 16, 16);
       g2.addColorStop(0, 'rgba(255,250,228,1)'); g2.addColorStop(0.25, 'rgba(255,220,140,.9)'); g2.addColorStop(0.6, 'rgba(226,163,61,.3)'); g2.addColorStop(1, 'rgba(226,163,61,0)');
       q2.fillStyle = g2; q2.fillRect(0, 0, 32, 32);
       var sd = 71, rn = function () { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
-      var d2 = Math.min(window.devicePixelRatio || 1, 1.75), live = true, T0 = performance.now() + 2600; /* 2026-12-20 HARU「女神が浮かんでから Fairy Dust が見えるまで時間がかかりすぎ」: 4.3秒 → 女神が出始める 2.6秒から。最初から途中まで飛んでいる粒を出す */
+      var d2 = Math.min(window.devicePixelRatio || 1, 1.75), live = true, T0 = performance.now() + 300; /* 2026-12-20 HARU「女神が浮かんでから Fairy Dust が見えるまで時間がかかりすぎ」: 4.3秒 → 女神が出始める 2.6秒から。最初から途中まで飛んでいる粒を出す */
       /* 耳当ての真ん中(絵の幅・高さに対する割合)と、外側の向き(左の耳 = 左、右の耳 = 右) */
       var EAR = [{ x: 0.335, y: 0.345, dir: Math.PI }, { x: 0.672, y: 0.335, dir: 0 }];
       /* 塔: 写真の中の場所(元の写真に対する割合。携帯用の切り出しとパソコン用で違う)→ 画面の中の場所に直す */
@@ -1680,7 +1734,7 @@
     })();
     /* 2026-12-07 HARU「980円のまわりを Fairy Dust がキラキラ照り、その粒がヘッドホンの両側の耳に吸いこまれていく」:
        粒は「¥980ではじめる」のボタンのまわりで生まれて光り、そのあと曲線を描いて、左右どちらかの耳当てへ入って消える(耳から入る = INPUT)。 */
-    var g = document.querySelector('.cta-goddess'), band = document.querySelector('.cta-band.has-goddess'), btn = band && band.querySelector('.btn');
+    var g = document.querySelector('.cta-goddess'), band = document.querySelector('.cta-band.has-goddess'), btn = band && band.querySelector('h2'); /* 2026-12-31 帯のボタンをなくしたので、粒は見出しから耳へ */
     if (!g || !band || !btn || reduced || !('IntersectionObserver' in window)) return;
     var cv = document.createElement('canvas'); cv.className = 'cta-dust is-front'; cv.setAttribute('aria-hidden', 'true');
     cv.style.cssText = 'left:0;top:0;width:100%;height:100%'; band.insertBefore(cv, g.nextSibling);
