@@ -1445,6 +1445,23 @@
   /* 2026-12-31 HARU「迷ったらこれから、が下の文字を隠していますか？」: 札と一文の間をあける */
   section.hero .quiz-card.is-first { padding-top: 21px; }
   @media (max-width: 359px) { section.hero .quiz-card.is-first { margin-top: 22px; } section.hero { --hero-band: 168px; } }
+
+  /* 2026-12-31 発音チェックの見せ場(HARU「ここが目玉」)。長くしない */
+  .card-say { background: var(--cream-soft); padding: 26px 0 28px; text-align: center; }
+  .card-say .say-col { max-width: 760px; margin: 0 auto; }
+  .card-say .say-h { margin: 0; font-size: 24px; line-height: 1.4; }
+  .card-say .say-band { display: inline-block; background: #E2A33D; color: #000000; font-weight: 900; padding: 8px 14px; transform: rotate(-3deg); box-shadow: 0 12px 20px -12px rgba(34,29,24,.6); }
+  .card-say .say-who { margin: 14px 0 12px; font-size: 18px; font-weight: 800; color: var(--ink); line-height: 1.5; }
+  .card-say figure { margin: 0; }
+  .card-say .say-shot img { display: block; width: 100%; max-width: 270px; height: auto; margin: 0 auto; border-radius: 14px; border: 1px solid rgba(34,29,24,.14); background: #FDFBF9; box-shadow: 0 18px 28px -20px rgba(34,29,24,.55); }
+  .card-say .say-more { margin: 14px 0 8px; font-size: 16px; font-weight: 800; line-height: 1.7; color: var(--ink); }
+  .card-say .say-wave { display: block; box-sizing: border-box; width: 100%; max-width: 270px; height: auto; margin: 0 auto; padding: 6px; background: #FDFBF9; border: 1px solid rgba(34,29,24,.14); border-radius: 14px; }
+  .card-say .say-note { margin: 8px 0 14px; font-size: 16px; line-height: 1.7; color: var(--ink-soft); }
+  .card-say .say-try { display: flex; justify-content: center; gap: 8px; margin: 0; }
+  .card-say .say-try .btn { min-height: 48px; font-size: 16px; margin: 0; padding-left: 12px; padding-right: 12px; white-space: nowrap; width: auto; }
+  @media (max-width: 359px) { .card-say .say-h { font-size: 21px; } .card-say .say-try { flex-direction: column; align-items: center; } }
+  @media (max-width: 359px) { section.hero .quiz-card { padding-left: 6px; padding-right: 6px; } section.hero .qc-top { gap: 4px; } section.hero .qc-top .skills { gap: 2px; } section.hero .qc-name { letter-spacing: -.04em; } }
+  @media (min-width: 900px) { .card-say .say-grid { display: grid; grid-template-columns: 320px 320px; justify-content: center; align-items: center; gap: 48px; } .card-say .say-more { margin-top: 0; } }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.harmonyhorizon.space/#website","url":"https://www.harmonyhorizon.space/","name":"Harmony Horizon","inLanguage":"ja","publisher":{"@id":"https://www.harmonyhorizon.space/#org"}},{"@type":"Organization","@id":"https://www.harmonyhorizon.space/#org","name":"Harmony Horizon","url":"https://www.harmonyhorizon.space/","email":"haru@harmonyhorizon.space","founder":{"@id":"https://www.harmonyhorizon.space/#haru"},"sameAs":["https://www.instagram.com/harmony_horizon_by_hh/","https://www.youtube.com/@HaruHoshizaki"]},{"@type":"Person","@id":"https://www.harmonyhorizon.space/#haru","name":"HARU","jobTitle":"英語コーチ","worksFor":{"@id":"https://www.harmonyhorizon.space/#org"},"homeLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Montréal","addressRegion":"QC","addressCountry":"CA"}},"knowsLanguage":["ja","en","fr"]}]}</script>
 </head>
@@ -1505,7 +1522,7 @@
         <a class="quiz-card is-first" href="https://app.harmonyhorizon.space/speakup/flapt/try/?src=home">
           <span class="qc-first">迷ったらこれから</span>
           <span class="qc-who">知っている単語なのに、<wbr>聞き取れない</span>
-          <span class="qc-top"><span class="skills" role="img" aria-label="重点は聞く。ほかに鍛える力は発音。"><i class="m">聞く</i><i class="o">発音</i><i>話す</i></span><b class="qc-name">フラップT&nbsp;→</b></span>
+          <span class="qc-top"><span class="skills" role="img" aria-label="重点は聞く。ほかに鍛える力は発音（発音チェックあり）。"><i class="m">聞く</i><i class="o">発音チェック</i><i>話す</i></span><b class="qc-name"><span class="nw">Flap T耳トレ&nbsp;→</span></b></span>
         </a>
         <a class="quiz-card" href="https://app.harmonyhorizon.space/speakup/day9/?src=home">
           <span class="qc-who">話しかけたいのに、<wbr>言葉が出ない</span>
@@ -1513,7 +1530,7 @@
         </a>
         <a class="quiz-card" href="https://app.harmonyhorizon.space/eatout-course/try/?src=home">
           <span class="qc-who">お店で聞かれて、<wbr>固まってしまう</span>
-          <span class="qc-top"><span class="skills" role="img" aria-label="重点は聞く・発音・話す。"><i class="m">聞く</i><i class="m">発音</i><i class="m">話す</i></span><b class="qc-name">飲食店&nbsp;→</b></span>
+          <span class="qc-top"><span class="skills" role="img" aria-label="重点は聞く・発音・話す（発音チェックあり）。"><i class="m">聞く</i><i class="m">発音チェック</i><i class="m">話す</i></span><b class="qc-name">飲食店&nbsp;→</b></span>
         </a>
       </div>
     </div>
@@ -1521,16 +1538,42 @@
 </section>
 
 <!-- 2026-12-31 HARU「ホームページは名刺。長いと誰も寄らない。簡潔に」: コースは1行ずつ(くわしくは各販売ページ)、声は1人、HARU は短く、質問はたたむ。 -->
+
+<!-- 2026-12-31 HARU「生徒にとってここが目玉なのでそこがしっかり宣伝されている状態なら大丈夫」: できることだけ書く。
+     点数の数字は出ない(Great job!/Close!/Good try! と直し方)。Speak Up は波で聞き比べるだけ。画面の絵は本物の画面に見本の結果を入れた物。 -->
+<section id="say" class="card-say">
+  <div class="container">
+    <div class="say-col">
+      <h2 class="say-h"><span class="say-band"><span class="nw">発音チェックで、</span><wbr><span class="nw">直す音がわかる。</span></span></h2>
+      <p class="say-who"><span class="nw">Flap T耳トレと飲食店。</span><wbr><span class="nw">無料で試せます。</span></p>
+      <div class="say-grid">
+        <figure class="say-shot">
+          <img src="/assets/site/say-result.webp" alt="発音チェックの画面の見本。Can I get a latte? の latte に赤い印がつき、L が R に近く聞こえました、こう言ってみよう「らーてぃ」と出る。" width="750" height="744" loading="lazy" decoding="async">
+        </figure>
+        <div class="say-side">
+          <p class="say-more"><span class="nw">声の大きさと高さは、</span><wbr><span class="nw">お手本の波と比べます。</span></p>
+          <img class="say-wave" src="/assets/site/say-wave.webp" alt="お手本とあなたの声の、大きさと高さを波で並べた画面の見本。" width="690" height="408" loading="lazy" decoding="async">
+          <p class="say-note">絵は画面の見本です。<br>Speak Up は、録音して聞き比べます。</p>
+          <p class="say-try">
+            <a class="btn btn-outline" href="https://app.harmonyhorizon.space/speakup/flapt/try/?src=home">Flap T耳トレで試す</a>
+            <a class="btn btn-outline" href="https://app.harmonyhorizon.space/eatout-course/try/?src=home">飲食店で試す</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="apps" class="card-courses">
   <div class="container">
     <h2>コース<small>どれも1回払い</small></h2>
     <div class="clist">
       <div class="lie-row">
         <img class="lie" src="/assets/email/day9-goddess-recline.png" alt="" aria-hidden="true" width="720" height="207" decoding="async">
-        <a class="crow is-gold" href="/flapt/?src=home"><b>聞こえる耳トレ<wbr><span class="nw">【フラップT】</span></b><span class="cprice">¥980&nbsp;→</span><span class="cdesc">water の t が「ら」に<wbr>聞こえる音</span><span class="skills" role="img" aria-label="重点は聞く。ほかに鍛える力は発音。"><i class="m">聞く</i><i class="o">発音</i><i>話す</i></span></a>
+        <a class="crow is-gold" href="/flapt/?src=home"><b><span class="nw">Flap T耳トレ</span></b><span class="cprice">¥980&nbsp;→</span><span class="cdesc">water の t が「ら」に<wbr>聞こえる音</span><span class="skills" role="img" aria-label="重点は聞く。ほかに鍛える力は発音（発音チェックあり）。"><i class="m">聞く</i><i class="o">発音チェック</i><i>話す</i></span></a>
       </div>
       <a class="crow" href="/speakup/"><b>Speak Up（20日間）</b><span class="cprice">¥3,980&nbsp;→</span><span class="cdesc">自分から<wbr>声をかける練習</span><span class="skills" role="img" aria-label="重点は話す。ほかに鍛える力は聞く・発音。"><i class="o">聞く</i><i class="o">発音</i><i class="m">話す</i></span></a>
-      <a class="crow" href="/eatout/"><b>飲食店英会話コース</b><span class="cprice">¥3,980&nbsp;→</span><span class="cdesc">注文から会計まで、<wbr>聞いて答える</span><span class="skills" role="img" aria-label="重点は聞く・発音・話す。"><i class="m">聞く</i><i class="m">発音</i><i class="m">話す</i></span></a>
+      <a class="crow" href="/eatout/"><b>飲食店英会話コース</b><span class="cprice">¥3,980&nbsp;→</span><span class="cdesc">注文から会計まで、<wbr>聞いて答える</span><span class="skills" role="img" aria-label="重点は聞く・発音・話す（発音チェックあり）。"><i class="m">聞く</i><i class="m">発音チェック</i><i class="m">話す</i></span></a>
       <a class="crow" href="/kieru/"><b>【消えるT】<small>予約・1月25日お届け</small></b><span class="cprice">¥980&nbsp;→</span><span class="cdesc">It was の t が<wbr>聞こえにくくなる音</span><span class="skills" role="img" aria-label="重点は聞く。ほかに鍛える力は発音。"><i class="m">聞く</i><i class="o">発音</i><i>話す</i></span></a>
       <a class="crow" href="/vowel/"><b>【母音ドッキング】<small>予約・2月5日お届け</small></b><span class="cprice">¥1,980&nbsp;→</span><span class="cdesc">made it が<wbr>1語に聞こえる音</span><span class="skills" role="img" aria-label="重点は聞く。ほかに鍛える力は発音。"><i class="m">聞く</i><i class="o">発音</i><i>話す</i></span></a>
     </div>
