@@ -1652,5 +1652,18 @@
   } catch (_) {}
 })();
 </script>
+<!-- 2027-01-02 予約がどこから来たか(?src=)を、支払いリンクの印に足すだけ(フラップTのまとめPDFは src=flaptpdf)。新しい記録は取らない。氏名・メールアドレスは扱わない。 -->
+<script>
+(function () {
+  try {
+    var src = new URLSearchParams(location.search).get('src') || '';
+    if (!/^[A-Za-z0-9_-]{1,24}$/.test(src)) return;
+    document.querySelectorAll('a.reserve-link').forEach(function (a) {
+      var h = a.getAttribute('href') || '';
+      if (h.indexOf('https://buy.stripe.com/') === 0 && h.indexOf('client_reference_id=') < 0) a.setAttribute('href', h + (h.indexOf('?') < 0 ? '?' : '&') + 'client_reference_id=' + src + '_direct');
+    });
+  } catch (_) {}
+})();
+</script>
 </body>
 </html>
